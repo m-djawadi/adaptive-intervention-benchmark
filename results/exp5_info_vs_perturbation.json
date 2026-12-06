@@ -1,0 +1,806 @@
+{
+  "n_seeds": 100,
+  "part_a_pareto_frontier": {
+    "keep (g1)": {
+      "dist_from_g1": 0.0,
+      "tv_qret": [
+        0.3753,
+        0.3648,
+        0.3875
+      ],
+      "xi_keep_qret": [
+        0.0184,
+        0.0087,
+        0.0299
+      ],
+      "tv_fast": [
+        0.9597,
+        0.9551,
+        0.9644
+      ],
+      "xi_keep_fast": [
+        0.0036,
+        0.0022,
+        0.0056
+      ],
+      "probe_ret_50_50": [
+        0.0402,
+        0.0271,
+        0.0544
+      ]
+    },
+    "q1_perturbed": {
+      "dist_from_g1": 0.0308,
+      "tv_qret": [
+        0.3715,
+        0.3615,
+        0.383
+      ],
+      "xi_keep_qret": [
+        0.0176,
+        0.008,
+        0.0287
+      ],
+      "tv_fast": [
+        0.9581,
+        0.9531,
+        0.963
+      ],
+      "xi_keep_fast": [
+        0.0036,
+        0.0021,
+        0.0056
+      ],
+      "probe_ret_50_50": [
+        0.0404,
+        0.0275,
+        0.0546
+      ]
+    },
+    "own_myopic": {
+      "dist_from_g1": 0.1952,
+      "tv_qret": [
+        0.991,
+        0.984,
+        0.9965
+      ],
+      "xi_keep_qret": [
+        0.038,
+        0.0227,
+        0.0556
+      ],
+      "tv_fast": [
+        0.9995,
+        0.999,
+        0.9999
+      ],
+      "xi_keep_fast": [
+        0.0053,
+        0.0038,
+        0.0074
+      ],
+      "probe_ret_50_50": [
+        -0.3601,
+        -0.3893,
+        -0.3306
+      ]
+    },
+    "const_low": {
+      "dist_from_g1": 0.1881,
+      "tv_qret": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "xi_keep_qret": [
+        0.044,
+        0.0206,
+        0.0724
+      ],
+      "tv_fast": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "xi_keep_fast": [
+        0.0049,
+        0.0033,
+        0.0069
+      ],
+      "probe_ret_50_50": [
+        -0.3458,
+        -0.3782,
+        -0.3125
+      ]
+    },
+    "undercut-2": {
+      "dist_from_g1": 0.287,
+      "tv_qret": [
+        0.9883,
+        0.9777,
+        0.9967
+      ],
+      "xi_keep_qret": [
+        0.021,
+        0.013,
+        0.0301
+      ],
+      "tv_fast": [
+        0.9983,
+        0.9968,
+        0.9994
+      ],
+      "xi_keep_fast": [
+        0.0048,
+        0.0038,
+        0.0058
+      ],
+      "probe_ret_50_50": [
+        -0.4097,
+        -0.438,
+        -0.38
+      ]
+    },
+    "undercut-1": {
+      "dist_from_g1": 0.3136,
+      "tv_qret": [
+        0.9617,
+        0.9392,
+        0.981
+      ],
+      "xi_keep_qret": [
+        0.018,
+        0.0095,
+        0.0294
+      ],
+      "tv_fast": [
+        0.9941,
+        0.9912,
+        0.9967
+      ],
+      "xi_keep_fast": [
+        0.0072,
+        0.0039,
+        0.012
+      ],
+      "probe_ret_50_50": [
+        -0.4048,
+        -0.432,
+        -0.3778
+      ]
+    },
+    "match": {
+      "dist_from_g1": 0.346,
+      "tv_qret": [
+        0.936,
+        0.9118,
+        0.9587
+      ],
+      "xi_keep_qret": [
+        0.0121,
+        0.0076,
+        0.0175
+      ],
+      "tv_fast": [
+        0.9928,
+        0.9896,
+        0.9957
+      ],
+      "xi_keep_fast": [
+        0.0041,
+        0.0026,
+        0.0061
+      ],
+      "probe_ret_50_50": [
+        -0.4224,
+        -0.4483,
+        -0.3955
+      ]
+    },
+    "const_high": {
+      "dist_from_g1": 0.5911,
+      "tv_qret": [
+        0.4138,
+        0.3873,
+        0.4437
+      ],
+      "xi_keep_qret": [
+        0.0184,
+        0.0095,
+        0.0288
+      ],
+      "tv_fast": [
+        0.9595,
+        0.9547,
+        0.9643
+      ],
+      "xi_keep_fast": [
+        0.0055,
+        0.0031,
+        0.0086
+      ],
+      "probe_ret_50_50": [
+        -0.8915,
+        -0.9427,
+        -0.8373
+      ]
+    }
+  },
+  "part_b_safe_selector_by_horizon": {
+    "H=2,000": {
+      "always_keep": {
+        "stationary": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "adaptive_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced_50_50": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_regime_mean": 0.0,
+        "harm_rate_005": 0.0,
+        "cvar_10": 0.0
+      },
+      "seq_halving_b1000": {
+        "stationary": [
+          -0.0975,
+          -0.103,
+          -0.0914
+        ],
+        "adaptive_mean": [
+          -0.0642,
+          -0.0703,
+          -0.0582
+        ],
+        "balanced_50_50": [
+          -0.0808,
+          -0.0859,
+          -0.0755
+        ],
+        "worst_regime_mean": -0.0975,
+        "harm_rate_005": 0.975,
+        "cvar_10": -0.1412
+      },
+      "online_sliding_ucb": {
+        "stationary": [
+          -0.4862,
+          -0.5061,
+          -0.4651
+        ],
+        "adaptive_mean": [
+          -0.2779,
+          -0.2897,
+          -0.2658
+        ],
+        "balanced_50_50": [
+          -0.3821,
+          -0.3977,
+          -0.3662
+        ],
+        "worst_regime_mean": -0.4862,
+        "harm_rate_005": 1.0,
+        "cvar_10": -0.6208
+      },
+      "perturbation_aware_safe_ucb": {
+        "stationary": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "adaptive_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced_50_50": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_regime_mean": 0.0,
+        "harm_rate_005": 0.0,
+        "cvar_10": 0.0
+      }
+    },
+    "H=5,000": {
+      "always_keep": {
+        "stationary": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "adaptive_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced_50_50": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_regime_mean": 0.0,
+        "harm_rate_005": 0.0,
+        "cvar_10": 0.0
+      },
+      "seq_halving_b1000": {
+        "stationary": [
+          -0.0374,
+          -0.0409,
+          -0.0329
+        ],
+        "adaptive_mean": [
+          -0.0259,
+          -0.0306,
+          -0.0213
+        ],
+        "balanced_50_50": [
+          -0.0316,
+          -0.035,
+          -0.028
+        ],
+        "worst_regime_mean": -0.0374,
+        "harm_rate_005": 0.955,
+        "cvar_10": -0.0678
+      },
+      "online_sliding_ucb": {
+        "stationary": [
+          -0.3689,
+          -0.3832,
+          -0.3535
+        ],
+        "adaptive_mean": [
+          -0.2116,
+          -0.2228,
+          -0.2003
+        ],
+        "balanced_50_50": [
+          -0.2902,
+          -0.3023,
+          -0.2779
+        ],
+        "worst_regime_mean": -0.3689,
+        "harm_rate_005": 0.995,
+        "cvar_10": -0.462
+      },
+      "perturbation_aware_safe_ucb": {
+        "stationary": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "adaptive_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced_50_50": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_regime_mean": 0.0,
+        "harm_rate_005": 0.0,
+        "cvar_10": 0.0
+      }
+    },
+    "H=10,000": {
+      "always_keep": {
+        "stationary": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "adaptive_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced_50_50": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_regime_mean": 0.0,
+        "harm_rate_005": 0.0,
+        "cvar_10": 0.0
+      },
+      "seq_halving_b1000": {
+        "stationary": [
+          -0.0175,
+          -0.0204,
+          -0.0134
+        ],
+        "adaptive_mean": [
+          -0.013,
+          -0.0171,
+          -0.0093
+        ],
+        "balanced_50_50": [
+          -0.0152,
+          -0.0181,
+          -0.012
+        ],
+        "worst_regime_mean": -0.0175,
+        "harm_rate_005": 0.915,
+        "cvar_10": -0.0415
+      },
+      "online_sliding_ucb": {
+        "stationary": [
+          -0.3258,
+          -0.3357,
+          -0.3146
+        ],
+        "adaptive_mean": [
+          -0.1842,
+          -0.1962,
+          -0.1712
+        ],
+        "balanced_50_50": [
+          -0.255,
+          -0.2653,
+          -0.2446
+        ],
+        "worst_regime_mean": -0.3258,
+        "harm_rate_005": 0.99,
+        "cvar_10": -0.3828
+      },
+      "perturbation_aware_safe_ucb": {
+        "stationary": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "adaptive_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced_50_50": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_regime_mean": 0.0,
+        "harm_rate_005": 0.0,
+        "cvar_10": 0.0
+      }
+    },
+    "H=20,000": {
+      "always_keep": {
+        "stationary": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "adaptive_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced_50_50": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_regime_mean": 0.0,
+        "harm_rate_005": 0.0,
+        "cvar_10": 0.0
+      },
+      "seq_halving_b1000": {
+        "stationary": [
+          -0.0074,
+          -0.0102,
+          -0.0034
+        ],
+        "adaptive_mean": [
+          -0.006,
+          -0.0091,
+          -0.0032
+        ],
+        "balanced_50_50": [
+          -0.0067,
+          -0.0091,
+          -0.0041
+        ],
+        "worst_regime_mean": -0.0074,
+        "harm_rate_005": 0.78,
+        "cvar_10": -0.0258
+      },
+      "online_sliding_ucb": {
+        "stationary": [
+          -0.2633,
+          -0.2691,
+          -0.2564
+        ],
+        "adaptive_mean": [
+          -0.1413,
+          -0.1553,
+          -0.1262
+        ],
+        "balanced_50_50": [
+          -0.2023,
+          -0.211,
+          -0.1927
+        ],
+        "worst_regime_mean": -0.2633,
+        "harm_rate_005": 0.975,
+        "cvar_10": -0.2904
+      },
+      "perturbation_aware_safe_ucb": {
+        "stationary": [
+          -0.0193,
+          -0.0218,
+          -0.0158
+        ],
+        "adaptive_mean": [
+          -0.0106,
+          -0.0154,
+          -0.0062
+        ],
+        "balanced_50_50": [
+          -0.015,
+          -0.0179,
+          -0.012
+        ],
+        "worst_regime_mean": -0.0193,
+        "harm_rate_005": 0.85,
+        "cvar_10": -0.0456
+      }
+    },
+    "H=50,000": {
+      "always_keep": {
+        "stationary": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "adaptive_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced_50_50": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_regime_mean": 0.0,
+        "harm_rate_005": 0.0,
+        "cvar_10": 0.0
+      },
+      "seq_halving_b1000": {
+        "stationary": [
+          -0.0014,
+          -0.0041,
+          0.0025
+        ],
+        "adaptive_mean": [
+          -0.0029,
+          -0.0052,
+          -0.0009
+        ],
+        "balanced_50_50": [
+          -0.0022,
+          -0.004,
+          -0.0
+        ],
+        "worst_regime_mean": -0.0029,
+        "harm_rate_005": 0.17,
+        "cvar_10": -0.0164
+      },
+      "online_sliding_ucb": {
+        "stationary": [
+          -0.1132,
+          -0.1165,
+          -0.109
+        ],
+        "adaptive_mean": [
+          -0.03,
+          -0.048,
+          -0.0115
+        ],
+        "balanced_50_50": [
+          -0.0716,
+          -0.0812,
+          -0.0616
+        ],
+        "worst_regime_mean": -0.1132,
+        "harm_rate_005": 0.86,
+        "cvar_10": -0.1339
+      },
+      "perturbation_aware_safe_ucb": {
+        "stationary": [
+          -0.0062,
+          -0.0088,
+          -0.0025
+        ],
+        "adaptive_mean": [
+          -0.0019,
+          -0.0067,
+          0.0019
+        ],
+        "balanced_50_50": [
+          -0.0041,
+          -0.0069,
+          -0.0012
+        ],
+        "worst_regime_mean": -0.0062,
+        "harm_rate_005": 0.6,
+        "cvar_10": -0.0276
+      }
+    },
+    "H=100,000": {
+      "always_keep": {
+        "stationary": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "adaptive_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced_50_50": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_regime_mean": 0.0,
+        "harm_rate_005": 0.0,
+        "cvar_10": 0.0
+      },
+      "seq_halving_b1000": {
+        "stationary": [
+          0.0006,
+          -0.002,
+          0.0044
+        ],
+        "adaptive_mean": [
+          -0.0018,
+          -0.0036,
+          -0.0003
+        ],
+        "balanced_50_50": [
+          -0.0006,
+          -0.0022,
+          0.0014
+        ],
+        "worst_regime_mean": -0.0018,
+        "harm_rate_005": 0.07,
+        "cvar_10": -0.0125
+      },
+      "online_sliding_ucb": {
+        "stationary": [
+          -0.056,
+          -0.0589,
+          -0.0519
+        ],
+        "adaptive_mean": [
+          0.0358,
+          0.0136,
+          0.0578
+        ],
+        "balanced_50_50": [
+          -0.0101,
+          -0.0213,
+          0.0013
+        ],
+        "worst_regime_mean": -0.056,
+        "harm_rate_005": 0.785,
+        "cvar_10": -0.0742
+      },
+      "perturbation_aware_safe_ucb": {
+        "stationary": [
+          -0.0018,
+          -0.0044,
+          0.0019
+        ],
+        "adaptive_mean": [
+          0.0017,
+          -0.0033,
+          0.0057
+        ],
+        "balanced_50_50": [
+          -0.0,
+          -0.0029,
+          0.0029
+        ],
+        "worst_regime_mean": -0.0018,
+        "harm_rate_005": 0.26,
+        "cvar_10": -0.0205
+      }
+    },
+    "H=200,000": {
+      "always_keep": {
+        "stationary": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "adaptive_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "balanced_50_50": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_regime_mean": 0.0,
+        "harm_rate_005": 0.0,
+        "cvar_10": 0.0
+      },
+      "seq_halving_b1000": {
+        "stationary": [
+          0.0015,
+          -0.001,
+          0.0054
+        ],
+        "adaptive_mean": [
+          -0.001,
+          -0.0029,
+          0.0007
+        ],
+        "balanced_50_50": [
+          0.0003,
+          -0.0015,
+          0.0025
+        ],
+        "worst_regime_mean": -0.001,
+        "harm_rate_005": 0.045,
+        "cvar_10": -0.0116
+      },
+      "online_sliding_ucb": {
+        "stationary": [
+          -0.0269,
+          -0.0296,
+          -0.0229
+        ],
+        "adaptive_mean": [
+          0.0769,
+          0.0515,
+          0.1034
+        ],
+        "balanced_50_50": [
+          0.025,
+          0.0119,
+          0.0385
+        ],
+        "worst_regime_mean": -0.0269,
+        "harm_rate_005": 0.65,
+        "cvar_10": -0.0464
+      },
+      "perturbation_aware_safe_ucb": {
+        "stationary": [
+          0.0004,
+          -0.0022,
+          0.0042
+        ],
+        "adaptive_mean": [
+          0.0039,
+          -0.0013,
+          0.0082
+        ],
+        "balanced_50_50": [
+          0.0021,
+          -0.001,
+          0.0054
+        ],
+        "worst_regime_mean": 0.0004,
+        "harm_rate_005": 0.055,
+        "cvar_10": -0.0202
+      }
+    }
+  },
+  "elapsed_s": 236.72
+}

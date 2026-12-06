@@ -1,23 +1,26 @@
 \begin{table}[t]
 \centering
 \small
-\caption{Equal-information head-to-head benchmark across 100 sessions (\texttt{seeds 700--799}) and six opponent families (stationary plus Fictitious Play, Logit QRE, WoLF-PHC, REINFORCE, and Delayed-Q $D=2{,}000$). Gains are normalized per-period payoffs relative to keeping the incumbent (\texttt{always\_keep} $= 0$).}
+\caption{Head-to-head comparison across 100 sessions (\texttt{seeds 700--799}) and six opponent families (stationary plus Fictitious Play, Logit QRE, WoLF-PHC, REINFORCE, and Delayed-Q $D=2{,}000$), grouped strictly by information tier. Gains are normalized per-period payoffs relative to \texttt{always\_keep} $= 0$.}
 \label{tab:decisive_benchmark}
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}llrrrr@{}}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Method & Info regime & $H=20\text{k}$ Bal.\ [95\% CI] & $H=200\text{k}$ Stat. & $H=200\text{k}$ Adap. & $H=200\text{k}$ Bal.\ [95\% CI] \\
+Method & $H=20\text{k}$ Bal.\ [95\% CI] & $H=200\text{k}$ Stat. & $H=200\text{k}$ Adap. & $H=200\text{k}$ Bal.\ [95\% CI] \\
 \midrule
-\texttt{always\_keep} (status quo) & Black-box & +0.000 [+0.000, +0.000] & +0.000 & +0.000 & +0.000 [+0.000, +0.000] \\
-\texttt{random\_pick} from $\mathcal{M}_{\mathrm{firm}}$ & Black-box & $-$0.290 [$-$0.336, $-$0.247] & $-$0.462 & $-$0.029 & $-$0.246 [$-$0.288, $-$0.206] \\
-\texttt{passive\_log\_frozen\_br} ($B=0$) & Black-box & $-$0.277 [$-$0.304, $-$0.250] & $-$0.357 & $-$0.200 & $-$0.278 [$-$0.305, $-$0.252] \\
-\texttt{seq\_halving\_b1000} ($B=1{,}000$) & Black-box & $-$0.005 [$-$0.006, $-$0.004] & +0.000 & $-$0.001 & $-$0.000 [$-$0.001, +0.001] \\
-\texttt{online\_sliding\_ucb} (never freezes) & Black-box & $-$0.189 [$-$0.196, $-$0.182] & $-$0.027 & +0.051 & +0.012 [+0.004, +0.021] \\
-\texttt{online\_exp3} (never freezes) & Black-box & $-$0.325 [$-$0.340, $-$0.309] & $-$0.347 & $-$0.042 & $-$0.195 [$-$0.207, $-$0.182] \\
-\texttt{online\_q\_relearner} (never freezes) & Black-box & $-$0.080 [$-$0.089, $-$0.071] & +0.039 & $-$0.046 & $-$0.004 [$-$0.020, +0.013] \\
-\texttt{robust\_mixture\_50\_50\_b0} ($B=0$) & $\Pi_2$, no $g_2$ & $-$0.354 [$-$0.374, $-$0.333] & $-$0.593 & +0.095 & $-$0.249 [$-$0.270, $-$0.228] \\
-\texttt{robust\_minimax\_b0} ($B=0$) & $\Pi_2$, no $g_2$ & $-$0.308 [$-$0.332, $-$0.284] & $-$0.528 & +0.042 & $-$0.243 [$-$0.267, $-$0.220] \\
-\texttt{pi2\_twostage\_probe\_b1000} ($B=1{,}000$) & $\Pi_2$, no $g_2$ & $-$0.015 [$-$0.016, $-$0.014] & $-$0.002 & $-$0.002 & $-$0.002 [$-$0.003, $-$0.002] \\
+\multicolumn{5}{@{}l}{\emph{Tier 1: Strict black-box access (zero $g_2$, zero $\Pi_2$)}} \\
+\texttt{always\_keep} (status quo) & +0.000 [+0.000, +0.000] & +0.000 & +0.000 & +0.000 [+0.000, +0.000] \\
+\texttt{random\_pick} from $\mathcal{M}_{\mathrm{firm}}$ & $-$0.290 [$-$0.336, $-$0.247] & $-$0.462 & $-$0.029 & $-$0.246 [$-$0.288, $-$0.206] \\
+\texttt{passive\_log\_frozen\_br} ($B=0$) & $-$0.277 [$-$0.304, $-$0.250] & $-$0.357 & $-$0.200 & $-$0.278 [$-$0.305, $-$0.252] \\
+\texttt{seq\_halving\_b1000} ($B=1{,}000$) & $-$0.005 [$-$0.006, $-$0.004] & +0.000 & $-$0.001 & $-$0.000 [$-$0.001, +0.001] \\
+\texttt{online\_sliding\_ucb} (never freezes) & $-$0.189 [$-$0.196, $-$0.182] & $-$0.027 & +0.051 & +0.012 [+0.004, +0.021] \\
+\texttt{online\_exp3} (never freezes) & $-$0.325 [$-$0.340, $-$0.309] & $-$0.347 & $-$0.042 & $-$0.195 [$-$0.207, $-$0.182] \\
+\texttt{online\_q\_relearner} (never freezes) & $-$0.080 [$-$0.089, $-$0.071] & +0.039 & $-$0.046 & $-$0.004 [$-$0.020, +0.013] \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Tier 2: Structural rival payoff matrix $\Pi_2$ known (zero $g_2$)}} \\
+\texttt{robust\_mixture\_50\_50\_b0} ($B=0$) & $-$0.354 [$-$0.374, $-$0.333] & $-$0.593 & +0.095 & $-$0.249 [$-$0.270, $-$0.228] \\
+\texttt{robust\_minimax\_b0} ($B=0$) & $-$0.308 [$-$0.332, $-$0.284] & $-$0.528 & +0.042 & $-$0.243 [$-$0.267, $-$0.220] \\
+\texttt{pi2\_twostage\_probe\_b1000} ($B=1{,}000$) & $-$0.015 [$-$0.016, $-$0.014] & $-$0.002 & $-$0.002 & $-$0.002 [$-$0.003, $-$0.002] \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

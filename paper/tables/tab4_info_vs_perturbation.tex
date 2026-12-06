@@ -1,0 +1,35 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Information-vs.-perturbation trade-off (Panel~A, $B=1{,}000, H=200{,}000$, 100 sessions) and safety-audited performance of \texttt{PerturbationAwareSafeUCB} across all eight rival families (Panel~B). On memory-retaining Q-rivals, aggressive probes (\texttt{const\_low}, \texttt{own\_myopic}) double irreversible safe-revert loss $\xi_{\mathrm{keep}}$ relative to \texttt{keep} ($0.038$--$0.044$ vs.\ $0.018$) and triple it relative to \texttt{match} ($0.012$). Ordering exploration by policy distance with a safe-revert circuit breaker cuts deployment harm from $65.0\%$ (\texttt{online\_sliding\_ucb}) to $5.5\%$ at $H=200{,}000$ while achieving $+0.000$ worst-regime mean.}
+\label{tab:info_vs_perturbation}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\emph{A. Probe policy Pareto frontier ($B=1{,}000$, $H=200{,}000$)}} \\
+Probe policy $\pi$ & $L_1$ Dist.\ from $g_1$ & $\mathrm{TV}_B^{\mathrm{LB}}$ (Q-Rivals) & Irrev.\ $\xi_{\mathrm{keep}}$ (Q-Rivals) & $\mathrm{TV}_B^{\mathrm{LB}}$ (Fast-Adapt) & Irrev.\ $\xi_{\mathrm{keep}}$ (Fast) \\
+\midrule
+\texttt{keep (g1)} & 0.000 & 0.375 & 0.018 & 0.960 & 0.004 \\
+\texttt{q1\_perturbed} & 0.031 & 0.371 & 0.018 & 0.958 & 0.004 \\
+\texttt{own\_myopic} & 0.195 & 0.991 & 0.038 & 1.000 & 0.005 \\
+\texttt{const\_low} & 0.188 & 1.000 & 0.044 & 1.000 & 0.005 \\
+\texttt{undercut-2} & 0.287 & 0.988 & 0.021 & 0.998 & 0.005 \\
+\texttt{undercut-1} & 0.314 & 0.962 & 0.018 & 0.994 & 0.007 \\
+\texttt{match} & 0.346 & 0.936 & 0.012 & 0.993 & 0.004 \\
+\texttt{const\_high} & 0.591 & 0.414 & 0.018 & 0.960 & 0.005 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{B. Safety comparison at $H=20{,}000$ and $H=200{,}000$ (8 rival families)}} \\
+Horizon / Method & \multicolumn{2}{r}{Balanced 50/50 Gain [95\% CI]} & Worst Regime & Harm Rate & $\mathrm{CVaR}_{0.10}$ \\
+\midrule
+20k: \texttt{always\_keep} & \multicolumn{2}{r}{+0.000 [+0.000, +0.000]} & +0.000 & 0.0\% & +0.000 \\
+20k: \texttt{seq\_halving\_b1000} & \multicolumn{2}{r}{$-$0.007 [$-$0.009, $-$0.004]} & $-$0.007 & 78.0\% & $-$0.026 \\
+20k: \texttt{online\_sliding\_ucb} & \multicolumn{2}{r}{$-$0.202 [$-$0.211, $-$0.193]} & $-$0.263 & 97.5\% & $-$0.290 \\
+20k: \texttt{perturbation\_aware\_safe\_ucb} & \multicolumn{2}{r}{$-$0.015 [$-$0.018, $-$0.012]} & $-$0.019 & 85.0\% & $-$0.046 \\
+200k: \texttt{always\_keep} & \multicolumn{2}{r}{+0.000 [+0.000, +0.000]} & +0.000 & 0.0\% & +0.000 \\
+200k: \texttt{seq\_halving\_b1000} & \multicolumn{2}{r}{+0.000 [$-$0.002, +0.003]} & $-$0.001 & 4.5\% & $-$0.012 \\
+200k: \texttt{online\_sliding\_ucb} & \multicolumn{2}{r}{+0.025 [+0.012, +0.038]} & $-$0.027 & 65.0\% & $-$0.046 \\
+200k: \texttt{perturbation\_aware\_safe\_ucb} & \multicolumn{2}{r}{+0.002 [$-$0.001, +0.005]} & +0.000 & 5.5\% & $-$0.020 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

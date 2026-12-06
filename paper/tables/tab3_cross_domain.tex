@@ -1,29 +1,29 @@
 \begin{table}[t]
 \centering
 \small
-\caption{Cross-domain generalization against independent adaptive opponents (stationary, Fictitious Play, Logit QRE, REINFORCE, Delayed-Q). Bertrand and Cournot evaluate 60 roots at $H=100{,}000$; Contested Gridworld evaluates 40 roots at $H=50{,}000$.}
+\caption{Converged cross-domain generalization (100 1M-step converged roots each on Bertrand and Cournot at $H=200{,}000$; 40 roots on Contested Gridworld at $H=50{,}000$), reporting balanced gain over \texttt{always\_keep} alongside formal safety metrics: worst-regime mean gain, harm rate $\Pr(\Delta < -0.005)$, and $\mathrm{CVaR}_{0.10}$.}
 \label{tab:cross_domain}
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}llrrr@{}}
+\begin{tabular}{@{}llrrrr@{}}
 \toprule
-Domain (Horizon) & Method & Stationary & Adaptive mean & Balanced 50/50 [95\% CI] \\
+Domain (Horizon) & Method & Balanced 50/50 [95\% CI] & Worst Regime & Harm Rate & $\mathrm{CVaR}_{0.10}$ \\
 \midrule
-Bertrand ($H=100\text{k}$) & \texttt{always\_keep} & +0.000 & +0.000 & +0.000 [+0.000, +0.000] \\
-Bertrand ($H=100\text{k}$) & \texttt{passive\_log\_frozen\_br} & +0.261 & +0.025 & +0.143 [+0.115, +0.170] \\
-Bertrand ($H=100\text{k}$) & \texttt{seq\_halving\_b1000} & +0.127 & +0.018 & +0.072 [+0.054, +0.091] \\
-Bertrand ($H=100\text{k}$) & \texttt{online\_sliding\_ucb} & +0.114 & +0.107 & +0.111 [+0.095, +0.126] \\
-Bertrand ($H=100\text{k}$) & \texttt{online\_exp3} & $-$0.065 & +0.017 & $-$0.024 [$-$0.036, $-$0.012] \\
+Bertrand ($H=200\text{k}$) & \texttt{always\_keep} & +0.000 [+0.000, +0.000] & +0.000 & 0.0\% & +0.000 \\
+Bertrand ($H=200\text{k}$) & \texttt{passive\_log\_frozen\_br} & $-$0.258 [$-$0.284, $-$0.234] & $-$0.357 & 94.0\% & $-$0.642 \\
+Bertrand ($H=200\text{k}$) & \texttt{seq\_halving\_b1000} & $-$0.001 [$-$0.001, +0.001] & $-$0.003 & 3.0\% & $-$0.021 \\
+Bertrand ($H=200\text{k}$) & \texttt{online\_sliding\_ucb} & +0.013 [+0.006, +0.020] & $-$0.027 & 55.5\% & $-$0.035 \\
+Bertrand ($H=200\text{k}$) & \texttt{online\_exp3} & $-$0.178 [$-$0.188, $-$0.168] & $-$0.346 & 83.0\% & $-$0.426 \\
 \midrule
-Cournot ($H=100\text{k}$) & \texttt{always\_keep} & +0.000 & +0.000 & +0.000 [+0.000, +0.000] \\
-Cournot ($H=100\text{k}$) & \texttt{passive\_log\_frozen\_br} & +0.555 & +0.147 & +0.351 [+0.284, +0.421] \\
-Cournot ($H=100\text{k}$) & \texttt{seq\_halving\_b1000} & +0.404 & +0.022 & +0.213 [+0.143, +0.280] \\
-Cournot ($H=100\text{k}$) & \texttt{online\_sliding\_ucb} & +0.542 & +0.305 & +0.424 [+0.371, +0.474] \\
-Cournot ($H=100\text{k}$) & \texttt{online\_exp3} & +0.072 & +0.056 & +0.064 [+0.037, +0.092] \\
+Cournot ($H=200\text{k}$) & \texttt{always\_keep} & +0.000 [+0.000, +0.000] & +0.000 & 0.0\% & +0.000 \\
+Cournot ($H=200\text{k}$) & \texttt{passive\_log\_frozen\_br} & +0.249 [+0.208, +0.293] & +0.060 & 16.5\% & $-$0.102 \\
+Cournot ($H=200\text{k}$) & \texttt{seq\_halving\_b1000} & +0.114 [+0.076, +0.157] & $-$0.019 & 11.5\% & $-$0.134 \\
+Cournot ($H=200\text{k}$) & \texttt{online\_sliding\_ucb} & +0.367 [+0.331, +0.405] & +0.331 & 4.0\% & +0.010 \\
+Cournot ($H=200\text{k}$) & \texttt{online\_exp3} & +0.035 [+0.015, +0.055] & $-$0.013 & 30.5\% & $-$0.235 \\
 \midrule
-Contested Gridworld ($H=50\text{k}$) & \texttt{always\_keep} & +0.000 & +0.000 & +0.000 [+0.000, +0.000] \\
-Contested Gridworld ($H=50\text{k}$) & \texttt{random\_pick} & $-$1.000 & $-$1.033 & $-$1.017 [$-$1.192, $-$0.842] \\
-Contested Gridworld ($H=50\text{k}$) & \texttt{seq\_halving\_b1000} & $-$0.011 & $-$0.011 & $-$0.011 [$-$0.011, $-$0.011] \\
-Contested Gridworld ($H=50\text{k}$) & \texttt{online\_sliding\_ucb} & $-$0.044 & $-$0.045 & $-$0.044 [$-$0.045, $-$0.044] \\
+Contested Gridworld ($H=50\text{k}$) & \texttt{always\_keep} & +0.000 [+0.000, +0.000] & +0.000 & --- & --- \\
+Contested Gridworld ($H=50\text{k}$) & \texttt{random\_pick} & $-$1.017 [$-$1.192, $-$0.842] & $-$1.033 & --- & --- \\
+Contested Gridworld ($H=50\text{k}$) & \texttt{seq\_halving\_b1000} & $-$0.011 [$-$0.011, $-$0.011] & $-$0.011 & --- & --- \\
+Contested Gridworld ($H=50\text{k}$) & \texttt{online\_sliding\_ucb} & $-$0.044 [$-$0.045, $-$0.044] & $-$0.045 & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
