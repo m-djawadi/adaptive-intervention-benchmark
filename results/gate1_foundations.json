@@ -1,0 +1,73 @@
+{
+  "gate1_passed": true,
+  "reviewer_h2_b1_counterexample": {
+    "true_e2e_regret": 0.0,
+    "repaired_rhs_time0_ref": -0.25,
+    "repaired_rhs_aligned_ref": 0.0,
+    "holds_both_interpretations": true
+  },
+  "exact_finite_system_search": {
+    "systems_searched": 2000,
+    "positive_dplus_systems": 3738,
+    "thm1_exact_checks": 64000,
+    "thm1_lb_violations": 0,
+    "thm1_ub_violations": 0,
+    "prop1_exact_checks": 56000,
+    "prop1_violations": 0
+  },
+  "calvano_bb_tv_and_prop1": {
+    "n_calvano_sessions": 50,
+    "max_prop1_identity_error": 9.71445146547012e-16,
+    "blackbox_observable_tv_lcb95": {
+      "q_continuing": {
+        "bb_tv_lcb95": [
+          0.9295,
+          0.8799,
+          0.9689
+        ],
+        "bb_tv_point": [
+          0.9508,
+          0.9112,
+          0.9816
+        ]
+      },
+      "wolf_phc": {
+        "bb_tv_lcb95": [
+          0.8316,
+          0.7616,
+          0.8932
+        ],
+        "bb_tv_point": [
+          0.876,
+          0.8148,
+          0.9272
+        ]
+      },
+      "fictitious_play": {
+        "bb_tv_lcb95": [
+          0.9955,
+          0.9867,
+          0.9999
+        ],
+        "bb_tv_point": [
+          0.9972,
+          0.9916,
+          1.0
+        ]
+      },
+      "delayed_q_d2000": {
+        "bb_tv_lcb95": [
+          0.0051,
+          0.0006,
+          0.0111
+        ],
+        "bb_tv_point": [
+          0.0484,
+          0.0324,
+          0.066
+        ]
+      }
+    }
+  },
+  "elapsed_s": 7.88
+}

@@ -6,6 +6,7 @@ This repository formalizes and benchmarks the **Information--Perturbation Trade-
 
 ## Contents
 
+- [`gate1_verify_foundations.py`](gate1_verify_foundations.py): Gate 1 mathematical & statistical verification (`0/64,000` Theorem 1 LB violations, `0/56,000` Proposition 1 matched identity violations, strictly black-box $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{BB}}$).
 - [`benchmark_api.py`](benchmark_api.py): Clean `Evaluator` protocol for external algorithms under matched information tiers.
 - [`exp1_distinguishability_frontier.py`](exp1_distinguishability_frontier.py): Split-sample held-out trajectory TV lower bound ($\mathrm{TV}_B^{\mathrm{LB}}$) and continuation-exact Le Cam regret checks (`3,600/3,600` satisfied).
 - [`exp2_horizon_budget_phase_diagram.py`](exp2_horizon_budget_phase_diagram.py): 200-session $(H \times B \times p)$ crossover phase diagram ($H \in [1\text{k}, 500\text{k}]$).
