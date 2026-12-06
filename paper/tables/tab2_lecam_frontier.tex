@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Le Cam trajectory distinguishability $\mathrm{TV}_B(P_0, P_1)$, menu Bayes risk $\mathrm{VOI}_{0.5}(\mathcal{M})$, and lower bound $\mathrm{VOI}_{0.5}(1-\mathrm{TV}_B)$ across 200 sessions ($H=200{,}000$, $0/9{,}600$ bound violations).}
+\label{tab:lecam_frontier}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Adaptive rival family & $B$ & $\mathrm{TV}_B(P_0, P_1)$ & $\mathrm{VOI}_{0.5}(\mathcal{M})$ & Le Cam LB & \texttt{keep} regret & Oracle-probe regret \\
+\midrule
+Fictitious Play & 50 & 0.165 & 0.019 & 0.016 & 0.021 & 0.016 \\
+Fictitious Play & 500 & 1.000 & 0.019 & 0.000 & 0.021 & 0.004 \\
+Logit QRE & 50 & 0.961 & 0.019 & 0.001 & 0.021 & 0.001 \\
+WoLF-PHC & 50 & 0.264 & 0.118 & 0.087 & 0.147 & 0.087 \\
+WoLF-PHC & 250 & 0.741 & 0.118 & 0.030 & 0.147 & 0.032 \\
+WoLF-PHC & 1,000 & 0.996 & 0.118 & 0.000 & 0.147 & 0.008 \\
+REINFORCE & 50 & 1.000 & 0.008 & 0.000 & 0.010 & 0.000 \\
+Delayed-Q ($D=500$) & 500 & 0.252 & 0.192 & 0.143 & 0.253 & 0.146 \\
+Delayed-Q ($D=500$) & 1,000 & 0.967 & 0.192 & 0.005 & 0.253 & 0.013 \\
+Delayed-Q ($D=2{,}000$) & 2,000 & 0.197 & 0.188 & 0.151 & 0.247 & 0.166 \\
+Delayed-Q ($D=2{,}000$) & 4,000 & 0.996 & 0.188 & 0.000 & 0.247 & 0.030 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

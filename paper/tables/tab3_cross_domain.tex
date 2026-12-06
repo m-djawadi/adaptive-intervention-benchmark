@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Cross-domain generalization against independent adaptive opponents (stationary, Fictitious Play, Logit QRE, REINFORCE, Delayed-Q). Bertrand and Cournot evaluate 60 roots at $H=100{,}000$; Contested Gridworld evaluates 40 roots at $H=50{,}000$.}
+\label{tab:cross_domain}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Domain (Horizon) & Method & Stationary & Adaptive mean & Balanced 50/50 [95\% CI] \\
+\midrule
+Bertrand ($H=100\text{k}$) & \texttt{always\_keep} & +0.000 & +0.000 & +0.000 [+0.000, +0.000] \\
+Bertrand ($H=100\text{k}$) & \texttt{passive\_log\_frozen\_br} & +0.261 & +0.025 & +0.143 [+0.115, +0.170] \\
+Bertrand ($H=100\text{k}$) & \texttt{seq\_halving\_b1000} & +0.127 & +0.018 & +0.072 [+0.054, +0.091] \\
+Bertrand ($H=100\text{k}$) & \texttt{online\_sliding\_ucb} & +0.114 & +0.107 & +0.111 [+0.095, +0.126] \\
+Bertrand ($H=100\text{k}$) & \texttt{online\_exp3} & $-$0.065 & +0.017 & $-$0.024 [$-$0.036, $-$0.012] \\
+\midrule
+Cournot ($H=100\text{k}$) & \texttt{always\_keep} & +0.000 & +0.000 & +0.000 [+0.000, +0.000] \\
+Cournot ($H=100\text{k}$) & \texttt{passive\_log\_frozen\_br} & +0.555 & +0.147 & +0.351 [+0.284, +0.421] \\
+Cournot ($H=100\text{k}$) & \texttt{seq\_halving\_b1000} & +0.404 & +0.022 & +0.213 [+0.143, +0.280] \\
+Cournot ($H=100\text{k}$) & \texttt{online\_sliding\_ucb} & +0.542 & +0.305 & +0.424 [+0.371, +0.474] \\
+Cournot ($H=100\text{k}$) & \texttt{online\_exp3} & +0.072 & +0.056 & +0.064 [+0.037, +0.092] \\
+\midrule
+Contested Gridworld ($H=50\text{k}$) & \texttt{always\_keep} & +0.000 & +0.000 & +0.000 [+0.000, +0.000] \\
+Contested Gridworld ($H=50\text{k}$) & \texttt{random\_pick} & $-$1.000 & $-$1.033 & $-$1.017 [$-$1.192, $-$0.842] \\
+Contested Gridworld ($H=50\text{k}$) & \texttt{seq\_halving\_b1000} & $-$0.011 & $-$0.011 & $-$0.011 [$-$0.011, $-$0.011] \\
+Contested Gridworld ($H=50\text{k}$) & \texttt{online\_sliding\_ucb} & $-$0.044 & $-$0.045 & $-$0.044 [$-$0.045, $-$0.044] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

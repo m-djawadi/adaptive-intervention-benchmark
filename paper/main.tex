@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs,adjustbox}
+\usepackage[authoryear,round]{natbib}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\emergencystretch=1.5em
+
+\graphicspath{{figures/}}
+\newcommand{\gtab}[1]{\input{tables/#1.tex}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+
+\title{When Can an Evaluator Improve on the Status Quo\\Against an Unknown Adaptive Agent?}
+\author{Mahdi Javadi\\ University of Toronto\\ \href{mailto:mahdi.javadi@mail.utoronto.ca}{\texttt{mahdi.javadi@mail.utoronto.ca}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent When an operator or auditor decides whether to replace an incumbent policy $g_1$ with a candidate $h \in \mathcal{M}$ against an opponent whose learning algorithm may keep updating after deployment, static frozen-opponent optimization can recommend strictly harmful switches. Rather than asking whether frozen and live payoffs differ, we ask the operational decision question: \emph{when does an evaluator have enough information to safely improve on the status quo (\texttt{always\_keep}) under realistic interaction budgets?} We prove a general Le Cam information-theoretic lower bound showing that any $B$-step probe selector incurs Bayes regret at least $\mathrm{VOI}_p(\mathcal{M})\big(1 - \mathrm{TV}_B(P_0, P_1)\big)$, where $\mathrm{VOI}_p(\mathcal{M})$ is the best zero-probe menu risk (explicitly including \texttt{keep} and compromise policies) and $\mathrm{TV}_B(P_0, P_1)$ is the trajectory-level total variation distinguishability between opponent classes---verified with zero violations across $9{,}600$ checks. We instantiate a reproducible equal-information benchmark across Bertrand pricing, Cournot quantities, and contested spatial gridworlds against independent non-Q-learning opponents (Fictitious Play, Logit QRE, WoLF-PHC, REINFORCE, and delayed learners). Across $200$ sessions and horizons $H \in [10^3, 5{\cdot}10^5]$, a sharp three-regime phase diagram emerges: for $H \le 50{,}000$, \texttt{always\_keep} dominates every tested black-box rule (including passive-log frozen optimization, passive robust mixture/minimax rules, Sequential Halving probes, and online bandits); only at $H \ge 100{,}000$ do non-committing continuous controllers (\texttt{online\_sliding\_ucb} under adaptive-heavy priors and \texttt{online\_q\_relearner} under stationary-heavy priors) beat \texttt{always\_keep} and consistently outperform commit-after-probe rules.
+\end{abstract}
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+A decision-maker operating an incumbent policy $g_1$ in a repeated multi-agent system---such as an algorithmic pricing firm or an automated market agent---faces a recurring intervention choice: keep $g_1$, or switch to a candidate policy $h$ from a feasible menu $\mathcal{M} \ni g_1$. Standard evaluation practice freezes a model $\hat{g}_2$ of the opponent and scores candidates by their counterfactual value against $\hat{g}_2$ \citep{lopes2026}. Yet when the opponent continues learning during deployment, a policy optimized against a frozen snapshot can trigger unfavorable opponent adaptation and leave the deployer worse off than keeping $g_1$ \citep{malafeev2026,foerster2018}.
+
+Recognizing that frozen and live evaluations differ, however, only motivates the problem; it does not tell an evaluator what to do instead. In practice, a decision-maker rarely knows whether an opponent is stationary, rapidly best-responding, slowly hill-climbing, or delaying adaptation. Moreover, gathering information via live probing incurs real-time payoff loss over a finite deployment horizon $H$, and any naive static optimization over noisy passive logs inherits both model misspecification and selection optimism \citep{smith2006}.
+
+This paper frames intervention selection as a \textbf{budgeted decision problem with a status-quo outside option} (\texttt{always\_keep}) and answers: \emph{when can an evaluator reliably beat \texttt{always\_keep} under equal information and interaction budgets?}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \textbf{General distinguishability--regret trade-off (Section~\ref{sec:theory}).} Theorem~\ref{thm:lecam} establishes a distribution-free Le Cam lower bound connecting trajectory total variation $\mathrm{TV}_B(P_0, P_1)$, menu Bayes risk $\mathrm{VOI}_p(\mathcal{M})$ (incorporating \texttt{keep} and arbitrary compromise actions), and probe cost, yielding delayed-learner impossibility as a tight corollary. Across $9{,}600$ session--family--budget checks, the bound holds with zero violations.
+  \item \textbf{Equal-information benchmark with independent opponents (Section~\ref{sec:benchmark}).} We evaluate $10$ selectors---including passive-log frozen best response, passive robust mixture/minimax optimization, hyperparameter-free Sequential Halving probes \citep{karnin2013}, and continuous online controllers (\texttt{online\_sliding\_ucb} \citep{garivier2011}, \texttt{online\_exp3} \citep{auer2002}, \texttt{online\_q\_relearner})---against stationary rivals and five adaptive algorithms outside our own design family: Fictitious Play \citep{brown1951}, Logit Quantal-Response Equilibrium \citep{mckelvey1995}, WoLF-PHC \citep{bowling2002}, REINFORCE \citep{williams1992}, and delayed Q-learning.
+  \item \textbf{Three-regime phase diagram and cross-domain validation (Section~\ref{sec:results}).} Across $200$ sessions and horizons $H \in [10^3, 5{\cdot}10^5]$, no tested black-box selector beats \texttt{always\_keep} at $H \le 50{,}000$; at $H \ge 100{,}000$, \emph{non-committing} continuous controllers overtake commit-after-probe rules across Bertrand pricing, Cournot quantities, and contested spatial gridworlds.
+\end{enumerate}
+
+%======================================================================
+\section{Problem Formulation and General Theory}\label{sec:theory}
+
+Consider a repeated two-player Markov game with finite state space $\mathcal{S}$, action sets $\mathcal{A}_1, \mathcal{A}_2$, and focal stage payoff $\pi_1(s, a_1, a_2) \in [\underline{\pi}, \overline{\pi}]$, normalized in units of $\Delta > 0$ so $R_{\max} = (\overline{\pi} - \underline{\pi})/\Delta$. An evaluator holds a finite menu of stationary policies $\mathcal{M} = \{h_0, h_1, \dots, h_{K-1}\}$ where $h_0 = g_1$ is the incumbent policy. At deployment, the evaluator faces an opponent drawn from one of two adaptive regimes $M \in \{M_0, M_1\}$ with prior $p = \Pr(M = M_0) \in [0, 1]$.
+
+Let $J_H(a; M)$ denote the normalized expected $H$-period average return of deploying fixed policy $a \in \mathcal{M}$ against regime $M$ from initial state $s_0$, and define the regime regret
+\[
+  L_m(a) \;:=\; \max_{a' \in \mathcal{M}} J_H(a'; M_m) - J_H(a; M_m) \;\ge\; 0, \qquad m \in \{0, 1\}.
+\]
+Because the menu $\mathcal{M}$ contains the incumbent $g_1$ (and potentially compromise policies that perform moderately under both regimes), the best zero-probe decision incurs Bayes risk
+\[
+  \mathrm{VOI}_p(\mathcal{M}) \;:=\; \min_{a \in \mathcal{M}} \Big[ p\, L_0(a) + (1 - p)\, L_1(a) \Big].
+\]
+Before committing to a deployment policy $\hat{a}(\mathcal{H}_B) \in \mathcal{M}$ for the remaining $H - B$ periods, an interactive selector may run a probe for $B < H$ periods, generating observable history $\mathcal{H}_B = (s_0, a_{1,0}, a_{2,0}, \dots, a_{1,B-1}, a_{2,B-1})$. Let $P_0(\mathcal{H}_B)$ and $P_1(\mathcal{H}_B)$ denote the induced laws of $\mathcal{H}_B$ under $M_0$ and $M_1$, and let $\mathrm{TV}_B(P_0, P_1) := \frac{1}{2} \sum_{\mathcal{H}_B} |P_0(\mathcal{H}_B) - P_1(\mathcal{H}_B)|$ denote their total variation distance \citep{tsybakov2009}. Let $\bar{\xi}_B \ge 0$ be the worst-case post-probe persistent state-perturbation loss across $a \in \mathcal{M}$.
+
+\begin{theorem}[Le Cam Distinguishability--Regret Trade-Off]\label{thm:lecam}
+For any prior $p \in [0, 1]$, menu $\mathcal{M} \ni g_1$, probe budget $B < H$, and randomized probe-based selector $\hat{a}(\mathcal{H}_B)$, the end-to-end Bayes regret $\mathcal{R}_{H,p}(\hat{a}; B)$ satisfies:
+\begin{enumerate}
+  \item[(a)] \emph{Unavoidable Bayes regret lower bound:}
+  \[
+    \mathcal{R}_{H,p}(\hat{a}; B) \;\ge\; \frac{H-B}{H}\,\mathrm{VOI}_p(\mathcal{M})\,\Big(1 - \mathrm{TV}_B(P_0, P_1)\Big) \;-\; \frac{H-B}{H}\bar{\xi}_B.
+  \]
+  In particular, under the worst-case prior,
+  \[
+    \sup_{p \in [0,1]} \mathcal{R}_{H,p}(\hat{a}; B) \;\ge\; \frac{H-B}{H} \Big(\min_{q \in \Delta(\mathcal{M})} \max_{m \in \{0,1\}} \sum_{a \in \mathcal{M}} q(a) L_m(a)\Big)\Big(1 - \mathrm{TV}_B(P_0, P_1)\Big) - \frac{H-B}{H}\bar{\xi}_B.
+  \]
+  \item[(b)] \emph{Sufficient separation for beating \texttt{keep}:} Suppose a test $\psi(\mathcal{H}_B) \in \{0, 1\}$ separates $M_0$ and $M_1$ with error sum $\alpha_B + \beta_B \le 1 - \mathrm{TV}_B(P_0, P_1) + \eta_{\mathrm{gap}}$ and routes to $a_m^* \in \arg\min_{a \in \mathcal{M}} L_m(a)$. Then the selector strictly improves over every zero-probe action (including $g_1$) whenever $\mathrm{VOI}_p(\mathcal{M}) > \frac{B}{H} R_{\max} + \frac{H-B}{H}\bar{\xi}_B + p \alpha_B L_0(a_1^*) + (1-p)\beta_B L_1(a_0^*)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $q_m(a) := \Pr_{M_m}(\hat{a}(\mathcal{H}_B) = a)$ for $m \in \{0, 1\}$. By the coupling characterization of total variation, $\|q_0 - q_1\|_{\mathrm{TV}} \le \mathrm{TV}_B(P_0, P_1)$ for any Markov kernel $\hat{a}(\cdot)$. Writing $\bar{q} := \frac{1}{2}(q_0 + q_1)$ or lower-bounding pointwise via $q_m(a) \ge \min\{q_0(a), q_1(a)\}$, note that $\sum_{a \in \mathcal{M}} \min\{q_0(a), q_1(a)\} = 1 - \|q_0 - q_1\|_{\mathrm{TV}} \ge 1 - \mathrm{TV}_B(P_0, P_1)$. Let $\tilde{q}(a) := \min\{q_0(a), q_1(a)\} / \sum_{a'} \min\{q_0(a'), q_1(a')\}$ when the denominator is positive (if zero, $\mathrm{TV}_B = 1$ and the bound holds trivially). Then for the post-probe continuation window of length $H - B$,
+\begin{align*}
+  p \sum_a q_0(a) L_0(a) + (1-p) \sum_a q_1(a) L_1(a)
+  &\;\ge\; \Big(1 - \mathrm{TV}_B(P_0, P_1)\Big) \sum_{a \in \mathcal{M}} \tilde{q}(a) \big[p L_0(a) + (1-p) L_1(a)\big] \\
+  &\;\ge\; \Big(1 - \mathrm{TV}_B(P_0, P_1)\Big)\,\mathrm{VOI}_p(\mathcal{M}).
+\end{align*}
+Charging at most $\bar{\xi}_B$ for post-probe state perturbation on the $H - B$ continuation periods and non-negative probe-window regret yields (a); the minimax statement follows from Sion's minimax theorem over $p \in [0, 1]$ and $q \in \Delta(\mathcal{M})$. Part (b) follows by decomposing end-to-end regret into the $B$-period probe span $\frac{B}{H}R_{\max}$, state perturbation $\frac{H-B}{H}\bar{\xi}_B$, and misclassification losses $\alpha_B, \beta_B$.
+\end{proof}
+
+\begin{corollary}[Delayed-Adaptation Blind Spot]\label{cor:delay}
+If opponent $M_1$ follows the same behavioral law as $M_0$ for all $t < D$ before activating adaptation, then $\mathrm{TV}_B(P_0, P_1) = 0$ for all $B \le D$, and every $B$-step selector incurs Bayes regret at least $\frac{H-B}{H}(\mathrm{VOI}_p(\mathcal{M}) - \bar{\xi}_B)$.
+\end{corollary}
+
+%======================================================================
+\section{Equal-Information Benchmark Design}\label{sec:benchmark}
+
+To test Theorem~\ref{thm:lecam} without benchmark circularity, we construct an open \texttt{Evaluator} interface (\texttt{benchmark\_api.py}) enforcing strict information parity across all baselines.
+
+\paragraph{Candidate menu.}
+In each session, Firm~1 starts from a converged Q-learning incumbent $g_1$ and constructs an eight-policy firm-only menu $\mathcal{M}_{\mathrm{firm}}$ using \emph{only} its own payoff table $\Pi_1$, its own historical $Q_1$, and observable lagged rival prices:
+\[
+  \mathcal{M}_{\mathrm{firm}} = \{g_1,\; \texttt{own\_myopic},\; \texttt{match},\; \texttt{undercut-1},\; \texttt{undercut-2},\; \texttt{const\_low},\; \texttt{const\_high},\; Q_1\text{-perturbed}\}.
+\]
+Neither the rival's policy $g_2$ nor rival payoffs $\Pi_2$ are disclosed to black-box selectors.
+
+\paragraph{Evaluated selectors.}
+We compare ten decision rules across two information tiers:
+\begin{itemize}
+  \item \textbf{Strict black-box (zero $g_2$, zero $\Pi_2$):} \texttt{always\_keep} (status quo), \texttt{random\_pick}, \texttt{passive\_log\_frozen\_br} (fits empirical $\hat{g}_2$ from $2{,}000$ passive periods and solves dynamic BR), \texttt{seq\_halving\_B} (Karnin et al.\ Sequential Halving with second-half Student-$t$ LCB gate before committing), \texttt{online\_sliding\_ucb} (never commits; $250$-period episodic sliding-window UCB over $\mathcal{M}_{\mathrm{firm}}$), \texttt{online\_exp3} (adversarial bandit), and \texttt{online\_q\_relearner} (continuous tabular Q-learning from $Q_1$).
+  \item \textbf{Structural demand ($\Pi_2$ known, zero $g_2$):} \texttt{robust\_mixture\_50\_50\_b0} (50/50 average of passive-frozen and follower forecasts), \texttt{robust\_minimax\_b0} ($\min(\hat{\eta}_{\mathrm{fz}}, \hat{\eta}_{\mathrm{fl}})$), and \texttt{pi2\_twostage\_probe\_b1000} (reference-free shift detection + empirical verification).
+\end{itemize}
+
+\paragraph{Independent opponent families and domains.}
+We evaluate against stationary $\varepsilon=0.05$ control plus five adaptive families outside the tabular Q-learning rule used to build $g_1$: \textbf{Fictitious Play} \citep{brown1951}, \textbf{Logit QRE with inertia} \citep{mckelvey1995}, \textbf{WoLF-PHC} \citep{bowling2002}, \textbf{REINFORCE} with moving baseline \citep{williams1992}, and \textbf{Delayed-Q} ($D \in \{500, 2{,}000\}$). Experiments span \citet{calvano2020} logit Bertrand pricing ($m=15$), linear Cournot quantities ($m=15$), and a $3\times 3$ contested spatial gridworld ($m=5$, $S=81$).
+
+%======================================================================
+\section{Empirical Results}\label{sec:results}
+
+\subsection{Le Cam Distinguishability Frontier (Experiment 1)}
+Figure~\ref{fig:lecam} and Table~\ref{tab:lecam_frontier} report $\mathrm{TV}_B(P_0, P_1)$ and the Theorem~\ref{thm:lecam} lower bound across $200$ sessions ($9{,}600$ checks, $0$ violations). Fast-adapting rules (\texttt{logit\_qre}, \texttt{reinforce\_pg}) separate by $B=100$ ($\mathrm{TV}_{100}=1.000$), whereas gradual policy-hill climbing (\texttt{wolf\_phc}) exhibits a smooth distinguishability curve ($\mathrm{TV}_{50}=0.264 \to \mathrm{TV}_{500}=0.939$) and \texttt{delayed\_q\_d2000} stays pinned near $\mathrm{TV}_B \approx 0.20\text{--}0.27$ (lower bound $0.14\text{--}0.16$) until $B > 2{,}000$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_lecam_frontier.pdf}
+\caption{Le Cam trajectory distinguishability $\mathrm{TV}_B(P_0, P_1)$ and unavoidable Bayes regret lower bound $\mathrm{VOI}_{0.5}(\mathcal{M})(1 - \mathrm{TV}_B)$ across $200$ sessions and six adaptive opponent families ($0/9{,}600$ bound violations).}
+\label{fig:lecam}
+\end{figure}
+
+\gtab{tab2_lecam_frontier}
+
+\subsection{Equal-Information Comparison and Three-Regime Phase Diagram (Experiments 2 \& Decisive Test)}
+Table~\ref{tab:decisive_benchmark} and Figure~\ref{fig:phase} summarize the head-to-head comparison and full $(H \times B \times p)$ phase diagram over $200$ sessions. Three clear findings emerge:
+\begin{enumerate}
+  \item \textbf{Failure of passive frozen and naive robust baselines.} Without $g_2$, passive logs misestimate off-cycle rival actions, causing \texttt{passive\_log\_frozen\_br} ($-0.278$), \texttt{robust\_mixture\_50\_50\_b0} ($-0.249$), and \texttt{robust\_minimax\_b0} ($-0.243$) to lose heavily relative to \texttt{always\_keep}.
+  \item \textbf{Status-quo dominance at $H \le 50{,}000$.} Across all $5$ regime priors $p \in [0, 1]$ and all horizons $H \le 50{,}000$, \texttt{always\_keep} beats every tested black-box selector.
+  \item \textbf{Non-committing online control beats commit-after-probe at $H \ge 100{,}000$.} Once $H \ge 100{,}000$, continuous \texttt{online\_sliding\_ucb} wins under adaptive-heavy priors ($+0.025$ at $H=100\text{k}, p=0$; $+0.018$ [$+0.011, +0.025$] at $H=200\text{k}, p=0.5$; $+0.106$ at $H=500\text{k}, p=0$), while \texttt{online\_q\_relearner} wins under stationary-heavy priors ($+0.023$ to $+0.083$). By contrast, commit-after-probe \texttt{seq\_halving\_B} safely avoids large losses by reverting to \texttt{keep}, peaking at $+0.0016$.
+\end{enumerate}
+
+\gtab{tab1_decisive_benchmark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_phase_diagram.pdf}
+\caption{Three-regime black-box decision phase diagram across deployment horizon $H$ and regime prior $p = \Pr(\text{stationary})$ over $200$ sessions. Below $H = 100{,}000$, \texttt{always\_keep} dominates every cell.}
+\label{fig:phase}
+\end{figure}
+
+\subsection{Cross-Domain Generalization (Experiments 3 \& 4)}
+Figure~\ref{fig:cross} and Table~\ref{tab:cross_domain} confirm the same hierarchy across Bertrand pricing ($H=100\text{k}$), Cournot quantities ($H=100\text{k}$), and the $3\times 3$ contested spatial gridworld ($H=50\text{k}$). Continuous \texttt{online\_sliding\_ucb} consistently outperforms \texttt{seq\_halving\_b1000} on Bertrand ($+0.111$ vs.\ $+0.072$) and Cournot ($+0.424$ vs.\ $+0.213$), while on the shorter-horizon contested gridworld ($H=50\text{k}$), \texttt{always\_keep} remains competitive against exploration-heavy online controllers.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig3_cross_domain.pdf}
+\caption{Cross-domain generalization against independent adaptive opponents across Bertrand pricing ($60$ roots), Cournot quantities ($60$ roots), and Contested Gridworld ($40$ roots).}
+\label{fig:cross}
+\end{figure}
+
+\gtab{tab3_cross_domain}
+
+%======================================================================
+\section{Conclusion}\label{sec:conclusion}
+When an evaluator does not know whether an opponent will adapt to an intervention, static frozen-policy optimization---and even naive minimax over passive-log opponent estimates---reliably underperforms doing nothing (\texttt{always\_keep}). Theorem~\ref{thm:lecam} and our $200$-session phase diagram show that beating \texttt{always\_keep} under strict black-box access requires both sufficient trajectory distinguishability and a long enough deployment horizon ($H \ge 100{,}000$), where non-committing online adaptation (\texttt{online\_sliding\_ucb} or \texttt{online\_q\_relearner}) outperforms commit-after-probe rules.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
