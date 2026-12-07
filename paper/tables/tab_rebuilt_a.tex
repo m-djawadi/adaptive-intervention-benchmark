@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Paired CRN fallback loss ($B=1{,}000$, $20$ paired rollouts/cell across 50 sessions; signed difference \texttt{always\_keep} minus probe-then-revert). \texttt{keep (g1)} serves as exact null control ($0.0000$ across all rivals). Persistent fallback harm survives constant $\varepsilon=0.05$ (\texttt{q\_const\_eps005}). Across $N=1200$ audited policies, passive-log occupancy divergence correlates more strongly than unweighted $L_1$ ($\rho_s=+0.2501$ vs.\ $+0.1725$ on decaying-$Q$; $+0.1491$ vs.\ $+0.0770$ on constant-$\varepsilon$ $Q$).}
+\label{tab:rebuilt_crn}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Rival family & Probe $\pi$ & Probe $[0,B)$ & Post ($1\text{k}$) [95\% CI] & Post ($T=199\text{k}$) [95\% CI] \\
+\midrule
+\texttt{stationary\_eps005} & \texttt{keep (g1)} & +0.0000 & +0.0000 [+0.0000, +0.0000] & +0.0000 [+0.0000, +0.0000] \\
+\texttt{stationary\_eps005} & \texttt{const\_low} & +0.5615 & +0.0018 [+0.0016, +0.0020] & +0.0000 [+0.0000, +0.0000] \\
+\texttt{logit\_qre\_inertia} & \texttt{const\_low} & $-$0.0362 & $-$0.0036 [$-$0.0136, +0.0055] & +0.0000 [$-$0.0001, +0.0001] \\
+\texttt{fictitious\_play} & \texttt{const\_low} & +0.0323 & $-$0.0226 [$-$0.0254, $-$0.0194] & +0.0028 [+0.0021, +0.0036] \\
+\texttt{fictitious\_play} & \texttt{undercut-2} & +0.0143 & +0.0090 [+0.0064, +0.0120] & +0.0070 [+0.0064, +0.0077] \\
+\texttt{q\_continuing\_decay} & \texttt{keep (g1)} & +0.0000 & +0.0000 [+0.0000, +0.0000] & +0.0000 [+0.0000, +0.0000] \\
+\texttt{q\_continuing\_decay} & \texttt{const\_low} & +0.3826 & +0.0910 [+0.0517, +0.1340] & +0.0256 [+0.0061, +0.0521] \\
+\texttt{q\_continuing\_decay} & \texttt{own\_myopic} & +0.4484 & +0.1366 [+0.0976, +0.1802] & +0.0282 [$-$0.0019, +0.0648] \\
+\texttt{q\_const\_eps005} & \texttt{keep (g1)} & +0.0000 & +0.0000 [+0.0000, +0.0000] & +0.0000 [+0.0000, +0.0000] \\
+\texttt{q\_const\_eps005} & \texttt{const\_low} & +0.3816 & +0.0900 [+0.0511, +0.1323] & +0.0204 [+0.0056, +0.0401] \\
+\texttt{q\_const\_eps005} & \texttt{own\_myopic} & +0.4474 & +0.1381 [+0.0996, +0.1802] & +0.0213 [+0.0007, +0.0473] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

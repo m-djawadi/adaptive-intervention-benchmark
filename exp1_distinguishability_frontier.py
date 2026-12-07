@@ -34,10 +34,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-P1_ROOT = ROOT / "paper1_pricing_audits"
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "src"))
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "experiments"))
-sys.path.insert(0, str(P1_ROOT / "audit-opponent-models" / "revision"))
+VENDOR = HERE / "vendor"
+sys.path.insert(0, str(VENDOR))
 
 import candidate_sources as cs  # noqa: E402
 from decisive_robust_vs_probe import (  # noqa: E402
@@ -45,7 +43,7 @@ from decisive_robust_vs_probe import (  # noqa: E402
     _init_rival_state,
     _step_independent_rival,
 )
-from persona_and_lowbudget import boot_ci, parse_seed_range  # noqa: E402
+from stats_utils import boot_ci, parse_seed_range  # noqa: E402
 
 OUT_JSON = HERE / "results" / "exp1_distinguishability_frontier.json"
 OUT_MD = HERE / "results" / "exp1_distinguishability_frontier.md"

@@ -38,15 +38,13 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-P1_ROOT = ROOT / "paper1_pricing_audits"
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "src"))
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "experiments"))
-sys.path.insert(0, str(P1_ROOT / "audit-opponent-models" / "revision"))
+VENDOR = HERE / "vendor"
+sys.path.insert(0, str(VENDOR))
 
 import candidate_sources as cs  # noqa: E402
 from decisive_robust_vs_probe import _build_firm_menu_and_passive_est, _init_rival_state  # noqa: E402
 from exp5_info_vs_perturbation import ALL_RIVALS, _ext_eval_online_ucb, _ext_eval_policy_horizons, _ext_eval_seq_halving, _step_ext_rival  # noqa: E402
-from persona_and_lowbudget import boot_ci, parse_seed_range  # noqa: E402
+from stats_utils import boot_ci, parse_seed_range  # noqa: E402
 
 OUT_JSON = HERE / "results" / "stage5_ablations_switch_audit.json"
 OUT_MD = HERE / "results" / "stage5_ablations_switch_audit.md"

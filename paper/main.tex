@@ -29,227 +29,177 @@
 \maketitle
 
 \begin{abstract}
-\noindent When an operator holds a baseline policy $g_1$ with stable incumbent value, testing candidate policies $h \in \mathcal{M}$ against an adaptive opponent introduces a \textbf{history-dependent fallback}: exploratory probes can alter what the opponent has learned so that reverting to $g_1$ no longer recovers the counterfactual return of never having tested (\texttt{always\_keep}). We formulate baseline-relative safe exploration against adaptive agents and derive (1) a continuation-exact Le Cam Bayes regret lower bound separating post-probe continuation benefit $\bar{d}_B^+(\pi)$ from damage $\bar{d}_B^-(\pi)$, and (2) exact branch-conditional identities against the matched $H$-period \texttt{always\_keep} counterfactual $z_B^{\mathrm{keep}}$---verified numerically with zero violations across $64{,}000$ exact finite-system checks and $56{,}000$ matched branch-conditional checks. Across Bertrand pricing, Cournot quantities, and contested spatial gridworlds with stationary, Q-learning, Fictitious Play, Logit QRE, WoLF-PHC, REINFORCE, delayed-Q, and threshold-retaliator opponents, matched counterfactual audits isolate three distinct persistence regimes: rapid forgetting, finite-window retaliation, and hysteretic basin switching in Q-learners. Mechanistically, memory-driven fallback damage vanishes once adaptation delay $D \ge B$, while unweighted $L_1$ policy distance exhibits near-zero correlation with post-revert Q-loss ($\rho_s = -0.050$; $+0.657$ worst-case loss even when $L_1 \le 0.05$). Under strictly black-box LOO features ($\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{BB}}$, zero $g_2$), active \texttt{const\_low} probing yields $+0.228$ net E2E gain on Q-rivals vs.\ $+0.054$ for passive \texttt{keep}. Finally, a behavioral switch audit across $100$ sessions ($8$ rival families) confirms \texttt{PerturbationAwareSafeUCB} genuinely switches away from $g_1$ in $38.8\%$ of sessions ($+0.0108$ conditional gain at $H=200\text{k}$) and cuts severe harm ($\Delta_{\mathrm{keep}} < -0.025$) by $9.5\times$ relative to \texttt{online\_sliding\_ucb} ($3.4\%$ vs.\ $32.4\%$), while revealing a clear safety--return frontier at short horizons.
+\noindent We extend conservative exploration relative to a baseline policy $g_1$ to environments in which the counterparty is itself an adaptive learner, creating a \textbf{history-dependent fallback}: testing candidate policies $h \in \mathcal{M}$ alters what the opponent has learned so that reverting to $g_1$ no longer recovers the counterfactual trajectory of never having probed (\texttt{always\_keep}). We derive a continuation-exact Le Cam Bayes regret lower bound separating post-probe continuation benefit $\bar{d}_B^+(\pi)$ from continuation damage $\bar{d}_B^-(\pi)$, together with exact branch-conditional identities comparing explore-then-deploy/revert rules against the matched counterfactual path $z_B^{\mathrm{keep}}$; on an analytically solvable 2-regime recovery game, the lower bound is non-vacuous and strictly positive across all tested budgets ($6/6$ positive, $0$ violations). Empirically, using a strictly paired common-random-numbers (CRN) benchmark over converged Bertrand pricing incumbents and nine opponent families (including constant-$\varepsilon$ Q-learning controls and held-out unseen families), we show that persistent post-revert fallback loss survives constant $\varepsilon=0.05$ exploration ($+0.0204$ $[+0.0056, +0.0401]$ at $T_{\mathrm{rev}}=199{,}000$ after \texttt{const\_low}, vs.\ $0.0000$ under \texttt{keep} null control and stationary/QRE opponents), and that on-path occupancy divergence correlates more strongly with post-revert Q-loss than unweighted $L_1$ policy distance. Under a strictly zero-oracle dev/test deployment protocol with Bonferroni exact Clopper--Pearson confidence bounds ($\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{CP}}$), active \texttt{const\_low} probing yields $+0.1715$ $[+0.1199, +0.2226]$ net gain on Q-rivals versus $+0.0317$ for passive \texttt{keep} (paired $+0.1399$ $[+0.0964, +0.1834]$, compared with a $+0.2301$ oracle continuation ceiling), while binary routing incurs losses on heterogeneous non-Q rivals. Finally, we compare carryover-aware conservative exploration (\texttt{cc\_ucb}) against Conservative UCB, Garivier--Moulines SW-UCB, batched minimally reactive bandits, Sequential Halving, and Bayesian Policy Reuse (\texttt{bpr\_plus}): on held-out unseen opponent families at $H=200{,}000$, \texttt{cc\_ucb} halts unsafe deployment to eliminate severe harm ($0.0\%$ vs.\ $5.0\%$ Sequential Halving, $15.6\%$ Conservative UCB, $10.0\%$ \texttt{bpr\_plus}), whereas \texttt{bpr\_plus} captures $+0.0217$--$+0.0441$ long-run gains while incurring $54.7\%$--$73.9\%$ severe harm at $H=20{,}000$.
 \end{abstract}
 
 %======================================================================
 \section{Introduction}\label{sec:intro}
 
-An operator deploying an algorithmic policy $g_1$ against another strategic or learning agent faces a clean operational choice: retain the incumbent $g_1$, or switch to a candidate $h$ from a feasible menu $\mathcal{M} \ni g_1$. Prior audits freeze an estimate $\hat{g}_2$ of the opponent's current strategy and select the candidate with highest static value \citep{lopes2026}, yet live evaluations show that opponent updates after deployment can reverse static predictions \citep{malafeev2026,foerster2018}.
+An operator deploying a stationary or converged baseline policy $g_1$ against another strategic or learning agent faces an operational choice: retain $g_1$, or test candidate policies $h \in \mathcal{M} \ni g_1$ to check whether switching improves return. Static audits freeze an estimate $\hat{g}_2$ of the opponent's policy \citep{calvano2020,lopes2026}, yet live deployment interacts with a moving learner whose updates respond to exploratory deviations.
 
-Framing this strictly as ``frozen forecasts fail'' misses the harder sequential decision problem: \emph{how can an evaluator safely improve on keeping $g_1$ when an interactive test both gathers information about the opponent and alters the opponent's state?} Consider two candidate probes: an aggressive undercut rapidly distinguishes a learning rival from a stationary one, but simultaneously teaches the rival to retaliate or unlearn cooperation, so even reverting to $g_1$ no longer recovers the pre-probe payoff.
+This coupling creates a \textbf{history-dependent fallback}: even if an evaluator detects that an exploratory deviation performs poorly and reverts to $g_1$, the opponent's internal state has already shifted from the trajectory it would have followed under \texttt{always\_keep}. Returning to $g_1$ therefore does not necessarily restore the incumbent's pre-test value.
 
-\paragraph{Relationship to safe RL, peer identification, and policy regret.}
-Our setting touches four established literatures, with a specific operational distinction:
-\begin{itemize}
-  \item \textbf{Safe policy improvement (SPIBB and nonstationary extensions).} Classical SPIBB \citep{laroche2019} assumes a fixed MDP, and nonstationary extensions handle exogenous environment drift. Our setting isolates \emph{endogenous, intervention-induced} opponent state changes that erode the counterfactual return of reverting to $g_1$.
-  \item \textbf{Active peer identification and opponent shaping.} Peer-identification methods actively probe to infer opponent type, and opponent shaping intentionally steers another learner's updates \citep{foerster2018}. Rather than shaping toward a new equilibrium or maximizing identification accuracy alone, our evaluator aims to avoid persistent fallback loss relative to a matched \texttt{always\_keep} trajectory.
-  \item \textbf{Adaptive policy regret.} \citet{arora2012} formalize counterfactual policy regret against $m$-memory adaptive adversaries without a baseline outside option; our matched-counterfactual metric evaluates $\Delta_H = J_H(\text{explore/adapt}) - J_H(\text{always\_keep})$.
-\end{itemize}
+\paragraph{Related work and exact conceptual delta.}
+Our formulation sits at the intersection of five established lines of research:
+\begin{enumerate}
+  \item \textbf{Conservative bandits and RL.} Baseline-relative exploration constraints were formalized by \citet{wu2016} and tightened in \citet{garcelon2020aaai,garcelon2020aistats,yang2022} and nonstationary SPIBB \citep{laroche2019,chandak2020}. Whereas MDP conservative exploration already handles state transitions, our setting isolates how a \emph{hidden counterparty optimizer} makes the baseline's own future value depend on the explorer's past tests.
+  \item \textbf{Policy regret and minimally reactive opponents.} \citet{arora2012} and \citet{nguyentang2024} characterize minimax policy regret against $m$-memory adaptive adversaries in Markov games, while \citet{haghtalab2022} study batched minimally reactive play against strategic agents and \citet{clerici2024} analyze bandits with finite memory. We adapt this lens to baseline-relative incumbent fallbacks rather than regret minimization from scratch.
+  \item \textbf{Opponent modeling, exploitation, and shaping.} \citet{hernandezleal2016} and Bayesian Policy Reuse \citep{zheng2018bpr} identify opponent types across episodes, \citet{ganzfried2012} guarantee game-value floors during exploitation, and \citet{deng2019,foerster2018,lu2022mfos} shape no-regret learners. Here, probing acts simultaneously as opponent identification and inadvertent shaping.
+  \item \textbf{Switchback carryover and inaction baselines.} Post-revert fallback damage is mathematically a \emph{carryover effect} from switchback experimental design \citep{bojinov2023,hu2022,farias2022} and generalizes the impulse-response tests of \citet{calvano2020}. Likewise, comparing against the matched \texttt{always\_keep} path parallels the ``inaction rollout'' baseline for side effects \citep{krakovna2018}.
+\end{enumerate}
 
 \paragraph{Operational target definitions.}
-Throughout, let $\Delta_{\mathrm{keep}}(\hat{a}; M) := \big(J_H(\hat{a}; M) - J_H(g_1; M)\big)$ denote an evaluator's realized net per-period payoff gain over \texttt{always\_keep} in regime $M$ (normalized so $0$ is the status quo). Rather than conflating oracle regret with safety, we explicitly distinguish and report four operational criteria:
-(i)~\textbf{Balanced Bayes gain} $\mathbb{E}_{M \sim p}[\Delta_{\mathrm{keep}}(\hat{a}; M)]$ under prior $p = \Pr(M=M_0)$;
-(ii)~\textbf{Worst-regime mean gain} $\min_{m} \mathbb{E}[\Delta_{\mathrm{keep}}(\hat{a}; M_m)]$;
-(iii)~\textbf{Harm rate} $\Pr(\Delta_{\mathrm{keep}} < -0.005)$; and
-(iv)~\textbf{Tail risk} $\mathrm{CVaR}_{0.10}(\Delta_{\mathrm{keep}})$.
+All payoffs are normalized by $\mathrm{gap}_0 > 0$, the session profit gap between joint monopoly and static Nash equilibrium. Let $\Delta_{\mathrm{keep}}(\hat{a}; M) := J_H(\hat{a}; M) - J_H(g_1; M)$ denote the realized difference in $H$-period normalized average payoff relative to a matched \texttt{always\_keep} rollout driven by common random numbers (CRN). We report: (i)~mean net gain $\mathbb{E}[\Delta_{\mathrm{keep}}]$ with session-clustered 95\% bootstrap CIs; (ii)~paired method differences; (iii)~worst-family mean gain; (iv)~harm rate $\Pr(\Delta_{\mathrm{keep}} < -\varepsilon)$ for $\varepsilon \in \{0.005, 0.025\}$ measured identically per \texttt{(session, family)} pair; and (v)~lower tail $\mathrm{CVaR}_{0.10}(\Delta_{\mathrm{keep}})$.
 
 \paragraph{Contributions.}
 \begin{enumerate}
-  \item \textbf{Continuation-exact Le Cam bound and matched fallback identities (Section~\ref{sec:theory}).} Theorem~\ref{thm:lecam} proves an exact continuation-horizon Le Cam bound separating post-probe benefit $\bar{d}_B^+$ from damage $\bar{d}_B^-$, while Proposition~\ref{prop:safe} characterizes branch-conditional safety relative to matched $z_B^{\mathrm{keep}}$ (verified with $0/64{,}000$ and $0/56{,}000$ violations in finite-system checks).
-  \item \textbf{Matched recovery regimes, causal memory drivers, and why unweighted $L_1$ fails (Section~\ref{sec:stages23}).} Across $500{,}000$-period post-revert windows, we isolate fast-forgetting rivals, $1/T_{\mathrm{rev}}$-decaying threshold retaliation, and duration-triggered hysteretic equilibrium shifts in Q-learners; show that $D \ge B$ eliminates fallback damage; and prove over $1{,}400$ audits that unweighted $L_1$ distance is uncorrelated with Q post-revert loss ($\rho_s=-0.050$) whereas visited-state occupancy divergence correlates cleanly ($\rho_s=+0.255$).
-  \item \textbf{Strictly black-box decision value and switch-audited \texttt{PerturbationAwareSafeUCB} (Sections~\ref{sec:stage4}--\ref{sec:stage5}).} Under strictly black-box $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{BB}}$ (zero $g_2$), active \texttt{const\_low} probing yields $+0.228$ net gain vs.\ $+0.054$ for passive \texttt{keep}. In a $100$-session behavioral audit, \texttt{PerturbationAwareSafeUCB} switches away from $g_1$ in $38.8\%$ of sessions ($+0.0108$ conditional gain at $H=200\text{k}$) and cuts severe harm ($<-0.025$) by $9.5\times$ relative to \texttt{online\_sliding\_ucb} ($3.4\%$ vs.\ $32.4\%$).
+  \item \textbf{Continuation-exact Le Cam bound and matched fallback accounting (Section~\ref{sec:theory}).} Theorem~\ref{thm:lecam} bounds Bayes regret relative to post-probe continuation value via $\bar{d}_B^+(\pi)$ and $\bar{d}_B^-(\pi)$, calibrated cleanly on an exact 2-regime DP game ($6/6$ strictly positive bounds, $0$ violations), while Proposition~\ref{prop:safe} decomposes branch-conditional gains against $z_B^{\mathrm{keep}}$.
+  \item \textbf{Strictly paired CRN persistence, constant-$\varepsilon$ control, and on-path predictors (Section~\ref{sec:crn}).} Over $50$ sessions ($20$ paired rollouts/cell), we verify zero bias on \texttt{keep} null controls ($0.0000$), prove Q-learning fallback persistence survives constant $\varepsilon=0.05$ ($+0.0204$ at $199\text{k}$), and show passive-log occupancy divergence predicts Q post-revert loss better than unweighted $L_1$.
+  \item \textbf{Zero-oracle deployable probing and unseen-opponent risk--return frontier (Sections~\ref{sec:deployable}--\ref{sec:ccucb}).} Under a frozen dev/test protocol with exact Clopper--Pearson $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{CP}}$, active \texttt{const\_low} probing earns $+0.1715$ $[+0.1199, +0.2226]$ vs.\ $+0.0317$ for passive \texttt{keep} on Q-rivals (and exposes failure when binary routing pools heterogeneous non-Q opponents). Across seen and held-out unseen opponent families, carryover-aware \texttt{cc\_ucb} achieves $0.0\%$ severe harm on held-out opponents at $200\text{k}$ (halting unsafe deployment), delineating a clear frontier against high-gain, higher-harm \texttt{bpr\_plus}.
 \end{enumerate}
 
 %======================================================================
-\section{Theory: Continuation Regret and Safe Improvement}\label{sec:theory}
+\section{Theory: Continuation Regret and Matched Fallback}\label{sec:theory}
 
-Consider a two-agent repeated Markov game starting from pre-probe joint state $z_0 = (s_0, \theta_0)$, where $\theta_0$ encodes the opponent's internal optimizer state (such as $Q_2$, empirical frequencies, or policy logits) under rival regime $M \in \{M_0, M_1\}$ with prior $p_0 = p$, $p_1 = 1 - p$. Let $\mathcal{M} = \{h_0, \dots, h_{K-1}\}$ be a finite menu of candidate policies with incumbent $h_0 = g_1$.
-
-Over total horizon $H$ and probe budget $B < H$, an interactive selector runs a probe policy $\pi$ for $t \in [0, B)$, generating observable history $\mathcal{H}_B$ (with law $P_m^\pi(\mathcal{H}_B)$ under regime $M_m$) and post-probe joint state $z_B^\pi$. It then selects a deployment policy $\hat{a}(\mathcal{H}_B) \in \mathcal{M}$ for the remaining $H - B$ periods. Let $J_T(a; M_m, z)$ denote the expected normalized $T$-period average payoff of running policy $a$ starting from state $z$ under regime $M_m$. To eliminate full-horizon vs.\ continuation-horizon mismatches, define:
-\begin{itemize}
-  \item \textbf{Unperturbed continuation regret:} $L_m^{\mathrm{post}}(a) := \max_{a' \in \mathcal{M}} J_{H-B}(a'; M_m, z_0) - J_{H-B}(a; M_m, z_0) \ge 0$, and zero-probe continuation Bayes risk $\mathrm{VOI}_p^{\mathrm{post}}(\mathcal{M}) := \min_{a \in \mathcal{M}} [p L_0^{\mathrm{post}}(a) + (1-p) L_1^{\mathrm{post}}(a)]$.
-  \item \textbf{Separated worst-history continuation benefit and damage:}
-  \begin{align*}
-    \bar{d}_B^+(\pi) &\;:=\; \max_{m \in \{0,1\}} \max_{a \in \mathcal{M}} \sup_{\mathcal{H}_B \in \mathrm{supp}(P_m^\pi)} \big[\mathbb{E}[J_{H-B}(a; M_m, z_B^\pi) \mid \mathcal{H}_B, M_m] - J_{H-B}(a; M_m, z_0)\big]_+, \\
-    \bar{d}_B^-(\pi) &\;:=\; \max_{m \in \{0,1\}} \max_{a \in \mathcal{M}} \sup_{\mathcal{H}_B \in \mathrm{supp}(P_m^\pi)} \big[J_{H-B}(a; M_m, z_0) - \mathbb{E}[J_{H-B}(a; M_m, z_B^\pi) \mid \mathcal{H}_B, M_m]\big]_+.
-  \end{align*}
-  Notice $\bar{d}_B^+(\pi)$ bounds how much probing can \emph{help} continuation value (which relaxes a regret lower bound), whereas $\bar{d}_B^-(\pi)$ bounds how much probing can \emph{hurt} continuation value (which inflates achievable regret).
-  \item \textbf{Signed probe-window comparator offset:}
-  \[
-    \delta_{\mathrm{probe},m}(\pi) \;:=\; \frac{1}{H}\Big[ H \max_{a \in \mathcal{M}} J_H(a; M_m, z_0) - B J_B(\pi; M_m, z_0) - (H-B)\max_{a' \in \mathcal{M}} J_{H-B}(a'; M_m, z_0) \Big].
-  \]
-\end{itemize}
-Notice $\delta_{\mathrm{probe},m}(\pi)$ can be negative when the probe earns more during $[0, B)$ than the full-horizon oracle. Let $\mathrm{TV}_B(P_0^\pi, P_1^\pi) := \frac{1}{2}\sum_{\mathcal{H}_B}|P_0^\pi(\mathcal{H}_B) - P_1^\pi(\mathcal{H}_B)|$ \citep{tsybakov2009}.
+Consider a repeated Markov game starting at joint state $z_0 = (s_0, \theta_0, 0)$, where $\theta_0$ records the opponent's optimizer state and time index $t$ is part of $z_t$ whenever updates use time-dependent schedules, under regime $M \in \{M_0, M_1\}$ with prior $p_0 = p$, $p_1 = 1 - p$. Over horizon $H$ and probe budget $B < H$, a probe policy $\pi$ runs on $[0, B)$, generating observable history $\mathcal{H}_B \sim P_m^\pi$ and post-probe state $z_B^\pi$, followed by selector $\hat{a}(\mathcal{H}_B) \in \mathcal{M} \ni g_1$ on $[B, H)$. Let $J_T(a; M_m, z)$ denote expected $T$-period normalized average payoff starting from state $z$, and define:
+\begin{align*}
+  L_m^{\mathrm{post}}(a) &\;:=\; \max_{a' \in \mathcal{M}} J_{H-B}(a'; M_m, z_0) - J_{H-B}(a; M_m, z_0) \ge 0, \\
+  \mathrm{VOI}_p^{\mathrm{post}}(\mathcal{M}) &\;:=\; \min_{a \in \mathcal{M}} \big[p L_0^{\mathrm{post}}(a) + (1-p) L_1^{\mathrm{post}}(a)\big], \\
+  \bar{d}_B^+(\pi) &\;:=\; \max_{m \in \{0,1\}} \max_{a \in \mathcal{M}} \sup_{\mathcal{H}_B \in \mathrm{supp}(P_m^\pi)} \big[\mathbb{E}[J_{H-B}(a; M_m, z_B^\pi) \mid \mathcal{H}_B, M_m] - J_{H-B}(a; M_m, z_0)\big]_+, \\
+  \bar{d}_B^-(\pi) &\;:=\; \max_{m \in \{0,1\}} \max_{a \in \mathcal{M}} \sup_{\mathcal{H}_B \in \mathrm{supp}(P_m^\pi)} \big[J_{H-B}(a; M_m, z_0) - \mathbb{E}[J_{H-B}(a; M_m, z_B^\pi) \mid \mathcal{H}_B, M_m]\big]_+, \\
+  \delta_{\mathrm{probe},m}(\pi) &\;:=\; \frac{1}{H}\Big[ H \max_{a \in \mathcal{M}} J_H(a; M_m, z_0) - B J_B(\pi; M_m, z_0) - (H-B)\max_{a' \in \mathcal{M}} J_{H-B}(a'; M_m, z_0) \Big].
+\end{align*}
 
 \begin{theorem}[Continuation-Exact Le Cam Regret Bound]\label{thm:lecam}
-For any prior $p \in [0, 1]$, menu $\mathcal{M} \ni g_1$, probe $\pi$ of length $B < H$, and randomized selector $\hat{a}(\mathcal{H}_B)$, the end-to-end full-horizon Bayes regret $\mathcal{R}_{H,p}(\hat{a}; B) := \sum_{m=0}^1 p_m \big(\max_{a \in \mathcal{M}} J_H(a; M_m, z_0) - J_{H,\mathrm{e2e}}(\pi, \hat{a}; M_m)\big)$ satisfies:
+For any prior $p \in [0, 1]$, menu $\mathcal{M} \ni g_1$, probe $\pi$ of length $B < H$, and randomized selector $\hat{a}(\mathcal{H}_B)$, the end-to-end Bayes regret $\mathcal{R}_{H,p}(\hat{a}; B) := \sum_{m=0}^1 p_m (\max_{a} J_H(a; M_m, z_0) - J_{H,\mathrm{e2e}}(\pi, \hat{a}; M_m))$ satisfies
 \[
-  \mathcal{R}_{H,p}(\hat{a}; B) \;\ge\; \sum_{m=0}^1 p_m\,\delta_{\mathrm{probe},m}(\pi) \;+\; \frac{H-B}{H}\Big[\mathrm{VOI}_p^{\mathrm{post}}(\mathcal{M})\big(1 - \mathrm{TV}_B(P_0^\pi, P_1^\pi)\big) - \bar{d}_B^+(\pi)\Big].
+  \mathcal{R}_{H,p}(\hat{a}; B) \;\ge\; \sum_{m=0}^1 p_m\,\delta_{\mathrm{probe},m}(\pi) \;+\; \frac{H-B}{H}\Big[\mathrm{VOI}_p^{\mathrm{post}}(\mathcal{M})\big(1 - \mathrm{TV}_B(P_0^\pi, P_1^\pi)\big) - \bar{d}_B^+(\pi)\Big],
 \]
-Moreover, $\sup_{p \in [0,1]} [\mathcal{R}_{H,p}(\hat{a}; B) - \sum_m p_m \delta_{\mathrm{probe},m}(\pi)] \ge \frac{H-B}{H}\big[\big(\min_{q \in \Delta(\mathcal{M})}\max_{m} \sum_a q(a) L_m^{\mathrm{post}}(a)\big)(1 - \mathrm{TV}_B) - \bar{d}_B^+(\pi)\big]$. Conversely, a Bayes classifier $\psi(\mathcal{H}_B)$ separating $P_0^\pi, P_1^\pi$ achieves regret at most $\sum_m p_m \delta_{\mathrm{probe},m}(\pi) + \frac{H-B}{H}\big[\max\{p, 1-p\}\max_{m,a} L_m^{\mathrm{post}}(a)(1 - \mathrm{TV}_B) + \bar{d}_B^-(\pi)\big]$.
+where $\mathrm{TV}_B(P_0^\pi, P_1^\pi) = \frac{1}{2}\sum_{\mathcal{H}_B}|P_0^\pi(\mathcal{H}_B) - P_1^\pi(\mathcal{H}_B)|$ \citep{tsybakov2009}. Conversely, a Bayes classifier separating $P_0^\pi, P_1^\pi$ achieves regret at most $\sum_m p_m \delta_{\mathrm{probe},m}(\pi) + \frac{H-B}{H}[\max\{p, 1-p\}\max_{m,a} L_m^{\mathrm{post}}(a)(1 - \mathrm{TV}_B) + \bar{d}_B^-(\pi)]$.
 \end{theorem}
 
 \begin{proof}
-Expanding the end-to-end return
-\[
-  J_{H,\mathrm{e2e}}(\pi, \hat{a}; M_m) = \frac{B}{H} J_B(\pi; M_m, z_0) + \frac{H-B}{H} \mathbb{E}_{M_m}\big[J_{H-B}(\hat{a}(\mathcal{H}_B); M_m, z_B^\pi)\big]
-\]
-and adding and subtracting $\frac{H-B}{H}\max_{a'} J_{H-B}(a'; M_m, z_0)$ yields the exact decomposition
-\begin{multline*}
-  \mathcal{R}_{H,p}(\hat{a}; B) = \sum_{m=0}^1 p_m \delta_{\mathrm{probe},m}(\pi) \\
-  + \frac{H-B}{H} \sum_{m=0}^1 p_m \mathbb{E}_{M_m}\big[\max_{a' \in \mathcal{M}} J_{H-B}(a'; M_m, z_0) - J_{H-B}(\hat{a}(\mathcal{H}_B); M_m, z_B^\pi)\big].
-\end{multline*}
-Adding and subtracting $J_{H-B}(\hat{a}(\mathcal{H}_B); M_m, z_0)$ inside the continuation expectation gives
-\[
-  J_{H-B}(a; M_m, z_0) - \mathbb{E}\big[J_{H-B}(a; M_m, z_B^\pi) \mid \mathcal{H}_B, M_m\big] \;\ge\; -\bar{d}_B^+(\pi)
-\]
-for every history $\mathcal{H}_B$ and action $a \in \mathcal{M}$, and symmetrically $\le \bar{d}_B^-(\pi)$ for the upper bound. Writing $q_m(a) := \Pr_{M_m}(\hat{a}(\mathcal{H}_B) = a)$, data processing gives $\|q_0 - q_1\|_{\mathrm{TV}} \le \mathrm{TV}_B(P_0^\pi, P_1^\pi)$, so $\sum_{a} \min\{q_0(a), q_1(a)\} \ge 1 - \mathrm{TV}_B(P_0^\pi, P_1^\pi)$. Letting $\tilde{q}(a) \propto \min\{q_0(a), q_1(a)\}$ when the sum is positive (if zero, $\mathrm{TV}_B = 1$ and nonnegativity of $L_m^{\mathrm{post}}$ yields the bound), we obtain $\sum_{m=0}^1 p_m \sum_a q_m(a) L_m^{\mathrm{post}}(a) \ge (1 - \mathrm{TV}_B)\mathrm{VOI}_p^{\mathrm{post}}(\mathcal{M})$. Taking $\sup_{p \in [0,1]}$ and applying Sion's minimax theorem gives the worst-prior bound; substituting the Bayes optimal error sum $\alpha_B + \beta_B \le 1 - \mathrm{TV}_B$ alongside $\bar{d}_B^-(\pi)$ gives the upper bound.
+Expanding $J_{H,\mathrm{e2e}}(\pi, \hat{a}; M_m) = \frac{B}{H}J_B(\pi; M_m, z_0) + \frac{H-B}{H}\mathbb{E}_{M_m}[J_{H-B}(\hat{a}; M_m, z_B^\pi)]$ and adding/subtracting $\frac{H-B}{H}\max_{a'} J_{H-B}(a'; M_m, z_0)$ isolates $\sum_m p_m \delta_{\mathrm{probe},m}$. Inserting $J_{H-B}(\hat{a}; M_m, z_0) - \mathbb{E}[J_{H-B}(\hat{a}; M_m, z_B^\pi)\mid\mathcal{H}_B, M_m] \ge -\bar{d}_B^+(\pi)$ (and $\le \bar{d}_B^-(\pi)$ for the upper bound) yields the perturbation terms. Writing $q_m(a) = \Pr_{M_m}(\hat{a}=a)$, data processing gives $\sum_a \min\{q_0(a), q_1(a)\} \ge 1 - \mathrm{TV}_B$; normalizing $\tilde{q}(a) \propto \min\{q_0(a), q_1(a)\}$ (or noting $L_m^{\mathrm{post}}\ge 0$ when zero) gives $(1 - \mathrm{TV}_B)\mathrm{VOI}_p^{\mathrm{post}}(\mathcal{M})$.
 \end{proof}
 
 \begin{corollary}[Delayed-Adaptation Blind Spot]\label{cor:delay}
-If $M_1$ shares $M_0$'s transition kernel for all $t < D$ before adapting, then $\mathrm{TV}_B(P_0^\pi, P_1^\pi) = 0$ for every probe of length $B \le D$.
+If $M_1$ shares $M_0$'s transition kernel and observable action distribution for all $t < D$ without recording probe actions into future transitions, then $\mathrm{TV}_B(P_0^\pi, P_1^\pi) = 0$ for every $B \le D$.
 \end{corollary}
 
-Oracle regret relative to $\max_{a'} J_H(a'; M_m)$ does not measure whether a selector beats the matched counterfactual \texttt{always\_keep} trajectory starting at $z_0$ and reaching $z_B^{\mathrm{keep}}$ after $B$ periods of $g_1$.
+Note that Theorem~\ref{thm:lecam} can be vacuous when $\bar{d}_B^+(\pi)$ is large; Section~\ref{sec:theory_cal} measures its exact tightness in an analytically solvable recovery game alongside empirical carryover scaling.
 
 \begin{proposition}[Branch-Conditional Comparison Against Matched \texttt{always\_keep}]\label{prop:safe}
-Let $z_B^{\mathrm{keep}}$ denote the random joint state reached after running $g_1$ for $B$ periods from $z_0$ under regime $M_m$, so $J_H(g_1; M_m, z_0) = \frac{B}{H}J_B(g_1; M_m, z_0) + \frac{H-B}{H}\mathbb{E}_{M_m}[J_{H-B}(g_1; M_m, z_B^{\mathrm{keep}})]$. Suppose binary test $\psi(\mathcal{H}_B) \in \{\mathrm{rev}, \mathrm{dep}\}$ reverts to $g_1$ or deploys $a_1^*$ with error rates $\alpha_B = \Pr_{M_0}(\psi=\mathrm{dep})$ and $\beta_B = \Pr_{M_1}(\psi=\mathrm{rev})$ ($\alpha_B + \beta_B \ge 1 - \mathrm{TV}_B$). Define the \emph{branch-conditional} matched gains:
-\begin{align*}
-  \Delta_{\mathrm{rev},m}(\pi \mid \psi=\mathrm{rev}) &\;:=\; \mathbb{E}_{M_m}\big[J_{H-B}(g_1; M_m, z_B^\pi) \mid \psi=\mathrm{rev}\big] - \mathbb{E}_{M_m}\big[J_{H-B}(g_1; M_m, z_B^{\mathrm{keep}})\big], \\
-  \Delta_{\mathrm{dep},m}(\pi \mid \psi=\mathrm{dep}) &\;:=\; \mathbb{E}_{M_m}\big[J_{H-B}(a_1^*; M_m, z_B^\pi) \mid \psi=\mathrm{dep}\big] - \mathbb{E}_{M_m}\big[J_{H-B}(g_1; M_m, z_B^{\mathrm{keep}})\big].
-\end{align*}
-Then the exact matched baseline-relative gains $\Delta_H(\psi; M_m) := J_{H,\mathrm{e2e}}(\pi, \psi; M_m) - J_H(g_1; M_m, z_0)$ satisfy:
+Let $z_B^{\mathrm{keep}}$ be the joint state reached after running $g_1$ for $B$ periods from $z_0$. For any binary test $\psi(\mathcal{H}_B) \in \{\mathrm{rev}, \mathrm{dep}\}$ reverting to $g_1$ or deploying $a_1^*$ with $\alpha_B = \Pr_{M_0}(\psi=\mathrm{dep})$ and $\beta_B = \Pr_{M_1}(\psi=\mathrm{rev})$, define branch-conditional gains $\Delta_{\mathrm{rev},m}(\pi \mid \psi=\mathrm{rev}) := \mathbb{E}_{M_m}[J_{H-B}(g_1; M_m, z_B^\pi)\mid \psi=\mathrm{rev}] - \mathbb{E}_{M_m}[J_{H-B}(g_1; M_m, z_B^{\mathrm{keep}})]$ and analogously $\Delta_{\mathrm{dep},m}$. Then $\Delta_H(\psi; M_m) := J_{H,\mathrm{e2e}}(\pi,\psi; M_m) - J_H(g_1; M_m, z_0)$ satisfies:
 \begin{align*}
   \Delta_H(\psi; M_0) &\;=\; \frac{B}{H}\Delta_B(\pi; M_0) + \frac{H-B}{H}\big[(1 - \alpha_B)\Delta_{\mathrm{rev},0}(\pi \mid \psi=\mathrm{rev}) + \alpha_B \Delta_{\mathrm{dep},0}(\pi \mid \psi=\mathrm{dep})\big], \\
-  \Delta_H(\psi; M_1) &\;=\; \frac{B}{H}\Delta_B(\pi; M_1) + \frac{H-B}{H}\big[(1 - \beta_B)\Delta_{\mathrm{dep},1}(\pi \mid \psi=\mathrm{dep}) + \beta_B \Delta_{\mathrm{rev},1}(\pi \mid \psi=\mathrm{rev})\big],
+  \Delta_H(\psi; M_1) &\;=\; \frac{B}{H}\Delta_B(\pi; M_1) + \frac{H-B}{H}\big[(1 - \beta_B)\Delta_{\mathrm{dep},1}(\pi \mid \psi=\mathrm{dep}) + \beta_B \Delta_{\mathrm{rev},1}(\pi \mid \psi=\mathrm{rev})\big].
 \end{align*}
-where $\Delta_B(\pi; M_m) := J_B(\pi; M_m, z_0) - J_B(g_1; M_m, z_0)$.
 \end{proposition}
 
 %======================================================================
-\section{Methodology, Information Tiers, and \texttt{PerturbationAwareSafeUCB}}\label{sec:benchmark}
+\section{Experimental Protocol, Exact Bounds, and \texttt{cc\_ucb}}\label{sec:protocol}
 
-\paragraph{Strict black-box vs.\ oracle trajectory TV bounds.}
-Evaluating distinguishability empirically requires separating two distinct estimators:
-\begin{itemize}
-  \item \textbf{Strictly black-box confidence lower bound ($\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{BB}}$):} Using a three-way $30/20/50$ train/validation/test split ($N_{\mathrm{MC}}=100$ trajectories per regime per session) strictly over observable action/payoff features (mean and std of $r_1$, early/late mean of $a_2$, std of $a_2$, lag-1 difference $|a_{2,t} - a_{2,t-1}|$, zero $g_2$ access), a fixed validation-selected classifier gives a finite-sample $95\%$ lower confidence bound $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{BB}} = \max(0, (\hat{p}_1 - \hat{p}_0) - 1.645\,\mathrm{SE}) \le \mathrm{TV}_B$ (\texttt{q\_continuing}: $0.929$ $[0.880, 0.969]$, \texttt{wolf\_phc}: $0.832$ $[0.762, 0.893]$, \texttt{fictitious\_play}: $0.996$ $[0.987, 1.000]$, \texttt{delayed\_q\_d2000}: $0.005$ $[0.001, 0.011]$ at $B=1{,}000$).
-  \item \textbf{Analytical verification of Theorem~\ref{thm:lecam} and Proposition~\ref{prop:safe}:} Because an empirical *lower* bound on $\mathrm{TV}_B$ cannot certify an analytical lower bound containing $1 - \mathrm{TV}_B$, we verify Theorem~\ref{thm:lecam} and Proposition~\ref{prop:safe} directly using exact trajectory distributions over $2{,}000$ random non-stationary finite systems (\texttt{gate1\_verify\_foundations.py}), obtaining $0/64{,}000$ Theorem~\ref{thm:lecam} lower-bound violations (including $3{,}738$ systems with $\bar{d}_B^+ > 0$), $0/4{,}000$ upper-bound violations, $0/56{,}000$ Proposition~\ref{prop:safe} branch-conditional identity violations, and $9.71 \times 10^{-16}$ maximum Proposition~\ref{prop:safe} identity error on Calvano continuations.
-\end{itemize}
-(Analysis-tier diagnostics in Section~\ref{sec:results} that track off-$g_2$ departures are explicitly oracle-tier trajectory tools, separate from the Tier~1 black-box selectors.)
-
-\paragraph{Strict separation of information tiers.}
-In each session, Firm~1 begins at a converged $1{,}000{,}000$-step Calvano incumbent $g_1$ and constructs an eight-policy menu $\mathcal{M}_{\mathrm{firm}}$ solely from $\Pi_1$, $Q_1$, and lagged rival prices:
+\paragraph{Environment, menu, and strictly zero-$g_2$ policy sets.}
+All main evaluations run on $1{,}000{,}000$-step trained Calvano Bertrand duopoly roots ($m=15$ actions, $S=225$ memory-1 states, discount $\delta=0.95$) \citep{calvano2020}, plus converged Cournot quantities ($m=15$). Each session constructs its eight-policy menu solely from $\Pi_1, Q_1$, and lagged rival actions (zero $g_2$ access):
 \[
-  \mathcal{M}_{\mathrm{firm}} = \{g_1,\; \texttt{own\_myopic},\; \texttt{match},\; \texttt{undercut-1},\; \texttt{undercut-2},\; \texttt{const\_low},\; \texttt{const\_high},\; Q_1\text{-perturbed}\}.
+  \mathcal{M}_{\mathrm{firm}} = \{g_1,\; \texttt{own\_myopic},\; \texttt{match},\; \texttt{undercut-1},\; \texttt{undercut-2},\; \texttt{const\_low},\; \texttt{const\_high},\; \texttt{q1\_perturbed}\}.
 \]
-Note that passive logs ($2{,}000$ pre-period trajectories of $(g_1, g_2)$) are identical across passive estimators and never charged against $H$, whereas all active probe periods count strictly inside $H$. We compare two information tiers separately:
-\begin{itemize}
-  \item \textbf{Tier 1 (Strict black-box; zero $g_2$, zero $\Pi_2$):} \texttt{always\_keep}, \texttt{random\_pick}, \texttt{passive\_log\_frozen\_br}, \texttt{seq\_halving\_B} \citep{karnin2013}, \texttt{online\_sliding\_ucb} \citep{garivier2011}, \texttt{online\_exp3} \citep{auer2002}, \texttt{online\_q\_relearner}, and our new \texttt{PerturbationAwareSafeUCB}.
-  \item \textbf{Tier 2 ($\Pi_2$ disclosed; zero $g_2$):} \texttt{robust\_mixture\_50\_50\_b0}, \texttt{robust\_minimax\_b0}, and \texttt{pi2\_twostage\_probe\_b1000}.
-\end{itemize}
 
-\paragraph{Opponent families and converged domains.}
-To test beyond the training Q-learning class, we evaluate against stationary ($\varepsilon=0.05$) control plus \textbf{Fictitious Play} \citep{brown1951}, \textbf{Logit QRE with inertia} \citep{mckelvey1995}, \textbf{WoLF-PHC} \citep{bowling2002}, \textbf{REINFORCE} with baseline \citep{williams1992}, \textbf{Delayed-Q} ($D \in \{500, 2{,}000\}$), and standard Q-learning continuations (\texttt{q\_continuing}, \texttt{q\_restart01}). Importantly, both Bertrand and Cournot experiments use full $1{,}000{,}000$-step converged incumbents so baselines match identically across tables.
+\paragraph{Opponent suite and held-out unseen families.}
+To prevent tuning leakage, we split sessions into separate development roots (\texttt{800--839}) and untouched test roots (\texttt{700--799}), and split opponent families into six \textbf{seen} families (\texttt{stationary\_eps005}, \texttt{q\_continuing} with decaying $\varepsilon$, \texttt{delayed\_q\_d500}, Fictitious Play \citep{brown1951}, Logit QRE with inertia \citep{mckelvey1995}, and WoLF-PHC \citep{bowling2002}) plus three \textbf{held-out unseen} families never used during tuning: \textbf{constant-$\varepsilon$ Q-learning} (\texttt{q\_const\_eps005}, fixed $\varepsilon=0.05$), \textbf{REINFORCE} \citep{williams1992}, and a \textbf{stochastic threshold retaliator} (\texttt{threshold\_retaliator\_stoch}, engineered stress-test punishing with probability $0.85$ for $1{,}000$ steps after $3$ undercuts relative to $g_1$).
 
-\paragraph{\texttt{PerturbationAwareSafeUCB}.}
-To operationalize Proposition~\ref{prop:safe} without $g_2$ or $\Pi_2$, \texttt{PerturbationAwareSafeUCB} combines three mechanisms: (1) it orders candidates strictly by observable $L_1$ action distance from $g_1$ so gentlest deviations are screened first; (2) it screens candidate $k$ via a $200$-step probe followed by a $150$-step safe-revert check back to $g_1$, only when remaining horizon ensures probe overhead stays below $2.5\%$, aborting screening if revert drop exceeds $0.04$; and (3) it admits an arm to distance-penalized sliding-window UCB only if both its revert drop is $\le 0.025$ and its sample mean clears $\hat{\mu}_{\mathrm{inc}} + 0.5\,\mathrm{SE}_{\mathrm{inc}}$, defaulting cleanly to \texttt{keep} otherwise.
+\paragraph{Exact finite-sample $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{CP}}$ bounds.}
+To avoid anti-conservative Wald intervals near boundary rates ($0$ or $1$), black-box distinguishability uses a 3-way split over 6 observable features (mean/std of $r_1$, early/late mean of $a_2$, std of $a_2$, and $|a_{2,t}-a_{2,t-1}|$) with exact one-sided Clopper--Pearson intervals at Bonferroni-corrected $\alpha/2$ per side:
+\[
+  \mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{CP}} \;:=\; \max\Big(0,\; \mathrm{CP}_{\mathrm{LCB}}(k_1, n_1; \tfrac{\alpha}{2K}) - \mathrm{CP}_{\mathrm{UCB}}(k_0, n_0; \tfrac{\alpha}{2K})\Big),
+\]
+certifying finite-sample coverage without normal approximation. (On $50$ Calvano roots with $N_{\mathrm{MC}}=100$ trajectories/side, \texttt{q\_continuing} attains $0.757$ $[0.711, 0.795]$, \texttt{wolf\_phc} $0.690$, \texttt{fictitious\_play} $0.787$, and \texttt{delayed\_q\_d2000} cleanly reads $0.000$ $[0.000, 0.000]$.)
+
+\paragraph{\texttt{CarryoverConservativeUCB} (\texttt{cc\_ucb}) and literature baselines.}
+We implement \texttt{cc\_ucb} faithfully alongside six uniformly instrumented baselines: (1)~\texttt{always\_keep}; (2)~\texttt{seq\_halving\_b1000} \citep{karnin2013}; (3)~true global-window \texttt{sw\_ucb\_true} \citep{garivier2011} ($W=2{,}000$); (4)~\texttt{conservative\_ucb} \citep{wu2016}; (5)~\texttt{batched\_min\_reactive} (doubling batches from $250$, \citealt{haghtalab2022}); and (6)~\texttt{bpr\_plus} (Gaussian Bayesian Policy Reuse, \citealt{zheng2018bpr}). Our \texttt{cc\_ucb} algorithm first sorts $\mathcal{M}_{\mathrm{firm}}$ strictly by \emph{passive-log on-path occupancy divergence} $d_{\mathrm{occ}}(h, g_1) = \sum_s \hat{\mu}_{g_1}(s)\mathbf{1}\{h(s) \neq g_1(s)\}$; only enters screening when $H - t \ge h_{\mathrm{mult}} \cdot 300$; tests up to four candidates via a $150$-step probe plus $150$-step revert check measuring $\Delta_{\mathrm{rev}} = [\hat{\mu}_{\mathrm{inc}} - \hat{\mu}_{\mathrm{rev}}]_+$; updates Wu-style cumulative conservative budget augmented by carryover charge $c_{\mathrm{rev}}\Delta_{\mathrm{rev}}\cdot 150$; and admits arm $k$ only if $\Delta_{\mathrm{rev}} \le 0.02$ and $\hat{\mu}_k > \hat{\mu}_{\mathrm{inc}} + \mathrm{SE}_p$ while budget minus carryover charge stays non-negative. Parameters $(c_{\alpha}, c_{\mathrm{rev}}, h_{\mathrm{mult}}) = (0.005, 1.0, 40.0)$ were selected strictly on the $30$ dev seeds to maximize gain subject to $\Pr(\Delta_{\mathrm{keep}} < -0.025) \le 3\%$, then frozen for all test and held-out runs.
 
 %======================================================================
 \section{Empirical Results}\label{sec:results}
 
-\subsection{Empirical Trade-Off Between Distinguishability and Persistent Fallback Loss (Experiment 5)}\label{sec:exp_info}
-Table~\ref{tab:info_vs_perturbation} and Figure~\ref{fig:info_pert} examine how diagnostic probing interacts with persistent safe-revert loss over $H - B = 199{,}000$ periods across $100$ sessions ($B=1{,}000$). Against memory-retaining Q-rivals (\texttt{q\_continuing}, \texttt{q\_restart01}, \texttt{delayed\_q\_d500}), aggressive probes (\texttt{const\_low}, \texttt{own\_myopic}) reach high oracle-feature distinguishability ($\mathrm{TV}_B^{\mathrm{LB}} = 0.991$--$1.000$) while doubling or tripling persistent safe-revert loss relative to \texttt{keep} ($\xi_{\mathrm{keep}} = 0.038$--$0.044$ vs.\ $0.018$) and relative to \texttt{match} ($\mathrm{TV}_B^{\mathrm{LB}} = 0.936$, $\xi_{\mathrm{keep}} = 0.012$). By contrast, fast-forgetting agents recover smoothly upon reverting ($\xi_{\mathrm{keep}} = 0.004$--$0.007$). Note that \texttt{match} retains substantial signal with lower persistent loss, showing that diagnostic probes are not universally destructive. Panel~B reports safety and profit across all eight rival families at $H=200{,}000$: continuous \texttt{online\_sliding\_ucb} achieves $+0.025$ mean gain while harming $65.0\%$ of deployments ($-0.027$ worst-regime mean), whereas \texttt{PerturbationAwareSafeUCB} lowers observed harm to $5.5\%$ largely through conservative retention of the incumbent ($+0.002$ $[-0.001, +0.005]$ mean gain, $+0.000$ worst-regime mean).
+\subsection{Paired CRN Persistence, Constant-$\varepsilon$ Control, and On-Path Deviation}\label{sec:crn}
+Table~\ref{tab:rebuilt_crn} and Figure~\ref{fig:crn_dp}(a) report signed CRN post-revert fallback losses (\texttt{always\_keep} minus probe-then-revert across $20$ paired rollouts/cell on $50$ sessions, $B=1{,}000$). The \texttt{keep (g1)} null control records exact $+0.0000$ $[+0.0000, +0.0000]$ across all rival families, confirming unbiased pairing. Fast-forgetting \texttt{stationary\_eps005} and \texttt{logit\_qre\_inertia} revert to $0.0000$ by $T_{\mathrm{rev}}=199\text{k}$, while \texttt{fictitious\_play} exhibits brief early negative transient (\texttt{const\_low}: $-0.0226$ at $1\text{k}$) followed by small persistent drift (\texttt{undercut-2}: $+0.0070$ $[+0.0064, +0.0077]$ at $199\text{k}$). Critically, \textbf{persistent fallback harm in Q-learning is not an artifact of $\varepsilon$-decay freezing}: \texttt{q\_const\_eps005} ($\varepsilon=0.05$ fixed forever) preserves statistically significant $199{,}000$-step fallback losses after \texttt{const\_low} ($+0.0204$ $[+0.0056, +0.0401]$ vs.\ $+0.0256$ under decaying $\varepsilon$) and \texttt{own\_myopic} ($+0.0213$ $[+0.0007, +0.0473]$). Across $N=1{,}200$ audited policy deviations, passive-log on-path occupancy divergence achieves higher rank correlation with Q post-revert loss than unweighted $L_1$ distance ($\rho_s=+0.2501$ vs.\ $+0.1725$ for decaying $Q$; $+0.1491$ vs.\ $+0.0770$ for constant-$\varepsilon$ $Q$).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{fig4_info_vs_perturbation.pdf}
-\caption{Panel~(a): Empirical trade-off between held-out diagnostic distinguishability $\mathrm{TV}_B^{\mathrm{LB}}$ and persistent safe-revert loss $\xi_{\mathrm{keep}}$ over $199{,}000$ periods ($B=1{,}000$, memory-retaining Q-rivals). Panel~(b): Deployment harm rate $\Pr(\Delta_{\mathrm{keep}} < -0.005)$ across horizons.}
-\label{fig:info_pert}
+\includegraphics[width=\textwidth]{fig_rebuilt_crn_and_dp.pdf}
+\caption{Panel~(a): Paired CRN $199\text{k}$-step post-revert fallback loss across probes, confirming exact \texttt{keep} null control ($0.0000$) and persistent fallback harm under constant $\varepsilon=0.05$ Q-learning. Panel~(b): Theorem~\ref{thm:lecam} calibration on an exact 2-regime recovery game across $B \in \{1..8\}$ ($6/6$ non-vacuous positive bounds, $0$ violations).}
+\label{fig:crn_dp}
 \end{figure}
 
-\gtab{tab4_info_vs_perturbation}
+\gtab{tab_rebuilt_a}
 
-\subsection{Continuation-Exact Le Cam Frontier (Experiment 1)}
-Figure~\ref{fig:lecam} and Table~\ref{tab:lecam_frontier} report oracle-feature held-out distinguishability $\mathrm{TV}_B^{\mathrm{LB}}$, $\mathrm{VOI}_{\mathrm{post}}$, simulated perturbation $\xi_B$, signed probe offsets, and simulated end-to-end classifier-routed regret across $100$ Calvano sessions (with exact mathematical bounds verified separately over $64{,}000$ finite-system checks in Gate~1). On \texttt{wolf\_phc}, $\mathrm{TV}_B^{\mathrm{LB}}$ rises smoothly from $0.349$ ($B=100$) to $0.993$ ($B=1{,}000$), driving end-to-end regret down from $0.129$ to $0.008$. On \texttt{delayed\_q\_d2000}, held-out $\mathrm{TV}_B^{\mathrm{LB}}$ stays near zero ($0.038$--$0.048$) for all $B \le 2{,}000$ while regret stays high ($0.265$--$0.271$), jumping to $\mathrm{TV}_{4000}^{\mathrm{LB}}=1.000$ and regret $0.005$ at $B=4{,}000$ alongside rising perturbation $\xi_B = 0.102$.
+\subsection{Zero-Oracle Deployable Value vs.\ Oracle Ceiling}\label{sec:deployable}
+Table~\ref{tab:rebuilt_deployable} and Figure~\ref{fig:dep_frontier}(a) separate strictly deployable closed-loop execution (both classifier and fixed binary deployment map fit strictly on $40$ dev seeds and evaluated via CRN on $50$ test seeds) from the oracle-assisted continuation ceiling. On \texttt{q\_rivals} at $B=1{,}000$, removing the oracle reduces \texttt{const\_low} net gain from its $+0.2301$ oracle ceiling to a still substantial deployable $+0.1715$ $[+0.1199, +0.2226]$ ($\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{CP}} = 0.748$, $89.9\%$ test accuracy), beating passive \texttt{keep (g1)} ($+0.0317$ $[+0.0110, +0.0525]$, $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{CP}}=0.113$) by a paired difference of $+0.1399$ $[+0.0964, +0.1834]$ ($p < 10^{-4}$); the same holds at $B=250$ ($+0.0660$ $[+0.0224, +0.1096]$). Conversely, on \texttt{non\_q\_rivals}, fixed binary routing fails to realize the $+0.0874$ oracle ceiling (\texttt{const\_low}: $-0.0312$ $[-0.0684, +0.0062]$ at $B=1{,}000$), because optimal continuations diverge sharply between Fictitious Play/QRE and Delayed-Q inside a pooled adaptive label.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{fig2_lecam_frontier.pdf}
-\caption{Split-sample held-out distinguishability $\mathrm{TV}_B^{\mathrm{LB}}$ (a) and simulated classifier-routed end-to-end continuation regret (b) across $100$ Calvano sessions ($H=200{,}000$).}
-\label{fig:lecam}
+\includegraphics[width=\textwidth]{fig_rebuilt_deployable_frontier.pdf}
+\caption{Panel~(a): Strictly black-box exact Clopper--Pearson $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{CP}}$ vs.\ zero-oracle deployable net gain ($B=1{,}000$, $50$ test seeds). Panel~(b): Safety--return frontier at $H=200{,}000$ across the three held-out unseen opponent families ($60$ test seeds).}
+\label{fig:dep_frontier}
 \end{figure}
 
-\gtab{tab2_lecam_frontier}
+\gtab{tab_rebuilt_b}
 
-\subsection{Observed Horizon--Prior Crossovers and Cross-Domain Scaling (Experiments 2--4)}
-Tables~\ref{tab:decisive_benchmark}--\ref{tab:cross_domain} and Figures~\ref{fig:phase}--\ref{fig:cross} summarize the tiered benchmark across $200$ Bertrand sessions ($H \in [10^3, 5{\cdot}10^5]$), $100$ converged Cournot sessions, and $40$ Contested Gridworld roots:
-\begin{enumerate}
-  \item \textbf{Failure of passive and naive robust baselines.} Without $g_2$, passive logs misestimate off-cycle rival responses, causing \texttt{passive\_log\_frozen\_br} ($-0.258$ on converged Bertrand), \texttt{robust\_mixture\_50\_50\_b0} ($-0.249$), and \texttt{robust\_minimax\_b0} ($-0.243$) to incur severe losses relative to \texttt{always\_keep}.
-  \item \textbf{Observed horizon crossover on converged Bertrand.} Across all tested black-box rules on converged Bertrand equilibrium incumbents, \texttt{always\_keep} wins every cell for $H \le 50{,}000$; at $H \ge 100{,}000$, non-committing \texttt{online\_sliding\_ucb} overtakes \texttt{seq\_halving\_B} under adaptive-heavy priors ($+0.025$ at $100\text{k}, p=0$; $+0.018$ at $200\text{k}, p=0.5$; $+0.106$ at $500\text{k}, p=0$), while \texttt{online\_q\_relearner} wins under stationary-heavy priors ($+0.023$ to $+0.083$).
-  \item \textbf{Cross-domain agreement once convergence is matched.} Under identical $1\text{M}$-step equilibrium training, Bertrand \texttt{seq\_halving\_b1000} closely matches Experiment~2 ($-0.001$ at $H=100\text{k}$--$200\text{k}$). On Cournot quantities---where strategic substitutes yield exploitable gains even when rivals adapt---\texttt{online\_sliding\_ucb} again overtakes both \texttt{passive\_log\_frozen\_br} and \texttt{seq\_halving\_b1000} at $H=200{,}000$ ($+0.367$ $[+0.331, +0.405]$, $4.0\%$ harm rate, $\mathrm{CVaR}_{0.10} = +0.010$). On the shorter-horizon $3\times 3$ gridworld ($H=50\text{k}$), \texttt{always\_keep} outperforms both \texttt{seq\_halving\_b1000} ($-0.011$) and \texttt{online\_sliding\_ucb} ($-0.044$).
-\end{enumerate}
-
-\gtab{tab1_decisive_benchmark}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{fig1_phase_diagram.pdf}
-\caption{Observed crossover across horizon $H$ and regime prior $p = \Pr(\text{stationary})$ over $200$ converged Bertrand sessions within Tier~1 black-box rules. Below $H = 100{,}000$, \texttt{always\_keep} beats every tested rule across all five priors.}
-\label{fig:phase}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.88\textwidth]{fig3_cross_domain.pdf}
-\caption{Cross-domain generalization with matched 1M-step converged incumbents across Bertrand ($100$ roots, $H=200\text{k}$), Cournot ($100$ roots, $H=200\text{k}$), and Contested Gridworld ($40$ roots, $H=50\text{k}$).}
-\label{fig:cross}
-\end{figure}
-
-\gtab{tab3_cross_domain}
-
-\subsection{Matched Recovery Regimes and Why Unweighted $L_1$ Fails (Stages~2--3)}\label{sec:stages23}
-Figure~\ref{fig:recovery_l1} and Table~\ref{tab:stage2_stage3} examine post-revert recovery relative to matched \texttt{always\_keep} across $50$ sessions, probe durations $B \in [10, 10{,}000]$, post-revert horizons $T_{\mathrm{rev}} \in [100, 500{,}000]$, and $12$ opponent-memory parameterizations:
-\begin{enumerate}
-  \item \textbf{Four persistence signatures.} Fast-forgetting opponents (\texttt{stationary\_eps005}, \texttt{logit\_qre\_inertia}) recover to $\le +0.002$ within $T_{\mathrm{rev}} = 1{,}000$ periods. Finite-window \texttt{threshold\_retaliator} inflicts sharp early punishment ($+0.820$ over $100$ steps after \texttt{undercut-2}) that decays cleanly as $1/T_{\mathrm{rev}}$ ($+0.084$ at $10\text{k}$, $+0.002$ at $500\text{k}$), whereas \texttt{periodic\_10pct} cuts short-run retaliation by nearly $7\times$ ($+0.122$ vs.\ $+0.809$ at $T_{\mathrm{rev}}=1\text{k}$). Slow-forgetting \texttt{fictitious\_play} drift scales monotonically with $B$ ($0.000$ at $B=10$ to $+0.023$ at $B=10{,}000$ over $500\text{k}$). Finally, Q-learning exhibits thresholded basin switching: short \texttt{undercut-2} probes ($B \le 100$) revert cleanly ($-0.000$ at $500\text{k}$), whereas $B=10{,}000$ triggers persistent shifts ($+0.082$ for \texttt{undercut-2}; $+0.211$ for \texttt{periodic\_10pct}; while occasional favorable basin shifts produce negative loss such as $-0.045$ on \texttt{q\_restart01} after $B=1{,}000$ \texttt{const\_low}, validating the signed $\bar{d}_B^+$ term in Theorem~\ref{thm:lecam}).
-  \item \textbf{Causal memory drivers and failure of unweighted $L_1$.} Raising Q learning rate ($\alpha = 0.02 \to 0.30$) increases $100\text{k}$ post-revert loss from $-0.0004$ to $+0.0455$, faster FP decay ($\gamma=0.90$ vs.\ $0.999$) raises persistence ($+0.0252$ vs.\ $+0.0017$), and adaptation delay $D \ge B$ ($D=1{,}000, 3{,}000$ with $B=1{,}000$) eliminates fallback damage ($+0.0000$). Crucially, across $N=1{,}400$ audited policies, unweighted $L_1$ policy distance has essentially zero correlation with post-revert Q-loss ($\rho_s = -0.0503$, Pearson $+0.0025$), and among $1{,}063$ policies with $L_1 \le 0.05$ the worst-case post-revert loss is $+0.6566$. Visited-state occupancy divergence correlates much more strongly ($\rho_s = +0.2549$, Pearson $+0.1686$), because shifting action choices at the cooperative bottleneck drives post-revert trajectories even when $95\%$ of states match.
-\end{enumerate}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{fig5_recovery_and_l1.pdf}
-\caption{Stage~2--3 mechanisms ($50$ sessions). Panel~(a): Matched post-revert loss vs.\ $T_{\mathrm{rev}}$ ($B=1{,}000$ \texttt{undercut-2}). Panel~(b): Matched $100\text{k}$ post-revert loss across Q-learning ($\alpha, \varepsilon, D$) and Fictitious Play decay settings.}
-\label{fig:recovery_l1}
-\end{figure}
-
-\gtab{tab5_stage2_stage3}
-
-\subsection{Strictly Black-Box Distinguishability vs.\ Decision Value (Stage~4)}\label{sec:stage4}
-Table~\ref{tab:stage4_blackbox} and Figure~\ref{fig:stage4_stage5}(a) evaluate all menu probes using \emph{strictly black-box} observable features ($\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{BB}}$, zero $g_2$) and leave-one-session-out (LOO) cross-fitted objectives across $50$ sessions ($H=200{,}000$). Against Q-rivals at $B=1{,}000$, passive probing (\texttt{keep (g1)}) yields poor distinguishability ($\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{BB}}=0.311$, $66.4\%$ held-out accuracy) and achieves $+0.0539$ $[+0.0262, +0.0819]$ net gain over \texttt{always\_keep}. By contrast, active \texttt{const\_low} raises $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{BB}}$ to $0.987$ ($99.7\%$ accuracy) and increases LOO net E2E decision value by more than $4\times$ to $+0.2282$ $[+0.1927, +0.2665]$ (with $+0.012$ matched revert loss). Because \texttt{max\_probe\_reward} picks passive \texttt{keep} in $50/50$ folds, optimizing immediate probe payoff forfeits most long-horizon intervention value on exploitable adaptive opponents.
-
-\gtab{tab6_stage4_blackbox}
-
-\subsection{Component Ablations and Behavioral Switch Audit (Stage~5)}\label{sec:stage5}
-To test whether \texttt{PerturbationAwareSafeUCB} merely avoids acting, Table~\ref{tab:stage5_ablations} and Figure~\ref{fig:stage4_stage5}(b) report $100$-session behavioral audits across all eight rival families ($H \in \{20\text{k}, 50\text{k}, 100\text{k}, 200\text{k}\}$):
+\subsection{Carryover-Aware Conservative Exploration vs.\ Literature Baselines}\label{sec:ccucb}
+Table~\ref{tab:rebuilt_cc_ucb} and Figure~\ref{fig:dep_frontier}(b) evaluate all seven algorithms across $60$ untouched test seeds on both the $6$ seen families and $3$ held-out unseen families using uniform instrumentation:
 \begin{itemize}
-  \item \textbf{Genuine switching, not degenerate retention.} \texttt{full\_pas\_ucb} switches away from $g_1$ in $38.8\%$ of sessions while spending only $0.74\%$ of steps exploring at $H=200\text{k}$, earning $+0.0108$ conditional gain on sessions where it switches and cutting serious harm ($\Delta_{\mathrm{keep}} < -0.025$) by $9.5\times$ relative to \texttt{online\_sliding\_ucb} ($3.4\%$ vs.\ $32.4\%$; and $16.6\%$ vs.\ $44.4\%$ at $\varepsilon=0.005$).
-  \item \textbf{Ablation roles and safety--return frontier.} Removing distance ordering (\texttt{ablate\_dist\_order}) probes distant, disruptive policies first, triggering early screening aborts that cut switching from $38.8\%$ to $14.6\%$ and worsen harm at $H=20\text{k}$ ($30.2\%$ vs.\ $18.9\%$). Removing the revert check (\texttt{ablate\_revert\_check}) saves $750$ probe steps ($+0.0030$ vs.\ $+0.0009$ at $H=200\text{k}$) at slightly higher harm ($4.0\%$ vs.\ $3.4\%$ at $\varepsilon=0.025$). Removing the UCB admission threshold (\texttt{ablate\_lcb\_admit}) admits noisy arms ($44.8\%$ switch rate, worse conditional gain at $20\text{k}$). Because our tested horizon guard (\texttt{min\_rem=14,000}) stays inactive for $H \ge 20\text{k}$, \texttt{full\_pas\_ucb} still pays screening overhead at short horizons ($-0.0164$ at $20\text{k}$) and remains near break-even overall at $200\text{k}$ ($+0.0009$ $[-0.0023, +0.0042]$), whereas \texttt{online\_sliding\_ucb} captures $+0.0240$ at $200\text{k}$ after suffering $-0.2036$ at $20\text{k}$ ($80.1\%$ harm $>0.025$).
+  \item \textbf{Failure of standard online and conservative baselines under carryover.} True global-window \texttt{sw\_ucb\_true} incurs $-0.1237$ ($H=20\text{k}$, $70.0\%$ severe harm) to $-0.0182$ ($H=200\text{k}$, $52.2\%$ harm) on seen opponents and $-0.1244$ ($66.7\%$ harm) on held-out opponents. Exponentially batched \texttt{batched\_min\_reactive} suffers $-0.1547$ to $-0.4640$ ($82\%$--$98\%$ severe harm) because long batches provoke severe opponent adaptation. Crucially, Wu's standard \texttt{conservative\_ucb} loses $-0.0430$ ($30.6\%$ harm at $200\text{k}$, seen) and $-0.0106$ ($15.6\%$ harm, held-out) because stationary cumulative-budget accounting ignores post-probe carryover.
+  \item \textbf{Observed Pareto frontier: \texttt{cc\_ucb} safety vs.\ \texttt{bpr\_plus} exploitation.} Because converged Calvano incumbents leave minimal risk-free headroom, dev-calibrated \texttt{cc\_ucb} acts purely via conservative screening ($0.11\%$--$1.26\%$ steps off $g_1$, $0.0\%$ final post-screen switches). That carryover discipline eliminates severe harm ($>0.025$) on held-out opponents at $H=50\text{k}$ ($0.0\%$ vs.\ $5.6\%$ \texttt{seq\_halving\_b1000}, $19.4\%$ \texttt{conservative\_ucb}, $45.6\%$ \texttt{bpr\_plus}) and $H=200\text{k}$ ($0.0\%$ vs.\ $5.0\%$ \texttt{seq\_halving}, $15.6\%$ \texttt{conservative\_ucb}, $10.0\%$ \texttt{bpr\_plus}), improving paired return over \texttt{seq\_halving\_b1000} at $20\text{k}$ ($+0.0120$ $[+0.0066, +0.0182]$) and $100\text{k}$ ($+0.0113$ $[+0.0033, +0.0216]$). Conversely, \texttt{bpr\_plus} dominates long-horizon unconstrained return at $H=200\text{k}$ ($+0.0441$ $[+0.0242, +0.0673]$ seen; $+0.0217$ $[+0.0046, +0.0400]$ held-out) at the cost of $54.7\%$--$73.9\%$ severe harm at $H=20\text{k}$ and $10.0\%$ severe harm on held-out $200\text{k}$ runs.
 \end{itemize}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{fig6_stage4_stage5.pdf}
-\caption{Panel~(a): Stage~4 strictly black-box $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{BB}}$ vs.\ net E2E gain over \texttt{always\_keep} ($B=1{,}000$, $50$ sessions). Panel~(b): Stage~5 harm-threshold curve $\Pr(\Delta_{\mathrm{keep}} < -\varepsilon)$ across all eight rival families at $H=200{,}000$ ($100$ sessions).}
-\label{fig:stage4_stage5}
-\end{figure}
+\gtab{tab_rebuilt_c}
 
-\gtab{tab7_stage5_ablations}
+\subsection{Non-Vacuous Theorem~1 Calibration and Carryover Burden $\hat{\tau}_{\mathrm{eff}}$}\label{sec:theory_cal}
+Table~\ref{tab:rebuilt_theory_tau} and Figure~\ref{fig:crn_dp}(b) examine two concrete questions about theoretical informativeness. First, on an analytically solvable 2-regime DP game ($H=20$, trust collapse probability $0.30$ and geometric recovery rate $0.82$), Theorem~\ref{thm:lecam} is strictly positive and non-vacuous at every budget $B \in \{1..8\}$ ($6/6$ positive RHS and positive information term, $0$ violations), tracking the exact U-shaped trade-off of true Bayes-optimal regret within $+0.025$--$+0.058$. Second, measuring empirical recovery burden $\hat{\tau}_{\mathrm{eff}}$ across $30$ Calvano roots via CRN step curves cleanly orders rival persistence (\texttt{stationary\_eps005} $50.9 <$ \texttt{logit\_qre\_inertia} $791.0 <$ \texttt{q\_const\_eps005} $7{,}721.4 <$ \texttt{q\_continuing\_decay} $12{,}789.3 <$ \texttt{fictitious\_play} $15{,}140.1$), while leaving cross-rival prediction from $d_{\mathrm{occ}}\cdot\hat{\tau}_{\mathrm{eff}}$ modest ($\rho_s=+0.1485$) when basin shifts occur stochastically.
+
+\gtab{tab_rebuilt_d}
+
+\paragraph{Cross-domain agreement (Cournot) and horizon crossover.}
+On $100$ $1\text{M}$-step converged Cournot roots ($H=200\text{k}$), passive static best response incurs $-0.335$ relative to \texttt{always\_keep}, whereas strategic substitutes allow continuous adaptation to achieve $+0.367$ $[+0.331, +0.405]$ ($4.0\%$ harm rate, $\mathrm{CVaR}_{0.10}=+0.010$). Across $200$ Bertrand roots ($H \in [1\text{k}, 500\text{k}]$), \texttt{always\_keep} wins every tested prior below $H=100\text{k}$ before continuous controllers cross over above $H \ge 100\text{k}$ (Appendix~\ref{app:crossover}).
 
 %======================================================================
-\section{Conclusion}\label{sec:conclusion}
-When exploratory interventions alter an adaptive opponent's learned state, returning to the incumbent policy $g_1$ is no longer equivalent to never having probed. Our continuation-exact Theorem~\ref{thm:lecam} and branch-conditional Proposition~\ref{prop:safe} formalize probe continuation benefit ($\bar{d}_B^+$), damage ($\bar{d}_B^-$), and matched fallback loss ($0$ violations across $64{,}000 + 56{,}000$ numerical checks). Across five experimental stages, we isolate fast-forgetting, $1/T_{\mathrm{rev}}$ retaliatory, and hysteretic Q-learning persistence regimes; prove that $D \ge B$ removes memory-driven fallback harm while unweighted $L_1$ policy distance fails to predict post-revert Q-loss ($\rho_s=-0.050$, $+0.657$ tail loss when $L_1 \le 0.05$); demonstrate $4\times$ decision-value gains from active strictly black-box probing on exploitable Q-rivals; and establish via component ablations that \texttt{PerturbationAwareSafeUCB} cuts severe harm by $9.5\times$ while genuinely switching in $38.8\%$ of sessions---leaving sublinear-overhead safe selectors that capture long-run \texttt{online\_sliding\_ucb} gains ($+0.0240$) without short-horizon collapse ($-0.2036$) as a clear benchmark frontier.
+\section{Conclusion and Scope Limitations}\label{sec:conclusion}
+When interventions alter an adaptive counterparty's state, reverting to $g_1$ inherits a history-dependent fallback. Across paired CRN benchmarks separating seen and unseen rival classes, Q-learning hysteresis persists even with fixed $\varepsilon=0.05$ exploration, active zero-oracle probing delivers $+0.1715$ deployable value on exploitable Q-rivals while failing on heterogeneous non-Q pools, and standard bandit baselines ignore carryover and suffer $15.6\%$--$66.7\%$ severe harm at $200\text{k}$. Two core open problems remain: establishing tight finite-sample carryover predictors beyond tabular $m=15$ games (e.g., neural/DQN pricing agents), and closing the algorithmic gap between strict carryover safety (\texttt{cc\_ucb}: $0.0\%$ held-out severe harm via conservative abstention) and high-return Bayesian policy reuse (\texttt{bpr\_plus}: $+0.0217$--$+0.0441$ long-run gain with high short-horizon risk).
 
 \bibliographystyle{plainnat}
 \bibliography{references}
+
+\clearpage
+\appendix
+\section{Verification Sanity Checks and Supplementary Assets}\label{app:crossover}
+\begin{itemize}
+  \item \textbf{Exact finite-system verification:} Exhaustive checks over $2{,}000$ randomly generated non-stationary finite systems yielded $0/64{,}000$ Theorem~\ref{thm:lecam} lower-bound violations ($3{,}738$ system--probe pairs with $\bar{d}_B^+ > 0$), $0/4{,}000$ upper-bound violations, and $0/56{,}000$ Proposition~\ref{prop:safe} matched identity violations ($9.71\times 10^{-16}$ error on $50$ Calvano roots). Note that random-system bounds are vacuous on roughly half of unrestricted draws, motivating the structured DP calibration in Section~\ref{sec:theory_cal}.
+  \item \textbf{Supplementary phase-diagram, Le Cam frontier, and cross-domain figures/tables:} Generated reproducibly from JSON outputs by \texttt{make\_paper\_assets.py} (Figures~\ref{fig:phase}--\ref{fig:cross}, Tables~\ref{tab:decisive_benchmark}--\ref{tab:cross_domain}).
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig1_phase_diagram.pdf}
+\caption{Horizon--prior phase diagram across $200$ converged Bertrand roots.}
+\label{fig:phase}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig2_lecam_frontier.pdf}
+\caption{Split-sample trajectory distinguishability and continuation regret across probe budgets $B$.}
+\label{fig:lecam}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.88\textwidth]{fig3_cross_domain.pdf}
+\caption{Cross-domain scaling comparing $1\text{M}$-step converged Bertrand and Cournot benchmarks ($H=200\text{k}$).}
+\label{fig:cross}
+\end{figure}
+
+\gtab{tab1_decisive_benchmark}
+\gtab{tab2_lecam_frontier}
+\gtab{tab3_cross_domain}
 
 \end{document}

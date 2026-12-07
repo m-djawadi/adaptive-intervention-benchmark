@@ -1,0 +1,149 @@
+{
+  "n_seeds": 30,
+  "gate1_random_systems": {
+    "systems_searched": 500,
+    "positive_dplus_systems": 944,
+    "thm1_exact_checks": 16000,
+    "thm1_lb_violations": 0,
+    "thm1_ub_violations": 0,
+    "prop1_exact_checks": 14000,
+    "prop1_violations": 0
+  },
+  "exact_dp_game": {
+    "rows": [
+      {
+        "B": 1,
+        "TV_B": 0.15,
+        "VOI_post": 0.06,
+        "d_plus": 0.0,
+        "d_minus": 0.0343,
+        "info_term": 0.051,
+        "thm1_lb": 0.0447,
+        "bayes_opt_regret": 0.0695,
+        "gap": 0.0248
+      },
+      {
+        "B": 2,
+        "TV_B": 0.3825,
+        "VOI_post": 0.06,
+        "d_plus": 0.0,
+        "d_minus": 0.0832,
+        "info_term": 0.0371,
+        "thm1_lb": 0.0311,
+        "bayes_opt_regret": 0.0787,
+        "gap": 0.0476
+      },
+      {
+        "B": 3,
+        "TV_B": 0.4988,
+        "VOI_post": 0.06,
+        "d_plus": 0.0,
+        "d_minus": 0.1121,
+        "info_term": 0.0301,
+        "thm1_lb": 0.0283,
+        "bayes_opt_regret": 0.0861,
+        "gap": 0.0578
+      },
+      {
+        "B": 4,
+        "TV_B": 0.5673,
+        "VOI_post": 0.06,
+        "d_plus": 0.0,
+        "d_minus": 0.1251,
+        "info_term": 0.026,
+        "thm1_lb": 0.0308,
+        "bayes_opt_regret": 0.0823,
+        "gap": 0.0515
+      },
+      {
+        "B": 6,
+        "TV_B": 0.7524,
+        "VOI_post": 0.06,
+        "d_plus": 0.0,
+        "d_minus": 0.1421,
+        "info_term": 0.0149,
+        "thm1_lb": 0.0391,
+        "bayes_opt_regret": 0.092,
+        "gap": 0.0529
+      },
+      {
+        "B": 8,
+        "TV_B": 0.8467,
+        "VOI_post": 0.06,
+        "d_plus": 0.0,
+        "d_minus": 0.1646,
+        "info_term": 0.0092,
+        "thm1_lb": 0.0558,
+        "bayes_opt_regret": 0.1046,
+        "gap": 0.0488
+      }
+    ],
+    "violations": 0,
+    "pos_lb_frac": 1.0,
+    "pos_info_frac": 1.0
+  },
+  "recovery_time_tau": {
+    "stationary_eps005": {
+      "tau_eff": [
+        50.9463,
+        48.7849,
+        54.0933
+      ],
+      "loss_2500": [
+        0.0008,
+        0.0007,
+        0.0009
+      ]
+    },
+    "logit_qre_inertia": {
+      "tau_eff": [
+        791.0285,
+        551.4512,
+        1076.4604
+      ],
+      "loss_2500": [
+        -0.0002,
+        -0.0024,
+        0.0023
+      ]
+    },
+    "fictitious_play": {
+      "tau_eff": [
+        15140.0936,
+        13251.6082,
+        16915.6895
+      ],
+      "loss_2500": [
+        0.0092,
+        0.0067,
+        0.0119
+      ]
+    },
+    "q_const_eps005": {
+      "tau_eff": [
+        7721.3527,
+        3614.7981,
+        13335.7505
+      ],
+      "loss_2500": [
+        0.055,
+        0.0316,
+        0.0819
+      ]
+    },
+    "q_continuing_decay": {
+      "tau_eff": [
+        12789.3132,
+        3615.2458,
+        27387.5027
+      ],
+      "loss_2500": [
+        0.0506,
+        0.0304,
+        0.0719
+      ]
+    }
+  },
+  "occ_times_tau_spearman": 0.1485,
+  "elapsed_s": 11.51
+}

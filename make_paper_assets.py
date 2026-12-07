@@ -625,6 +625,228 @@ def write_stage_tables(s2: dict, s3: dict, s4: dict, s5: dict) -> None:
     (TAB_DIR / "tab7_stage5_ablations.tex").write_text("\n".join(t7) + "\n")
 
 
+def make_rebuilt_figures_and_tables(ra: dict, rb: dict, rc: dict, rd: dict) -> None:
+    """Generate clean figures and LaTeX tables directly from rebuilt Phase A/B JSONs."""
+    # Figure 7 (fig_rebuilt_crn_and_dp.pdf):
+    #   (a) Rebuilt A paired CRN post-revert loss across probes & Q_const vs Q_decay
+    #   (b) Rebuilt D exact DP calibration: Theorem 1 LB vs true Bayes regret
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 4.0))
+    probes_show = ["keep (g1)", "match", "const_low", "own_myopic", "undercut-2"]
+    x = np.arange(len(probes_show))
+    w = 0.25
+    edge_end = str(ra["rem_edges"][-1])
+    q_dec = [ra["results"]["q_continuing_decay"][p]["post_loss"][edge_end][0] for p in probes_show]
+    q_con = [ra["results"]["q_const_eps005"][p]["post_loss"][edge_end][0] for p in probes_show]
+    fp_v = [ra["results"]["fictitious_play"][p]["post_loss"][edge_end][0] for p in probes_show]
+    ax1.bar(x - w, q_dec, width=w, color="#d55e00", alpha=0.88, label="Q-learning (decaying eps)")
+    ax1.bar(x, q_con, width=w, color="#0072b2", alpha=0.88, label="Q-learning (constant eps=0.05)")
+    ax1.bar(x + w, fp_v, width=w, color="#009e73", alpha=0.88, label="Fictitious Play")
+    ax1.axhline(0.0, color="#333333", lw=0.8, ls=":")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(probes_show, fontsize=8.3, rotation=15)
+    ax1.set_ylabel(f"CRN Post-Revert Loss (T={ra['rem_edges'][-1]:,})", fontsize=9.2, fontweight="bold")
+    ax1.set_title("(a) Paired CRN Persistence & Constant-Eps Control", fontsize=9.8, fontweight="bold")
+    ax1.grid(axis="y", alpha=0.25)
+    ax1.legend(fontsize=7.8, loc="upper left", frameon=True)
+
+    dp_rows = rd["exact_dp_game"]["rows"]
+    bs = [r["B"] for r in dp_rows]
+    lbs = [r["thm1_lb"] for r in dp_rows]
+    regs = [r["bayes_opt_regret"] for r in dp_rows]
+    infos = [r["info_term"] for r in dp_rows]
+    ax2.plot(bs, regs, marker="o", color="#0072b2", lw=2.0, label="True Bayes-Optimal Regret")
+    ax2.plot(bs, lbs, marker="s", color="#d55e00", lw=2.0, ls="--", label="Theorem 1 Lower Bound")
+    ax2.plot(bs, infos, marker="^", color="#009e73", lw=1.6, ls=":", label="Info Term (1 - TV)*VOI - d+")
+    ax2.axhline(0.0, color="#333333", lw=0.8, ls=":")
+    ax2.set_xlabel("Probe Budget B", fontsize=9.2, fontweight="bold")
+    ax2.set_ylabel("Normalized Bayes Regret", fontsize=9.2, fontweight="bold")
+    ax2.set_title("(b) Exact DP Calibration: Non-Vacuous Thm. 1 Bounds", fontsize=9.8, fontweight="bold")
+    ax2.grid(alpha=0.25)
+    ax2.legend(fontsize=7.8, loc="upper left", frameon=True)
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "fig_rebuilt_crn_and_dp.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    # Figure 8 (fig_rebuilt_deployable_frontier.pdf):
+    #   (a) Rebuilt B (B=1,000): Exact Clopper-Pearson TV_LCB95 vs Zero-Oracle Deployable Gain
+    #   (b) Rebuilt C (H=200k, Held-out 3 unseen families): Mean Gain vs Severe Harm (>0.025)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 4.0))
+    bq = rb["by_budget"]["1000"]["q_rivals"]
+    bnq = rb["by_budget"]["1000"]["non_q_rivals"]
+    p_styles = [
+        ("keep (g1)", "#4d4d4d", "o"),
+        ("match", "#009e73", "^"),
+        ("own_myopic", "#56b4e9", "D"),
+        ("undercut-2", "#e69f00", "v"),
+        ("const_low", "#0072b2", "*"),
+        ("const_high", "#d55e00", "X"),
+    ]
+    for pname, col, mk in p_styles:
+        dq, dn = bq[pname], bnq[pname]
+        sz = 120 if pname == "const_low" else 65
+        ax1.scatter(dq["exact_cp_tv_lcb95"], dq["deployable_gain"][0], color=col, marker=mk, s=sz, label=pname, zorder=4)
+        ax1.scatter(dn["exact_cp_tv_lcb95"], dn["deployable_gain"][0], color=col, marker=mk, s=sz * 0.75, facecolors="none", lw=1.5, zorder=3)
+    ax1.axhline(0.0, color="#333333", lw=0.8, ls=":")
+    ax1.set_xlabel("Exact Clopper-Pearson TV_LCB95 (B=1,000)", fontsize=9.2, fontweight="bold")
+    ax1.set_ylabel("Zero-Oracle Deployable Net Gain", fontsize=9.2, fontweight="bold")
+    ax1.set_title("(a) Deployable Value vs. TV_LCB95 (Solid=Q, Open=Non-Q)", fontsize=9.5, fontweight="bold")
+    ax1.grid(alpha=0.25)
+    ax1.legend(fontsize=7.6, loc="lower left", ncol=2, frameon=True)
+
+    hd = rc["held_out_families"]["H=200,000"]
+    m_styles = [
+        ("always_keep", "always_keep", "#333333", "P"),
+        ("cc_ucb", "cc_ucb", "#0072b2", "*"),
+        ("seq_halving_b1000", "seq_halving", "#e69f00", "D"),
+        ("conservative_ucb", "conservative_ucb", "#009e73", "^"),
+        ("bpr_plus", "bpr_plus", "#cc79a7", "o"),
+        ("sw_ucb_true", "sw_ucb_true", "#d55e00", "v"),
+    ]
+    for mk, lbl, col, mkr in m_styles:
+        r = hd[mk]
+        sz = 125 if mk in ("cc_ucb", "bpr_plus") else 70
+        ax2.scatter(100.0 * r["harm_025"], r["mean_gain_ci"][0], color=col, marker=mkr, s=sz, label=lbl, zorder=4)
+    ax2.axhline(0.0, color="#333333", lw=0.8, ls=":")
+    ax2.set_xlabel("Severe Harm Rate P(Delta < -0.025) (%)", fontsize=9.2, fontweight="bold")
+    ax2.set_ylabel("Mean Net Gain on Held-Out Families", fontsize=9.2, fontweight="bold")
+    ax2.set_title("(b) Held-Out Unseen Opponents Frontier (H=200k)", fontsize=9.5, fontweight="bold")
+    ax2.grid(alpha=0.25)
+    ax2.legend(fontsize=7.8, loc="lower left", frameon=True)
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "fig_rebuilt_deployable_frontier.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    # Table A: Paired CRN persistence & constant-eps control
+    edge_end = str(ra["rem_edges"][-1])
+    aud = ra["audit_summary"]
+    ta = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        f"\\caption{{Paired CRN fallback loss ($B=1{{,}}000$, $20$ paired rollouts/cell across {ra['n_seeds']} sessions; signed difference \\texttt{{always\\_keep}} minus probe-then-revert). \\texttt{{keep (g1)}} serves as exact null control ($0.0000$ across all rivals). Persistent fallback harm survives constant $\\varepsilon=0.05$ (\\texttt{{q\\_const\\_eps005}}). Across $N={aud['n_policy_evals']}$ audited policies, passive-log occupancy divergence correlates more strongly than unweighted $L_1$ ($\\rho_s={aud['spearman_occ_vs_q_decay']:+.4f}$ vs.\\ ${aud['spearman_l1_vs_q_decay']:+.4f}$ on decaying-$Q$; ${aud['spearman_occ_vs_q_const']:+.4f}$ vs.\\ ${aud['spearman_l1_vs_q_const']:+.4f}$ on constant-$\\varepsilon$ $Q$).}}",
+        r"\label{tab:rebuilt_crn}",
+        r"\begin{adjustbox}{max width=\textwidth}",
+        r"\begin{tabular}{@{}llrrr@{}}",
+        r"\toprule",
+        f"Rival family & Probe $\\pi$ & Probe $[0,B)$ & Post ($1\\text{{k}}$) [95\\% CI] & Post ($T={ra['rem_edges'][-1]//1000}\\text{{k}}$) [95\\% CI] \\\\",
+        r"\midrule",
+    ]
+    rows_a = [
+        ("stationary_eps005", "keep (g1)"),
+        ("stationary_eps005", "const_low"),
+        ("logit_qre_inertia", "const_low"),
+        ("fictitious_play", "const_low"),
+        ("fictitious_play", "undercut-2"),
+        ("q_continuing_decay", "keep (g1)"),
+        ("q_continuing_decay", "const_low"),
+        ("q_continuing_decay", "own_myopic"),
+        ("q_const_eps005", "keep (g1)"),
+        ("q_const_eps005", "const_low"),
+        ("q_const_eps005", "own_myopic"),
+    ]
+    for rk, pk in rows_a:
+        c = ra["results"][rk][pk]
+        ta.append(
+            f"\\texttt{{{rk.replace('_', '\\_')}}} & \\texttt{{{pk.replace('_', '\\_')}}} & "
+            f"{_fmt_num(c['probe_loss'][0], 4)} & {_fmt_ci(c['post_loss']['1000'], 4)} & {_fmt_ci(c['post_loss'][edge_end], 4)} \\\\"
+        )
+    ta += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}"]
+    (TAB_DIR / "tab_rebuilt_a.tex").write_text("\n".join(ta) + "\n")
+
+    # Table B: Zero-Oracle Deployable Stage 4 vs Oracle Ceiling
+    tb = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        f"\\caption{{Zero-oracle deployable end-to-end decision value ({rb['dev_seeds']} dev seeds, {rb['test_seeds']} untouched test seeds, $H={rb['horizon']:,}$, Bonferroni exact Clopper--Pearson $\\mathrm{{TV}}_{{\\mathrm{{LCB95}}}}^{{\\mathrm{{CP}}}}$). Active \\texttt{{const\\_low}} improves deployable net gain over passive \\texttt{{keep (g1)}} by {_fmt_ci(rb['by_budget']['1000']['q_rivals']['const_low']['paired_vs_keep_ci'], 4)} on Q-rivals, while fixed binary class routing incurs losses on heterogeneous non-Q rivals relative to the oracle ceiling.}}",
+        r"\label{tab:rebuilt_deployable}",
+        r"\begin{adjustbox}{max width=\textwidth}",
+        r"\begin{tabular}{@{}llrrrrr@{}}",
+        r"\toprule",
+        r"$B$ / Group & Probe $\pi$ & Dev Map & Exact $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{CP}}$ & Test Acc & Deployable Net Gain [95\% CI] & Oracle Ceiling [95\% CI] \\",
+        r"\midrule",
+    ]
+    for B_str in ("250", "1000"):
+        for g_idx, gn in enumerate(("q_rivals", "non_q_rivals")):
+            if B_str == "1000" or g_idx > 0:
+                tb.append(r"\midrule")
+            gd = rb["by_budget"][B_str][gn]
+            pkeys = ["keep (g1)", "match", "own_myopic", "undercut-2", "const_low"] if B_str == "1000" else ["keep (g1)", "undercut-2", "const_low"]
+            for pk in pkeys:
+                d = gd[pk]
+                tb.append(
+                    f"$B={B_str}$: \\texttt{{{gn.replace('_', '\\_')}}} & \\texttt{{{pk.replace('_', '\\_')}}} & "
+                    f"({d['dev_k_stat']},{d['dev_k_ad']}) & {d['exact_cp_tv_lcb95']:.3f} & {100*d['test_acc']:.1f}\\% & "
+                    f"{_fmt_ci(d['deployable_gain'], 4)} & {_fmt_ci(d['oracle_ceiling_gain'], 4)} \\\\"
+                )
+    tb += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}"]
+    (TAB_DIR / "tab_rebuilt_b.tex").write_text("\n".join(tb) + "\n")
+
+    # Table C: CarryoverConservativeUCB vs Published Baselines (Seen vs Held-Out at H=20k & 200k)
+    tc = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        f"\\caption{{Carryover-aware conservative exploration (\\texttt{{cc\\_ucb}}, tuned strictly on {rc['dev_seeds']} dev seeds against 6 seen families) versus literature baselines on {rc['test_seeds']} test seeds across seen (6 families) and held-out unseen (3 families) opponents under uniform instrumentation.}}",
+        r"\label{tab:rebuilt_cc_ucb}",
+        r"\begin{adjustbox}{max width=\textwidth}",
+        r"\begin{tabular}{@{}llrrrrrr@{}}",
+        r"\toprule",
+        r"Track / Horizon & Method & Mean Gain [95\% CI] & Paired vs.\ SeqHalv & Worst Family & Harm ($0.025$) & Deploy Sw & Off-$g_1$ \\",
+        r"\midrule",
+    ]
+    blocks_c = [
+        ("Seen ($20\\text{k}$)", rc["seen_families"]["H=20,000"]),
+        ("Seen ($200\\text{k}$)", rc["seen_families"]["H=200,000"]),
+        ("Held-out ($20\\text{k}$)", rc["held_out_families"]["H=20,000"]),
+        ("Held-out ($200\\text{k}$)", rc["held_out_families"]["H=200,000"]),
+    ]
+    for b_idx, (blbl, bdict) in enumerate(blocks_c):
+        if b_idx > 0:
+            tc.append(r"\midrule")
+        for mk in ["always_keep", "cc_ucb", "seq_halving_b1000", "conservative_ucb", "bpr_plus", "sw_ucb_true", "batched_min_reactive"]:
+            r = bdict[mk]
+            tc.append(
+                f"{blbl} & \\texttt{{{mk.replace('_', '\\_')}}} & {_fmt_ci(r['mean_gain_ci'], 4)} & "
+                f"{_fmt_ci(r['paired_vs_seq_halving'], 4)} & {_fmt_num(r['worst_family_mean'], 3)} & "
+                f"{100*r['harm_025']:.1f}\\% & {100*r['final_deploy_switch_rate']:.1f}\\% & {100*r['steps_off_g1_frac']:.2f}\\% \\\\"
+            )
+    tc += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}"]
+    (TAB_DIR / "tab_rebuilt_c.tex").write_text("\n".join(tc) + "\n")
+
+    # Table D: Exact DP Calibration + Empirical Recovery Burden tau_eff
+    td = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        f"\\caption{{Non-vacuous Theorem~1 calibration on an exact 2-regime recovery game (Panel~A; $0/{len(rd['exact_dp_game']['rows'])}$ violations, $100\\%$ positive bounds) and empirical recovery burden $\\hat{{\\tau}}_{{\\mathrm{{eff}}}}$ across {rd['n_seeds']} Calvano sessions (Panel~B).}}",
+        r"\label{tab:rebuilt_theory_tau}",
+        r"\begin{adjustbox}{max width=\textwidth}",
+        r"\begin{tabular}{@{}rrrrr|lrr@{}}",
+        r"\toprule",
+        r"\multicolumn{5}{@{}c|}{\emph{A. Exact DP Game: Thm.~1 LB vs.\ Bayes Regret}} & \multicolumn{3}{c}{\emph{B. Calvano Empirical Recovery Burden}} \\",
+        r"$B$ & $\mathrm{TV}_B$ & Info Term & Thm.~1 LB & True Regret & Rival Family & $\hat{\tau}_{\mathrm{eff}}$ [95\% CI] & CRN Loss ($2.5\text{k}$) \\",
+        r"\midrule",
+    ]
+    dp_list = rd["exact_dp_game"]["rows"]
+    tau_keys = ["stationary_eps005", "logit_qre_inertia", "fictitious_play", "q_const_eps005", "q_continuing_decay"]
+    for idx in range(max(len(dp_list), len(tau_keys))):
+        if idx < len(dp_list):
+            dr = dp_list[idx]
+            left = f"{dr['B']} & {dr['TV_B']:.3f} & {_fmt_num(dr['info_term'], 4)} & {_fmt_num(dr['thm1_lb'], 4)} & {_fmt_num(dr['bayes_opt_regret'], 4)}"
+        else:
+            left = r"& & & &"
+        if idx < len(tau_keys):
+            rk = tau_keys[idx]
+            tr = rd["recovery_time_tau"][rk]
+            right = f"\\texttt{{{rk.replace('_', '\\_')}}} & {tr['tau_eff'][0]:.1f} [{tr['tau_eff'][1]:.1f}, {tr['tau_eff'][2]:.1f}] & {_fmt_ci(tr['loss_2500'], 4)}"
+        else:
+            right = r"& &"
+        td.append(f"{left} & {right} \\\\")
+    td += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}"]
+    (TAB_DIR / "tab_rebuilt_d.tex").write_text("\n".join(td) + "\n")
+
+
 def main() -> int:
     dec = json.load(open(RES / "decisive_robust_vs_probe.json"))
     exp1 = json.load(open(RES / "exp1_distinguishability_frontier.json"))
@@ -652,9 +874,14 @@ def main() -> int:
         make_fig5_recovery_and_l1(s2, s3)
         make_fig6_stage4_stage5(s4, s5)
         write_stage_tables(s2, s3, s4, s5)
-        print("Generated all 6 figures and 7 LaTeX tables cleanly.")
-    else:
-        print("Generated all 4 figures and 4 LaTeX tables cleanly.")
+
+    ra_p = RES / "rebuilt_a_paired_persistence.json"
+    rb_p = RES / "rebuilt_b_deployable_stage4.json"
+    rc_p = RES / "rebuilt_c_principled_cc_ucb.json"
+    rd_p = RES / "rebuilt_d_theory_calibration.json"
+    if ra_p.exists() and rb_p.exists() and rc_p.exists() and rd_p.exists():
+        make_rebuilt_figures_and_tables(json.load(open(ra_p)), json.load(open(rb_p)), json.load(open(rc_p)), json.load(open(rd_p)))
+        print("Generated all rebuilt Phase A/B figures and LaTeX tables cleanly.")
     return 0
 
 

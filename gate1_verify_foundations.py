@@ -36,10 +36,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-P1_ROOT = ROOT / "paper1_pricing_audits"
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "src"))
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "experiments"))
-sys.path.insert(0, str(P1_ROOT / "audit-opponent-models" / "revision"))
+VENDOR = HERE / "vendor"
+sys.path.insert(0, str(VENDOR))
 
 import candidate_sources as cs  # noqa: E402
 from decisive_robust_vs_probe import (  # noqa: E402
@@ -48,7 +46,7 @@ from decisive_robust_vs_probe import (  # noqa: E402
     _step_independent_rival,
 )
 from exp5_info_vs_perturbation import _ext_roll_init, _ext_roll_state, _step_ext_rival  # noqa: E402
-from persona_and_lowbudget import boot_ci, parse_seed_range  # noqa: E402
+from stats_utils import boot_ci, exact_tv_lcb_split, parse_seed_range  # noqa: E402
 
 OUT_JSON = HERE / "results" / "gate1_foundations.json"
 OUT_MD = HERE / "results" / "gate1_foundations.md"
@@ -357,38 +355,9 @@ def _bb_observable_features(
 
 def tv_lcb95_split(X0: np.ndarray, X1: np.ndarray) -> tuple[float, float, float, float]:
     """3-way split (30 train / 20 val threshold / 50 held-out test per regime) yielding
-    statistically valid 95% lower confidence bound TV_LCB95 using strictly fixed test classifier."""
-    # X0, X1 assumed n >= 100: 0:30 train, 30:50 val, 50: test
-    n = X0.shape[0]
-    i1, i2 = int(0.30 * n), int(0.50 * n)
-    tr0, va0, te0 = X0[:i1], X0[i1:i2], X0[i2:]
-    tr1, va1, te1 = X1[:i1], X1[i1:i2], X1[i2:]
-
-    mu0, mu1 = np.mean(tr0, axis=0), np.mean(tr1, axis=0)
-    cov = 0.5 * (np.cov(tr0, rowvar=False) + np.cov(tr1, rowvar=False)) + 1e-4 * np.eye(X0.shape[1])
-    w = np.linalg.solve(cov, mu1 - mu0)
-
-    # Pick orientation & quantile threshold strictly on validation fold
-    s_va0 = va0 @ w
-    s_va1 = va1 @ w
-    cands = np.quantile(np.concatenate([s_va0, s_va1]), [0.25, 0.4, 0.5, 0.6, 0.75])
-    best_adv = -1.0
-    best_thr, best_sgn = 0.0, 1.0
-    for thr in cands:
-        for sgn in (1.0, -1.0):
-            adv = float(np.mean(sgn * s_va1 >= sgn * thr)) - float(np.mean(sgn * s_va0 >= sgn * thr))
-            if adv > best_adv:
-                best_adv = adv
-                best_thr = float(thr)
-                best_sgn = float(sgn)
-
-    p1 = float(np.mean(best_sgn * (te1 @ w) >= best_sgn * best_thr))
-    p0 = float(np.mean(best_sgn * (te0 @ w) >= best_sgn * best_thr))
-    n1, n0 = len(te1), len(te0)
-    se = math.sqrt(max(p1 * (1.0 - p1) / n1 + p0 * (1.0 - p0) / n0, 1e-9))
-    diff = max(0.0, p1 - p0)
-    lcb95 = max(0.0, diff - 1.645 * se)
-    return lcb95, diff, p1, p0
+    exact finite-sample 95% Clopper-Pearson lower confidence bound on TV(P0, P1)."""
+    cp_lcb, raw_diff, p1, p0, _ = exact_tv_lcb_split(X0, X1, alpha=0.05)
+    return cp_lcb, raw_diff, p1, p0
 
 
 def check_calvano_matched_prop1_and_bb_tv(seeds: list[int], n_mc: int, smoke: bool) -> dict:

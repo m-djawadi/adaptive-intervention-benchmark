@@ -1,0 +1,68 @@
+# Multi-root stratified T1 benchmark: 32 independent trained test roots (15 prices, μ = 0.25).
+# Separates natural converged/learned policies from threshold-calibrated challenge policies.
+
+[zoo]
+name = "counterplay-t1-roots32"
+root_seed = 20261201
+
+[game]
+name = "calvano"
+m = 15
+mu = 0.25
+xi = 0.1
+discount = 0.95
+
+[training]
+sessions = 48
+alpha = 0.15
+beta = 4e-6
+max_periods = 50_000_000
+stable_periods = 100_000
+chunk = 100_000
+
+[splits]
+# 8 train, 8 dev, 32 independent trained test roots; held-out families appear only in test.
+pattern = ["train", "dev", "test", "test", "test", "test"]
+holdout_families = ["softmax_0.1", "exp3"]
+
+[families]
+converged_eps = [0.0, 0.05]
+softmax_temps = [0.02, 0.1]
+exp3 = true
+exp3_periods = 1_000_000
+exp3_eta = 0.02
+exp3_gamma = 0.10
+polished = true
+polished_soften = [0.05]
+grim = false
+calibrated_targets = [0.015, 0.03]
+
+[labels]
+tie_range = true
+follower = false
+
+[audit]
+root_seed = 20261202
+budgets = [1, 4, 16, 64, 256]
+draws = 3
+tau = 0.025
+splits = ["test"]
+auditors = [
+  "prior_only", "plugin", "greedy", "adaptive_query",
+  "bootstrap_plugin", "dirichlet_bayes",
+  "box_robust", "box_shared", "cp_robust", "cp_shared",
+]
+
+[audit.params.plugin]
+c = 0.5
+
+[audit.params.adaptive_query]
+c = 0.5
+
+[audit.params.bootstrap_plugin]
+n_boot = 20
+c = 0.5
+
+[audit.params.dirichlet_bayes]
+n_samples = 20
+prior = 0.5

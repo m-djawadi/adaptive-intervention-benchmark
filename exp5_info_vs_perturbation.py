@@ -47,10 +47,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-P1_ROOT = ROOT / "paper1_pricing_audits"
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "src"))
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "experiments"))
-sys.path.insert(0, str(P1_ROOT / "audit-opponent-models" / "revision"))
+VENDOR = HERE / "vendor"
+sys.path.insert(0, str(VENDOR))
 
 import candidate_sources as cs  # noqa: E402
 from decisive_robust_vs_probe import (  # noqa: E402
@@ -61,7 +59,7 @@ from decisive_robust_vs_probe import (  # noqa: E402
     _step_independent_rival,
 )
 from exp1_distinguishability_frontier import heldout_tv_lower_bound  # noqa: E402
-from persona_and_lowbudget import boot_ci, parse_seed_range  # noqa: E402
+from stats_utils import boot_ci, parse_seed_range  # noqa: E402
 
 OUT_JSON = HERE / "results" / "exp5_info_vs_perturbation.json"
 OUT_MD = HERE / "results" / "exp5_info_vs_perturbation.md"
@@ -319,12 +317,13 @@ def _ext_eval_seq_halving(
 
     active = np.arange(K)
     t_cur = 200
-    best_vals = np.zeros(200, dtype=np.float64)
+    best_vals = np.zeros(266, dtype=np.float64)
     best_n = 0
     for rnd in range(3):
         n_a = active.shape[0]
         per_arm = max(1, 266 // n_a)
         scores = np.zeros(n_a, dtype=np.float64)
+        rnd_vals = np.zeros((n_a, per_arm), dtype=np.float64)
         for ia in range(n_a):
             arm = active[ia]
             acc = 0.0
@@ -336,13 +335,16 @@ def _ext_eval_seq_halving(
                 r1 = PI1[a1, a2]
                 acc += r1
                 tot1 += r1
-                if rnd == 2 and ia == 0 and js < 200:
-                    best_vals[js] = r1
-                    best_n = js + 1
+                rnd_vals[ia, js] = r1
                 st = a1 * m + a2
                 t_cur += 1
             scores[ia] = acc / float(per_arm)
         order = np.argsort(scores)[::-1]
+        if rnd == 2:
+            win_ia = int(order[0])
+            best_n = per_arm
+            for js in range(per_arm):
+                best_vals[js] = rnd_vals[win_ia, js]
         active = active[order[: max(1, n_a // 2)]]
     best_arm = int(active[0])
     if best_arm != 0 and best_n >= 20:

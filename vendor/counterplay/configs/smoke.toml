@@ -1,0 +1,55 @@
+# Tiny end-to-end configuration used by CI and the quick start.
+# Builds in well under a minute with Numba (a few minutes without).
+
+[zoo]
+name = "counterplay-smoke"
+root_seed = 7
+
+[game]
+name = "calvano"
+m = 5
+
+[training]
+sessions = 4
+beta = 2e-5
+max_periods = 3_000_000
+stable_periods = 20_000
+chunk = 50_000
+
+[splits]
+pattern = ["train", "dev", "test", "test"]
+holdout_families = ["exp3"]
+
+[families]
+converged_eps = [0.0, 0.2]
+softmax_temps = [0.05]
+exp3 = true
+exp3_periods = 50_000
+polished = true
+polished_soften = [0.05]
+grim = true
+grim_soften = [0.05]
+calibrated_targets = [0.015, 0.03]
+
+[labels]
+tie_range = true
+follower = true
+myopic_floor = 0.10
+
+[audit]
+root_seed = 11
+budgets = [1, 8, 64]
+draws = 2
+tau = 0.025
+splits = ["test"]
+auditors = [
+  "prior_only", "plugin", "greedy", "bootstrap_plugin", "dirichlet_bayes",
+  # valid intervals: confidence box (Hoeffding or exact binomial) x bound (separate or shared rival)
+  "box_robust", "box_shared", "cp_robust", "cp_shared",
+]
+
+[audit.params.bootstrap_plugin]
+n_boot = 10
+
+[audit.params.dirichlet_bayes]
+n_samples = 10

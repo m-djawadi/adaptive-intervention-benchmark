@@ -1,0 +1,55 @@
+# Track B (T2): Adaptive Deployment Benchmark across 32 independent trained test roots.
+# Scores auditors that choose whether/what to deploy against hidden stationary or adaptive rivals
+# within a profit-charged probe budget B over horizon H = 200,000.
+
+[zoo]
+name = "counterplay-t2-adaptive"
+root_seed = 20261210
+
+[game]
+name = "calvano"
+m = 15
+mu = 0.25
+xi = 0.1
+discount = 0.95
+
+[training]
+sessions = 40
+alpha = 0.15
+beta = 4e-6
+max_periods = 50_000_000
+stable_periods = 100_000
+chunk = 100_000
+
+[splits]
+# 8 train/dev, 32 test roots
+pattern = ["train", "dev", "test", "test", "test", "test", "test", "test", "test", "test"]
+
+[adaptive]
+root_seed = 20261211
+splits = ["test"]
+horizon = 200_000
+probe_budget = 1_000
+tau = 0.025
+disclose_greedy = true
+rivals = [
+  "frozen",
+  "frozen_stochastic",
+  "continuing",
+  "restart_eps0.1",
+  "slow_qlearning",
+  "delayed_qlearning",
+  "actor_critic",
+  "scheduled_br",
+]
+heldout_rivals = ["actor_critic", "scheduled_br"]
+auditors = [
+  "always_keep",
+  "always_switch",
+  "frozen_disclosure",
+  "follower_disclosure",
+  "short_trial",
+  "persistence_probe",
+  "consistency_probe",
+  "conservative_live",
+]

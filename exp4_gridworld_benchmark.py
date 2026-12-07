@@ -16,12 +16,10 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-P1_ROOT = ROOT / "paper1_pricing_audits"
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "src"))
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "experiments"))
-sys.path.insert(0, str(P1_ROOT / "audit-opponent-models" / "revision"))
+VENDOR = HERE / "vendor"
+sys.path.insert(0, str(VENDOR))
 
-from persona_and_lowbudget import boot_ci  # noqa: E402
+from stats_utils import boot_ci  # noqa: E402
 
 OUT_JSON = HERE / "results" / "exp4_gridworld_benchmark.json"
 OUT_MD = HERE / "results" / "exp4_gridworld_benchmark.md"

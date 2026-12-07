@@ -1,0 +1,70 @@
+# The reference zoo and T1 evaluation: the paper's baseline market (15 prices, μ = 0.25).
+# Rival families follow the paper's Section 7: mixed and exploitable, stable, and near-threshold.
+
+[zoo]
+name = "counterplay-zoo-v0.1"
+root_seed = 20261119
+
+[game]
+name = "calvano"
+m = 15
+mu = 0.25
+xi = 0.1
+discount = 0.95
+
+[training]
+sessions = 16
+alpha = 0.15
+beta = 4e-6
+max_periods = 50_000_000
+stable_periods = 100_000
+chunk = 100_000
+
+[splits]
+# Session k goes to pattern[k % len(pattern)]; held-out families appear only in test.
+pattern = ["train", "train", "dev", "test"]
+holdout_families = ["softmax_0.1", "exp3"]
+
+[families]
+# As in the paper's exp_query_budget.py: softmax temperature = level x mean |Q|;
+# EXP3 trained for 1M periods from state 0; polishing lets the rival best-respond first.
+converged_eps = [0.0, 0.05, 0.2]
+softmax_temps = [0.02, 0.1]
+exp3 = true
+exp3_periods = 1_000_000
+exp3_eta = 0.02
+exp3_gamma = 0.10
+polished = true
+polished_soften = [0.05]
+grim = true
+grim_soften = [0.05]
+calibrated_targets = [0.006, 0.015, 0.03, 0.045]
+
+[labels]
+tie_range = true
+follower = true
+myopic_floor = 0.10
+soft_temperature = 0.05
+
+[audit]
+root_seed = 20261120
+budgets = [1, 4, 16, 64, 256]
+draws = 10
+tau = 0.025
+splits = ["test"]
+auditors = [
+  "prior_only", "plugin", "greedy", "bootstrap_plugin", "dirichlet_bayes",
+  # valid intervals: confidence box (Hoeffding or exact binomial) x bound (separate or shared rival)
+  "box_robust", "box_shared", "cp_robust", "cp_shared",
+]
+
+[audit.params.plugin]
+c = 0.5
+
+[audit.params.bootstrap_plugin]
+n_boot = 30
+c = 0.5
+
+[audit.params.dirichlet_bayes]
+n_samples = 30
+prior = 0.5

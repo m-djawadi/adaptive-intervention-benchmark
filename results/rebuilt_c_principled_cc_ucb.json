@@ -1,0 +1,2498 @@
+{
+  "dev_seeds": 30,
+  "test_seeds": 60,
+  "tuned_cfg": {
+    "cons_alpha": 0.005,
+    "cc_rev_pen": 1.0,
+    "cc_h_mult": 40.0
+  },
+  "tune_log": [
+    {
+      "cfg": [
+        0.005,
+        1.0,
+        40.0
+      ],
+      "dev_mean": -0.0002,
+      "dev_harm025": 0.0056,
+      "score": -0.0002
+    },
+    {
+      "cfg": [
+        0.01,
+        2.0,
+        50.0
+      ],
+      "dev_mean": -0.0002,
+      "dev_harm025": 0.0056,
+      "score": -0.0002
+    },
+    {
+      "cfg": [
+        0.02,
+        2.0,
+        60.0
+      ],
+      "dev_mean": -0.0046,
+      "dev_harm025": 0.0167,
+      "score": -0.0046
+    }
+  ],
+  "seen_families": {
+    "H=20,000": {
+      "always_keep": {
+        "mean_gain_ci": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "paired_vs_seq_halving": [
+          0.0044,
+          0.0012,
+          0.0079
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": 0.0,
+        "harm_005": 0.0,
+        "harm_025": 0.0,
+        "cvar_10": 0.0,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0,
+        "per_family": {
+          "stationary_eps005": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "q_continuing": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delayed_q_d500": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fictitious_play": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "logit_qre_inertia": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wolf_phc": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "seq_halving_b1000": {
+        "mean_gain_ci": [
+          -0.0044,
+          -0.0079,
+          -0.0012
+        ],
+        "paired_vs_seq_halving": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_family": "delayed_q_d500",
+        "worst_family_mean": -0.0153,
+        "harm_005": 0.6139,
+        "harm_025": 0.0306,
+        "cvar_10": -0.0377,
+        "final_deploy_switch_rate": 0.1,
+        "steps_off_g1_frac": 0.1253,
+        "per_family": {
+          "stationary_eps005": [
+            -0.0082,
+            -0.0108,
+            -0.0035
+          ],
+          "q_continuing": [
+            -0.0123,
+            -0.0186,
+            -0.0068
+          ],
+          "delayed_q_d500": [
+            -0.0153,
+            -0.0243,
+            -0.0085
+          ],
+          "fictitious_play": [
+            0.0017,
+            -0.0034,
+            0.008
+          ],
+          "logit_qre_inertia": [
+            0.014,
+            0.0069,
+            0.0217
+          ],
+          "wolf_phc": [
+            -0.0064,
+            -0.0127,
+            -0.0009
+          ]
+        }
+      },
+      "sw_ucb_true": {
+        "mean_gain_ci": [
+          -0.1237,
+          -0.1353,
+          -0.111
+        ],
+        "paired_vs_seq_halving": [
+          -0.1193,
+          -0.1305,
+          -0.1071
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": -0.2012,
+        "harm_005": 0.8778,
+        "harm_025": 0.7,
+        "cvar_10": -0.2956,
+        "final_deploy_switch_rate": 0.7583,
+        "steps_off_g1_frac": 0.7308,
+        "per_family": {
+          "stationary_eps005": [
+            -0.2012,
+            -0.2116,
+            -0.19
+          ],
+          "q_continuing": [
+            -0.1876,
+            -0.2141,
+            -0.159
+          ],
+          "delayed_q_d500": [
+            -0.1875,
+            -0.2118,
+            -0.1628
+          ],
+          "fictitious_play": [
+            -0.0132,
+            -0.018,
+            -0.0075
+          ],
+          "logit_qre_inertia": [
+            -0.0078,
+            -0.0121,
+            -0.0029
+          ],
+          "wolf_phc": [
+            -0.1449,
+            -0.1638,
+            -0.124
+          ]
+        }
+      },
+      "conservative_ucb": {
+        "mean_gain_ci": [
+          -0.0104,
+          -0.0159,
+          -0.0067
+        ],
+        "paired_vs_seq_halving": [
+          -0.006,
+          -0.0119,
+          -0.0007
+        ],
+        "worst_family": "q_continuing",
+        "worst_family_mean": -0.0211,
+        "harm_005": 0.2944,
+        "harm_025": 0.1278,
+        "cvar_10": -0.0763,
+        "final_deploy_switch_rate": 0.05,
+        "steps_off_g1_frac": 0.0383,
+        "per_family": {
+          "stationary_eps005": [
+            -0.0127,
+            -0.0196,
+            -0.0073
+          ],
+          "q_continuing": [
+            -0.0211,
+            -0.0344,
+            -0.0118
+          ],
+          "delayed_q_d500": [
+            -0.0208,
+            -0.0368,
+            -0.01
+          ],
+          "fictitious_play": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "logit_qre_inertia": [
+            -0.0001,
+            -0.002,
+            0.002
+          ],
+          "wolf_phc": [
+            -0.0079,
+            -0.0138,
+            -0.0034
+          ]
+        }
+      },
+      "batched_min_reactive": {
+        "mean_gain_ci": [
+          -0.3224,
+          -0.3439,
+          -0.3
+        ],
+        "paired_vs_seq_halving": [
+          -0.3179,
+          -0.3386,
+          -0.2968
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": -0.6601,
+        "harm_005": 0.975,
+        "harm_025": 0.9583,
+        "cvar_10": -0.7537,
+        "final_deploy_switch_rate": 1.0,
+        "steps_off_g1_frac": 0.975,
+        "per_family": {
+          "stationary_eps005": [
+            -0.6601,
+            -0.6967,
+            -0.6218
+          ],
+          "q_continuing": [
+            -0.3657,
+            -0.4051,
+            -0.3256
+          ],
+          "delayed_q_d500": [
+            -0.3553,
+            -0.3937,
+            -0.3149
+          ],
+          "fictitious_play": [
+            -0.0616,
+            -0.0672,
+            -0.0551
+          ],
+          "logit_qre_inertia": [
+            -0.0523,
+            -0.0575,
+            -0.0464
+          ],
+          "wolf_phc": [
+            -0.4393,
+            -0.4762,
+            -0.4012
+          ]
+        }
+      },
+      "bpr_plus": {
+        "mean_gain_ci": [
+          -0.0262,
+          -0.0344,
+          -0.0175
+        ],
+        "paired_vs_seq_halving": [
+          -0.0218,
+          -0.0287,
+          -0.0143
+        ],
+        "worst_family": "q_continuing",
+        "worst_family_mean": -0.0517,
+        "harm_005": 0.6694,
+        "harm_025": 0.5472,
+        "cvar_10": -0.1195,
+        "final_deploy_switch_rate": 0.6333,
+        "steps_off_g1_frac": 0.6346,
+        "per_family": {
+          "stationary_eps005": [
+            -0.0487,
+            -0.0527,
+            -0.0434
+          ],
+          "q_continuing": [
+            -0.0517,
+            -0.075,
+            -0.0301
+          ],
+          "delayed_q_d500": [
+            -0.0469,
+            -0.0662,
+            -0.0278
+          ],
+          "fictitious_play": [
+            0.0062,
+            0.0006,
+            0.0125
+          ],
+          "logit_qre_inertia": [
+            0.0154,
+            0.01,
+            0.0215
+          ],
+          "wolf_phc": [
+            -0.0314,
+            -0.0401,
+            -0.021
+          ]
+        }
+      },
+      "cc_ucb": {
+        "mean_gain_ci": [
+          -0.0022,
+          -0.0031,
+          -0.0014
+        ],
+        "paired_vs_seq_halving": [
+          0.0022,
+          -0.001,
+          0.0055
+        ],
+        "worst_family": "q_continuing",
+        "worst_family_mean": -0.0035,
+        "harm_005": 0.1389,
+        "harm_025": 0.0111,
+        "cvar_10": -0.0165,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0115,
+        "per_family": {
+          "stationary_eps005": [
+            -0.0031,
+            -0.0037,
+            -0.0025
+          ],
+          "q_continuing": [
+            -0.0035,
+            -0.0066,
+            -0.0002
+          ],
+          "delayed_q_d500": [
+            -0.0031,
+            -0.0057,
+            -0.0006
+          ],
+          "fictitious_play": [
+            -0.0,
+            -0.0,
+            0.0
+          ],
+          "logit_qre_inertia": [
+            -0.0002,
+            -0.0005,
+            -0.0
+          ],
+          "wolf_phc": [
+            -0.0035,
+            -0.0093,
+            0.0004
+          ]
+        }
+      }
+    },
+    "H=50,000": {
+      "always_keep": {
+        "mean_gain_ci": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "paired_vs_seq_halving": [
+          -0.0005,
+          -0.0026,
+          0.0015
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": 0.0,
+        "harm_005": 0.0,
+        "harm_025": 0.0,
+        "cvar_10": 0.0,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0,
+        "per_family": {
+          "stationary_eps005": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "q_continuing": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delayed_q_d500": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fictitious_play": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "logit_qre_inertia": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wolf_phc": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "seq_halving_b1000": {
+        "mean_gain_ci": [
+          0.0005,
+          -0.0015,
+          0.0026
+        ],
+        "paired_vs_seq_halving": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_family": "q_continuing",
+        "worst_family_mean": -0.0043,
+        "harm_005": 0.1917,
+        "harm_025": 0.0194,
+        "cvar_10": -0.0152,
+        "final_deploy_switch_rate": 0.1028,
+        "steps_off_g1_frac": 0.1128,
+        "per_family": {
+          "stationary_eps005": [
+            -0.0019,
+            -0.0043,
+            0.0026
+          ],
+          "q_continuing": [
+            -0.0043,
+            -0.0088,
+            -0.0001
+          ],
+          "delayed_q_d500": [
+            -0.0037,
+            -0.0063,
+            -0.0007
+          ],
+          "fictitious_play": [
+            -0.0003,
+            -0.0038,
+            0.0049
+          ],
+          "logit_qre_inertia": [
+            0.0163,
+            0.0092,
+            0.0238
+          ],
+          "wolf_phc": [
+            -0.0029,
+            -0.0044,
+            -0.0014
+          ]
+        }
+      },
+      "sw_ucb_true": {
+        "mean_gain_ci": [
+          -0.0942,
+          -0.1136,
+          -0.0735
+        ],
+        "paired_vs_seq_halving": [
+          -0.0947,
+          -0.1135,
+          -0.0749
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": -0.1933,
+        "harm_005": 0.8083,
+        "harm_025": 0.6333,
+        "cvar_10": -0.2881,
+        "final_deploy_switch_rate": 0.6889,
+        "steps_off_g1_frac": 0.7551,
+        "per_family": {
+          "stationary_eps005": [
+            -0.1933,
+            -0.2029,
+            -0.1828
+          ],
+          "q_continuing": [
+            -0.1215,
+            -0.1648,
+            -0.0746
+          ],
+          "delayed_q_d500": [
+            -0.1156,
+            -0.16,
+            -0.0697
+          ],
+          "fictitious_play": [
+            -0.0137,
+            -0.0188,
+            -0.008
+          ],
+          "logit_qre_inertia": [
+            -0.0061,
+            -0.0103,
+            -0.0013
+          ],
+          "wolf_phc": [
+            -0.1147,
+            -0.1455,
+            -0.0802
+          ]
+        }
+      },
+      "conservative_ucb": {
+        "mean_gain_ci": [
+          -0.0184,
+          -0.0233,
+          -0.0142
+        ],
+        "paired_vs_seq_halving": [
+          -0.0189,
+          -0.0243,
+          -0.0142
+        ],
+        "worst_family": "q_continuing",
+        "worst_family_mean": -0.0507,
+        "harm_005": 0.3722,
+        "harm_025": 0.2167,
+        "cvar_10": -0.1228,
+        "final_deploy_switch_rate": 0.0806,
+        "steps_off_g1_frac": 0.0613,
+        "per_family": {
+          "stationary_eps005": [
+            -0.0136,
+            -0.0196,
+            -0.0082
+          ],
+          "q_continuing": [
+            -0.0507,
+            -0.0734,
+            -0.0313
+          ],
+          "delayed_q_d500": [
+            -0.0349,
+            -0.0488,
+            -0.0235
+          ],
+          "fictitious_play": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "logit_qre_inertia": [
+            0.0013,
+            -0.0015,
+            0.0046
+          ],
+          "wolf_phc": [
+            -0.0124,
+            -0.0189,
+            -0.0066
+          ]
+        }
+      },
+      "batched_min_reactive": {
+        "mean_gain_ci": [
+          -0.3074,
+          -0.3326,
+          -0.2814
+        ],
+        "paired_vs_seq_halving": [
+          -0.3079,
+          -0.3329,
+          -0.2828
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": -0.5182,
+        "harm_005": 0.9778,
+        "harm_025": 0.9778,
+        "cvar_10": -0.6785,
+        "final_deploy_switch_rate": 1.0,
+        "steps_off_g1_frac": 0.99,
+        "per_family": {
+          "stationary_eps005": [
+            -0.5182,
+            -0.5479,
+            -0.485
+          ],
+          "q_continuing": [
+            -0.3581,
+            -0.4126,
+            -0.3032
+          ],
+          "delayed_q_d500": [
+            -0.3619,
+            -0.4146,
+            -0.3077
+          ],
+          "fictitious_play": [
+            -0.1158,
+            -0.1189,
+            -0.1124
+          ],
+          "logit_qre_inertia": [
+            -0.0974,
+            -0.1006,
+            -0.0939
+          ],
+          "wolf_phc": [
+            -0.3929,
+            -0.4366,
+            -0.347
+          ]
+        }
+      },
+      "bpr_plus": {
+        "mean_gain_ci": [
+          0.0036,
+          -0.007,
+          0.0159
+        ],
+        "paired_vs_seq_halving": [
+          0.0031,
+          -0.007,
+          0.0148
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": -0.0183,
+        "harm_005": 0.5778,
+        "harm_025": 0.15,
+        "cvar_10": -0.0942,
+        "final_deploy_switch_rate": 0.6972,
+        "steps_off_g1_frac": 0.6409,
+        "per_family": {
+          "stationary_eps005": [
+            -0.0183,
+            -0.0212,
+            -0.0134
+          ],
+          "q_continuing": [
+            -0.0149,
+            -0.0398,
+            0.0114
+          ],
+          "delayed_q_d500": [
+            0.0121,
+            -0.0171,
+            0.0447
+          ],
+          "fictitious_play": [
+            0.0121,
+            0.0063,
+            0.0186
+          ],
+          "logit_qre_inertia": [
+            0.0234,
+            0.018,
+            0.0295
+          ],
+          "wolf_phc": [
+            0.0073,
+            -0.0111,
+            0.0301
+          ]
+        }
+      },
+      "cc_ucb": {
+        "mean_gain_ci": [
+          -0.001,
+          -0.0015,
+          -0.0005
+        ],
+        "paired_vs_seq_halving": [
+          -0.0015,
+          -0.0036,
+          0.0005
+        ],
+        "worst_family": "q_continuing",
+        "worst_family_mean": -0.0039,
+        "harm_005": 0.0361,
+        "harm_025": 0.0083,
+        "cvar_10": -0.0086,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0045,
+        "per_family": {
+          "stationary_eps005": [
+            -0.001,
+            -0.0014,
+            -0.0008
+          ],
+          "q_continuing": [
+            -0.0039,
+            -0.0067,
+            -0.0018
+          ],
+          "delayed_q_d500": [
+            -0.0001,
+            -0.0016,
+            0.0023
+          ],
+          "fictitious_play": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "logit_qre_inertia": [
+            -0.0,
+            -0.0001,
+            0.0
+          ],
+          "wolf_phc": [
+            -0.0009,
+            -0.0014,
+            -0.0002
+          ]
+        }
+      }
+    },
+    "H=100,000": {
+      "always_keep": {
+        "mean_gain_ci": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "paired_vs_seq_halving": [
+          -0.0015,
+          -0.0034,
+          0.0003
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": 0.0,
+        "harm_005": 0.0,
+        "harm_025": 0.0,
+        "cvar_10": 0.0,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0,
+        "per_family": {
+          "stationary_eps005": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "q_continuing": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delayed_q_d500": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fictitious_play": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "logit_qre_inertia": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wolf_phc": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "seq_halving_b1000": {
+        "mean_gain_ci": [
+          0.0015,
+          -0.0003,
+          0.0034
+        ],
+        "paired_vs_seq_halving": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_family": "q_continuing",
+        "worst_family_mean": -0.003,
+        "harm_005": 0.0944,
+        "harm_025": 0.0056,
+        "cvar_10": -0.011,
+        "final_deploy_switch_rate": 0.125,
+        "steps_off_g1_frac": 0.1298,
+        "per_family": {
+          "stationary_eps005": [
+            0.0001,
+            -0.0021,
+            0.0045
+          ],
+          "q_continuing": [
+            -0.003,
+            -0.0049,
+            -0.0011
+          ],
+          "delayed_q_d500": [
+            -0.0008,
+            -0.0028,
+            0.0015
+          ],
+          "fictitious_play": [
+            -0.0017,
+            -0.0039,
+            0.0023
+          ],
+          "logit_qre_inertia": [
+            0.0151,
+            0.0081,
+            0.0223
+          ],
+          "wolf_phc": [
+            -0.0005,
+            -0.0035,
+            0.0028
+          ]
+        }
+      },
+      "sw_ucb_true": {
+        "mean_gain_ci": [
+          -0.0619,
+          -0.0872,
+          -0.0352
+        ],
+        "paired_vs_seq_halving": [
+          -0.0634,
+          -0.0881,
+          -0.0369
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": -0.1933,
+        "harm_005": 0.7917,
+        "harm_025": 0.6194,
+        "cvar_10": -0.2527,
+        "final_deploy_switch_rate": 0.7556,
+        "steps_off_g1_frac": 0.7737,
+        "per_family": {
+          "stationary_eps005": [
+            -0.1933,
+            -0.2028,
+            -0.1832
+          ],
+          "q_continuing": [
+            -0.033,
+            -0.0922,
+            0.0309
+          ],
+          "delayed_q_d500": [
+            -0.0365,
+            -0.0943,
+            0.0263
+          ],
+          "fictitious_play": [
+            -0.0137,
+            -0.0188,
+            -0.0078
+          ],
+          "logit_qre_inertia": [
+            -0.0057,
+            -0.0099,
+            -0.0008
+          ],
+          "wolf_phc": [
+            -0.089,
+            -0.1255,
+            -0.0491
+          ]
+        }
+      },
+      "conservative_ucb": {
+        "mean_gain_ci": [
+          -0.0322,
+          -0.0406,
+          -0.0245
+        ],
+        "paired_vs_seq_halving": [
+          -0.0337,
+          -0.0425,
+          -0.0257
+        ],
+        "worst_family": "delayed_q_d500",
+        "worst_family_mean": -0.0918,
+        "harm_005": 0.4472,
+        "harm_025": 0.3,
+        "cvar_10": -0.2096,
+        "final_deploy_switch_rate": 0.1417,
+        "steps_off_g1_frac": 0.0913,
+        "per_family": {
+          "stationary_eps005": [
+            -0.0184,
+            -0.0233,
+            -0.0139
+          ],
+          "q_continuing": [
+            -0.074,
+            -0.0972,
+            -0.0533
+          ],
+          "delayed_q_d500": [
+            -0.0918,
+            -0.1263,
+            -0.0625
+          ],
+          "fictitious_play": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "logit_qre_inertia": [
+            0.0025,
+            -0.0006,
+            0.0062
+          ],
+          "wolf_phc": [
+            -0.0114,
+            -0.0181,
+            -0.0053
+          ]
+        }
+      },
+      "batched_min_reactive": {
+        "mean_gain_ci": [
+          -0.1684,
+          -0.1923,
+          -0.1437
+        ],
+        "paired_vs_seq_halving": [
+          -0.17,
+          -0.1941,
+          -0.1457
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": -0.2939,
+        "harm_005": 0.8917,
+        "harm_025": 0.8611,
+        "cvar_10": -0.5013,
+        "final_deploy_switch_rate": 0.9583,
+        "steps_off_g1_frac": 0.825,
+        "per_family": {
+          "stationary_eps005": [
+            -0.2939,
+            -0.3103,
+            -0.275
+          ],
+          "q_continuing": [
+            -0.2183,
+            -0.2759,
+            -0.1581
+          ],
+          "delayed_q_d500": [
+            -0.1834,
+            -0.2406,
+            -0.1239
+          ],
+          "fictitious_play": [
+            -0.0566,
+            -0.0609,
+            -0.0514
+          ],
+          "logit_qre_inertia": [
+            -0.0367,
+            -0.0407,
+            -0.0323
+          ],
+          "wolf_phc": [
+            -0.2218,
+            -0.2637,
+            -0.1771
+          ]
+        }
+      },
+      "bpr_plus": {
+        "mean_gain_ci": [
+          0.0252,
+          0.0092,
+          0.0432
+        ],
+        "paired_vs_seq_halving": [
+          0.0237,
+          0.0076,
+          0.0415
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": -0.0082,
+        "harm_005": 0.5222,
+        "harm_025": 0.0639,
+        "cvar_10": -0.0706,
+        "final_deploy_switch_rate": 0.6556,
+        "steps_off_g1_frac": 0.6276,
+        "per_family": {
+          "stationary_eps005": [
+            -0.0082,
+            -0.0107,
+            -0.0037
+          ],
+          "q_continuing": [
+            0.0493,
+            0.0115,
+            0.092
+          ],
+          "delayed_q_d500": [
+            0.036,
+            -0.0059,
+            0.0816
+          ],
+          "fictitious_play": [
+            0.0172,
+            0.0112,
+            0.0238
+          ],
+          "logit_qre_inertia": [
+            0.0276,
+            0.0222,
+            0.0336
+          ],
+          "wolf_phc": [
+            0.0294,
+            0.0075,
+            0.0539
+          ]
+        }
+      },
+      "cc_ucb": {
+        "mean_gain_ci": [
+          -0.0021,
+          -0.0051,
+          -0.0005
+        ],
+        "paired_vs_seq_halving": [
+          -0.0036,
+          -0.0083,
+          -0.0005
+        ],
+        "worst_family": "delayed_q_d500",
+        "worst_family_mean": -0.0097,
+        "harm_005": 0.0222,
+        "harm_025": 0.0111,
+        "cvar_10": -0.0196,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0023,
+        "per_family": {
+          "stationary_eps005": [
+            -0.0006,
+            -0.0007,
+            -0.0005
+          ],
+          "q_continuing": [
+            -0.0013,
+            -0.0026,
+            -0.0004
+          ],
+          "delayed_q_d500": [
+            -0.0097,
+            -0.0278,
+            -0.0003
+          ],
+          "fictitious_play": [
+            -0.0,
+            -0.0,
+            0.0
+          ],
+          "logit_qre_inertia": [
+            -0.0,
+            -0.0001,
+            0.0
+          ],
+          "wolf_phc": [
+            -0.0009,
+            -0.0021,
+            -0.0002
+          ]
+        }
+      }
+    },
+    "H=200,000": {
+      "always_keep": {
+        "mean_gain_ci": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "paired_vs_seq_halving": [
+          -0.0003,
+          -0.0031,
+          0.0029
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": 0.0,
+        "harm_005": 0.0,
+        "harm_025": 0.0,
+        "cvar_10": 0.0,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0,
+        "per_family": {
+          "stationary_eps005": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "q_continuing": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delayed_q_d500": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fictitious_play": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "logit_qre_inertia": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wolf_phc": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "seq_halving_b1000": {
+        "mean_gain_ci": [
+          0.0003,
+          -0.0029,
+          0.0031
+        ],
+        "paired_vs_seq_halving": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_family": "q_continuing",
+        "worst_family_mean": -0.0094,
+        "harm_005": 0.0833,
+        "harm_025": 0.0083,
+        "cvar_10": -0.0228,
+        "final_deploy_switch_rate": 0.1,
+        "steps_off_g1_frac": 0.1025,
+        "per_family": {
+          "stationary_eps005": [
+            0.0012,
+            -0.0011,
+            0.0056
+          ],
+          "q_continuing": [
+            -0.0094,
+            -0.0245,
+            -0.0004
+          ],
+          "delayed_q_d500": [
+            -0.0014,
+            -0.0021,
+            -0.0009
+          ],
+          "fictitious_play": [
+            -0.0003,
+            -0.0039,
+            0.0049
+          ],
+          "logit_qre_inertia": [
+            0.0139,
+            0.0074,
+            0.0209
+          ],
+          "wolf_phc": [
+            -0.0021,
+            -0.0042,
+            -0.0006
+          ]
+        }
+      },
+      "sw_ucb_true": {
+        "mean_gain_ci": [
+          -0.0182,
+          -0.047,
+          0.0118
+        ],
+        "paired_vs_seq_halving": [
+          -0.0185,
+          -0.047,
+          0.0114
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": -0.1914,
+        "harm_005": 0.7083,
+        "harm_025": 0.5222,
+        "cvar_10": -0.2348,
+        "final_deploy_switch_rate": 0.8889,
+        "steps_off_g1_frac": 0.7968,
+        "per_family": {
+          "stationary_eps005": [
+            -0.1914,
+            -0.2008,
+            -0.1812
+          ],
+          "q_continuing": [
+            0.081,
+            0.0126,
+            0.1541
+          ],
+          "delayed_q_d500": [
+            0.0856,
+            0.0181,
+            0.1593
+          ],
+          "fictitious_play": [
+            -0.0129,
+            -0.0182,
+            -0.0069
+          ],
+          "logit_qre_inertia": [
+            -0.0051,
+            -0.0094,
+            -0.0003
+          ],
+          "wolf_phc": [
+            -0.0666,
+            -0.1091,
+            -0.0224
+          ]
+        }
+      },
+      "conservative_ucb": {
+        "mean_gain_ci": [
+          -0.043,
+          -0.0545,
+          -0.032
+        ],
+        "paired_vs_seq_halving": [
+          -0.0434,
+          -0.055,
+          -0.0315
+        ],
+        "worst_family": "q_continuing",
+        "worst_family_mean": -0.1296,
+        "harm_005": 0.425,
+        "harm_025": 0.3056,
+        "cvar_10": -0.2964,
+        "final_deploy_switch_rate": 0.1556,
+        "steps_off_g1_frac": 0.1261,
+        "per_family": {
+          "stationary_eps005": [
+            -0.0144,
+            -0.0193,
+            -0.0097
+          ],
+          "q_continuing": [
+            -0.1296,
+            -0.1724,
+            -0.0881
+          ],
+          "delayed_q_d500": [
+            -0.1041,
+            -0.1391,
+            -0.0698
+          ],
+          "fictitious_play": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "logit_qre_inertia": [
+            0.0039,
+            0.0003,
+            0.008
+          ],
+          "wolf_phc": [
+            -0.0142,
+            -0.0227,
+            -0.0058
+          ]
+        }
+      },
+      "batched_min_reactive": {
+        "mean_gain_ci": [
+          -0.1547,
+          -0.1829,
+          -0.1246
+        ],
+        "paired_vs_seq_halving": [
+          -0.155,
+          -0.1832,
+          -0.1252
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": -0.4245,
+        "harm_005": 0.8722,
+        "harm_025": 0.8222,
+        "cvar_10": -0.4896,
+        "final_deploy_switch_rate": 0.8333,
+        "steps_off_g1_frac": 0.89,
+        "per_family": {
+          "stationary_eps005": [
+            -0.4245,
+            -0.4447,
+            -0.4034
+          ],
+          "q_continuing": [
+            -0.1086,
+            -0.1703,
+            -0.0418
+          ],
+          "delayed_q_d500": [
+            -0.1102,
+            -0.1741,
+            -0.0429
+          ],
+          "fictitious_play": [
+            -0.0461,
+            -0.0498,
+            -0.0419
+          ],
+          "logit_qre_inertia": [
+            -0.0314,
+            -0.035,
+            -0.0275
+          ],
+          "wolf_phc": [
+            -0.2073,
+            -0.256,
+            -0.1601
+          ]
+        }
+      },
+      "bpr_plus": {
+        "mean_gain_ci": [
+          0.0441,
+          0.0242,
+          0.0673
+        ],
+        "paired_vs_seq_halving": [
+          0.0438,
+          0.0243,
+          0.0664
+        ],
+        "worst_family": "stationary_eps005",
+        "worst_family_mean": -0.003,
+        "harm_005": 0.3222,
+        "harm_025": 0.0222,
+        "cvar_10": -0.0444,
+        "final_deploy_switch_rate": 0.6722,
+        "steps_off_g1_frac": 0.6647,
+        "per_family": {
+          "stationary_eps005": [
+            -0.003,
+            -0.0054,
+            0.0015
+          ],
+          "q_continuing": [
+            0.0854,
+            0.0368,
+            0.1438
+          ],
+          "delayed_q_d500": [
+            0.0808,
+            0.0292,
+            0.141
+          ],
+          "fictitious_play": [
+            0.0218,
+            0.0157,
+            0.0285
+          ],
+          "logit_qre_inertia": [
+            0.0307,
+            0.0254,
+            0.0367
+          ],
+          "wolf_phc": [
+            0.0488,
+            0.0205,
+            0.0804
+          ]
+        }
+      },
+      "cc_ucb": {
+        "mean_gain_ci": [
+          -0.0019,
+          -0.0048,
+          -0.0001
+        ],
+        "paired_vs_seq_halving": [
+          -0.0022,
+          -0.0057,
+          0.0014
+        ],
+        "worst_family": "wolf_phc",
+        "worst_family_mean": -0.0067,
+        "harm_005": 0.0139,
+        "harm_025": 0.0083,
+        "cvar_10": -0.0193,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0011,
+        "per_family": {
+          "stationary_eps005": [
+            -0.0002,
+            -0.0003,
+            -0.0002
+          ],
+          "q_continuing": [
+            -0.0024,
+            -0.0065,
+            -0.0002
+          ],
+          "delayed_q_d500": [
+            -0.0022,
+            -0.007,
+            0.0006
+          ],
+          "fictitious_play": [
+            0.0,
+            -0.0,
+            0.0001
+          ],
+          "logit_qre_inertia": [
+            -0.0,
+            -0.0,
+            0.0
+          ],
+          "wolf_phc": [
+            -0.0067,
+            -0.02,
+            0.0002
+          ]
+        }
+      }
+    }
+  },
+  "held_out_families": {
+    "H=20,000": {
+      "always_keep": {
+        "mean_gain_ci": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "paired_vs_seq_halving": [
+          0.0204,
+          0.0158,
+          0.0261
+        ],
+        "worst_family": "q_const_eps005",
+        "worst_family_mean": 0.0,
+        "harm_005": 0.0,
+        "harm_025": 0.0,
+        "cvar_10": 0.0,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0,
+        "per_family": {
+          "q_const_eps005": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reinforce_pg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "threshold_retaliator_stoch": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "seq_halving_b1000": {
+        "mean_gain_ci": [
+          -0.0204,
+          -0.0261,
+          -0.0158
+        ],
+        "paired_vs_seq_halving": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.0396,
+        "harm_005": 0.6667,
+        "harm_025": 0.4056,
+        "cvar_10": -0.0825,
+        "final_deploy_switch_rate": 0.0556,
+        "steps_off_g1_frac": 0.0833,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0165,
+            -0.0306,
+            -0.0055
+          ],
+          "reinforce_pg": [
+            -0.0052,
+            -0.0144,
+            0.0026
+          ],
+          "threshold_retaliator_stoch": [
+            -0.0396,
+            -0.0412,
+            -0.0381
+          ]
+        }
+      },
+      "sw_ucb_true": {
+        "mean_gain_ci": [
+          -0.2452,
+          -0.2623,
+          -0.2291
+        ],
+        "paired_vs_seq_halving": [
+          -0.2248,
+          -0.2423,
+          -0.2083
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.4904,
+        "harm_005": 0.9722,
+        "harm_025": 0.9333,
+        "cvar_10": -0.6352,
+        "final_deploy_switch_rate": 0.55,
+        "steps_off_g1_frac": 0.6591,
+        "per_family": {
+          "q_const_eps005": [
+            -0.1819,
+            -0.2082,
+            -0.1539
+          ],
+          "reinforce_pg": [
+            -0.0634,
+            -0.0703,
+            -0.0559
+          ],
+          "threshold_retaliator_stoch": [
+            -0.4904,
+            -0.5264,
+            -0.4608
+          ]
+        }
+      },
+      "conservative_ucb": {
+        "mean_gain_ci": [
+          -0.0106,
+          -0.0151,
+          -0.0068
+        ],
+        "paired_vs_seq_halving": [
+          0.0099,
+          0.0031,
+          0.0166
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.0189,
+        "harm_005": 0.25,
+        "harm_025": 0.1611,
+        "cvar_10": -0.0726,
+        "final_deploy_switch_rate": 0.0278,
+        "steps_off_g1_frac": 0.0136,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0102,
+            -0.0188,
+            -0.004
+          ],
+          "reinforce_pg": [
+            -0.0026,
+            -0.0044,
+            -0.001
+          ],
+          "threshold_retaliator_stoch": [
+            -0.0189,
+            -0.0266,
+            -0.0119
+          ]
+        }
+      },
+      "batched_min_reactive": {
+        "mean_gain_ci": [
+          -0.464,
+          -0.4876,
+          -0.4395
+        ],
+        "paired_vs_seq_halving": [
+          -0.4435,
+          -0.468,
+          -0.4186
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.8404,
+        "harm_005": 0.9778,
+        "harm_025": 0.9778,
+        "cvar_10": -0.9905,
+        "final_deploy_switch_rate": 1.0,
+        "steps_off_g1_frac": 0.975,
+        "per_family": {
+          "q_const_eps005": [
+            -0.3356,
+            -0.3775,
+            -0.2911
+          ],
+          "reinforce_pg": [
+            -0.2159,
+            -0.235,
+            -0.1971
+          ],
+          "threshold_retaliator_stoch": [
+            -0.8404,
+            -0.872,
+            -0.8073
+          ]
+        }
+      },
+      "bpr_plus": {
+        "mean_gain_ci": [
+          -0.0589,
+          -0.07,
+          -0.0489
+        ],
+        "paired_vs_seq_halving": [
+          -0.0385,
+          -0.0494,
+          -0.028
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.1092,
+        "harm_005": 0.8944,
+        "harm_025": 0.7389,
+        "cvar_10": -0.2251,
+        "final_deploy_switch_rate": 0.4111,
+        "steps_off_g1_frac": 0.4538,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0514,
+            -0.076,
+            -0.0264
+          ],
+          "reinforce_pg": [
+            -0.0161,
+            -0.0212,
+            -0.0105
+          ],
+          "threshold_retaliator_stoch": [
+            -0.1092,
+            -0.1366,
+            -0.0884
+          ]
+        }
+      },
+      "cc_ucb": {
+        "mean_gain_ci": [
+          -0.0084,
+          -0.0114,
+          -0.006
+        ],
+        "paired_vs_seq_halving": [
+          0.012,
+          0.0066,
+          0.0182
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.0204,
+        "harm_005": 0.2833,
+        "harm_025": 0.1667,
+        "cvar_10": -0.0516,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0126,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0038,
+            -0.0109,
+            0.0009
+          ],
+          "reinforce_pg": [
+            -0.0011,
+            -0.0016,
+            -0.0006
+          ],
+          "threshold_retaliator_stoch": [
+            -0.0204,
+            -0.0254,
+            -0.0154
+          ]
+        }
+      }
+    },
+    "H=50,000": {
+      "always_keep": {
+        "mean_gain_ci": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "paired_vs_seq_halving": [
+          0.0084,
+          0.0028,
+          0.0144
+        ],
+        "worst_family": "q_const_eps005",
+        "worst_family_mean": 0.0,
+        "harm_005": 0.0,
+        "harm_025": 0.0,
+        "cvar_10": 0.0,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0,
+        "per_family": {
+          "q_const_eps005": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reinforce_pg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "threshold_retaliator_stoch": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "seq_halving_b1000": {
+        "mean_gain_ci": [
+          -0.0084,
+          -0.0144,
+          -0.0028
+        ],
+        "paired_vs_seq_halving": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.0156,
+        "harm_005": 0.4944,
+        "harm_025": 0.0556,
+        "cvar_10": -0.0642,
+        "final_deploy_switch_rate": 0.0667,
+        "steps_off_g1_frac": 0.0776,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0063,
+            -0.0231,
+            0.0078
+          ],
+          "reinforce_pg": [
+            -0.0033,
+            -0.0091,
+            0.0024
+          ],
+          "threshold_retaliator_stoch": [
+            -0.0156,
+            -0.0163,
+            -0.015
+          ]
+        }
+      },
+      "sw_ucb_true": {
+        "mean_gain_ci": [
+          -0.2082,
+          -0.2269,
+          -0.189
+        ],
+        "paired_vs_seq_halving": [
+          -0.1998,
+          -0.2177,
+          -0.182
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.473,
+        "harm_005": 0.8944,
+        "harm_025": 0.8611,
+        "cvar_10": -0.6029,
+        "final_deploy_switch_rate": 0.5667,
+        "steps_off_g1_frac": 0.6761,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0949,
+            -0.1386,
+            -0.0501
+          ],
+          "reinforce_pg": [
+            -0.0567,
+            -0.0653,
+            -0.0486
+          ],
+          "threshold_retaliator_stoch": [
+            -0.473,
+            -0.5004,
+            -0.448
+          ]
+        }
+      },
+      "conservative_ucb": {
+        "mean_gain_ci": [
+          -0.0116,
+          -0.0164,
+          -0.0064
+        ],
+        "paired_vs_seq_halving": [
+          -0.0032,
+          -0.0106,
+          0.0047
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.0195,
+        "harm_005": 0.3778,
+        "harm_025": 0.1944,
+        "cvar_10": -0.0715,
+        "final_deploy_switch_rate": 0.0222,
+        "steps_off_g1_frac": 0.0201,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0099,
+            -0.0202,
+            0.0032
+          ],
+          "reinforce_pg": [
+            -0.0054,
+            -0.0103,
+            -0.0018
+          ],
+          "threshold_retaliator_stoch": [
+            -0.0195,
+            -0.026,
+            -0.0135
+          ]
+        }
+      },
+      "batched_min_reactive": {
+        "mean_gain_ci": [
+          -0.3827,
+          -0.4054,
+          -0.3591
+        ],
+        "paired_vs_seq_halving": [
+          -0.3743,
+          -0.3964,
+          -0.3513
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.6046,
+        "harm_005": 0.9778,
+        "harm_025": 0.9722,
+        "cvar_10": -0.7388,
+        "final_deploy_switch_rate": 1.0,
+        "steps_off_g1_frac": 0.99,
+        "per_family": {
+          "q_const_eps005": [
+            -0.3355,
+            -0.3855,
+            -0.2867
+          ],
+          "reinforce_pg": [
+            -0.2082,
+            -0.2239,
+            -0.193
+          ],
+          "threshold_retaliator_stoch": [
+            -0.6046,
+            -0.6343,
+            -0.5723
+          ]
+        }
+      },
+      "bpr_plus": {
+        "mean_gain_ci": [
+          -0.0226,
+          -0.0349,
+          -0.0109
+        ],
+        "paired_vs_seq_halving": [
+          -0.0142,
+          -0.026,
+          -0.0029
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.0606,
+        "harm_005": 0.7889,
+        "harm_025": 0.4556,
+        "cvar_10": -0.1819,
+        "final_deploy_switch_rate": 0.3944,
+        "steps_off_g1_frac": 0.4264,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0028,
+            -0.0293,
+            0.0272
+          ],
+          "reinforce_pg": [
+            -0.0043,
+            -0.0089,
+            0.0009
+          ],
+          "threshold_retaliator_stoch": [
+            -0.0606,
+            -0.0897,
+            -0.0388
+          ]
+        }
+      },
+      "cc_ucb": {
+        "mean_gain_ci": [
+          -0.0033,
+          -0.0042,
+          -0.0024
+        ],
+        "paired_vs_seq_halving": [
+          0.0051,
+          -0.0004,
+          0.0111
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.0083,
+        "harm_005": 0.2,
+        "harm_025": 0.0,
+        "cvar_10": -0.0184,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0053,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0014,
+            -0.0027,
+            -0.0002
+          ],
+          "reinforce_pg": [
+            -0.0003,
+            -0.0005,
+            -0.0
+          ],
+          "threshold_retaliator_stoch": [
+            -0.0083,
+            -0.0104,
+            -0.0062
+          ]
+        }
+      }
+    },
+    "H=100,000": {
+      "always_keep": {
+        "mean_gain_ci": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "paired_vs_seq_halving": [
+          0.0133,
+          0.0053,
+          0.0237
+        ],
+        "worst_family": "q_const_eps005",
+        "worst_family_mean": 0.0,
+        "harm_005": 0.0,
+        "harm_025": 0.0,
+        "cvar_10": 0.0,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0,
+        "per_family": {
+          "q_const_eps005": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reinforce_pg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "threshold_retaliator_stoch": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "seq_halving_b1000": {
+        "mean_gain_ci": [
+          -0.0133,
+          -0.0237,
+          -0.0053
+        ],
+        "paired_vs_seq_halving": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_family": "q_const_eps005",
+        "worst_family_mean": -0.017,
+        "harm_005": 0.4556,
+        "harm_025": 0.0556,
+        "cvar_10": -0.1095,
+        "final_deploy_switch_rate": 0.0778,
+        "steps_off_g1_frac": 0.0831,
+        "per_family": {
+          "q_const_eps005": [
+            -0.017,
+            -0.0414,
+            -0.0029
+          ],
+          "reinforce_pg": [
+            -0.0148,
+            -0.0362,
+            -0.0002
+          ],
+          "threshold_retaliator_stoch": [
+            -0.0079,
+            -0.0082,
+            -0.0076
+          ]
+        }
+      },
+      "sw_ucb_true": {
+        "mean_gain_ci": [
+          -0.1706,
+          -0.1908,
+          -0.149
+        ],
+        "paired_vs_seq_halving": [
+          -0.1574,
+          -0.1794,
+          -0.1347
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.4492,
+        "harm_005": 0.8667,
+        "harm_025": 0.7944,
+        "cvar_10": -0.5426,
+        "final_deploy_switch_rate": 0.7278,
+        "steps_off_g1_frac": 0.6806,
+        "per_family": {
+          "q_const_eps005": [
+            -0.02,
+            -0.0746,
+            0.0358
+          ],
+          "reinforce_pg": [
+            -0.0427,
+            -0.0538,
+            -0.0324
+          ],
+          "threshold_retaliator_stoch": [
+            -0.4492,
+            -0.4709,
+            -0.4285
+          ]
+        }
+      },
+      "conservative_ucb": {
+        "mean_gain_ci": [
+          -0.0138,
+          -0.0196,
+          -0.0089
+        ],
+        "paired_vs_seq_halving": [
+          -0.0006,
+          -0.009,
+          0.0088
+        ],
+        "worst_family": "q_const_eps005",
+        "worst_family_mean": -0.0229,
+        "harm_005": 0.3278,
+        "harm_025": 0.1611,
+        "cvar_10": -0.0967,
+        "final_deploy_switch_rate": 0.0222,
+        "steps_off_g1_frac": 0.0212,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0229,
+            -0.0402,
+            -0.0099
+          ],
+          "reinforce_pg": [
+            -0.007,
+            -0.0139,
+            -0.0018
+          ],
+          "threshold_retaliator_stoch": [
+            -0.0116,
+            -0.0159,
+            -0.0075
+          ]
+        }
+      },
+      "batched_min_reactive": {
+        "mean_gain_ci": [
+          -0.2108,
+          -0.2318,
+          -0.19
+        ],
+        "paired_vs_seq_halving": [
+          -0.1975,
+          -0.2188,
+          -0.1763
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.3493,
+        "harm_005": 0.9389,
+        "harm_025": 0.9278,
+        "cvar_10": -0.4876,
+        "final_deploy_switch_rate": 0.9333,
+        "steps_off_g1_frac": 0.8008,
+        "per_family": {
+          "q_const_eps005": [
+            -0.1958,
+            -0.2543,
+            -0.1418
+          ],
+          "reinforce_pg": [
+            -0.0872,
+            -0.1014,
+            -0.0748
+          ],
+          "threshold_retaliator_stoch": [
+            -0.3493,
+            -0.3658,
+            -0.3312
+          ]
+        }
+      },
+      "bpr_plus": {
+        "mean_gain_ci": [
+          0.0076,
+          -0.0066,
+          0.0229
+        ],
+        "paired_vs_seq_halving": [
+          0.0208,
+          0.0057,
+          0.0373
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.0278,
+        "harm_005": 0.6389,
+        "harm_025": 0.1222,
+        "cvar_10": -0.0951,
+        "final_deploy_switch_rate": 0.3611,
+        "steps_off_g1_frac": 0.3843,
+        "per_family": {
+          "q_const_eps005": [
+            0.0435,
+            0.007,
+            0.085
+          ],
+          "reinforce_pg": [
+            0.007,
+            0.0004,
+            0.014
+          ],
+          "threshold_retaliator_stoch": [
+            -0.0278,
+            -0.0436,
+            -0.0175
+          ]
+        }
+      },
+      "cc_ucb": {
+        "mean_gain_ci": [
+          -0.002,
+          -0.0028,
+          -0.0014
+        ],
+        "paired_vs_seq_halving": [
+          0.0113,
+          0.0033,
+          0.0216
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.0041,
+        "harm_005": 0.1944,
+        "harm_025": 0.0056,
+        "cvar_10": -0.0122,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0026,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0016,
+            -0.0034,
+            -0.0002
+          ],
+          "reinforce_pg": [
+            -0.0003,
+            -0.0008,
+            0.0001
+          ],
+          "threshold_retaliator_stoch": [
+            -0.0041,
+            -0.0051,
+            -0.0031
+          ]
+        }
+      }
+    },
+    "H=200,000": {
+      "always_keep": {
+        "mean_gain_ci": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "paired_vs_seq_halving": [
+          0.0043,
+          0.0009,
+          0.0085
+        ],
+        "worst_family": "q_const_eps005",
+        "worst_family_mean": 0.0,
+        "harm_005": 0.0,
+        "harm_025": 0.0,
+        "cvar_10": 0.0,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0,
+        "per_family": {
+          "q_const_eps005": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reinforce_pg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "threshold_retaliator_stoch": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "seq_halving_b1000": {
+        "mean_gain_ci": [
+          -0.0043,
+          -0.0085,
+          -0.0009
+        ],
+        "paired_vs_seq_halving": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_family": "q_const_eps005",
+        "worst_family_mean": -0.0084,
+        "harm_005": 0.1389,
+        "harm_025": 0.05,
+        "cvar_10": -0.0486,
+        "final_deploy_switch_rate": 0.0667,
+        "steps_off_g1_frac": 0.0694,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0084,
+            -0.0194,
+            -0.0015
+          ],
+          "reinforce_pg": [
+            -0.0007,
+            -0.0079,
+            0.0057
+          ],
+          "threshold_retaliator_stoch": [
+            -0.004,
+            -0.0041,
+            -0.0038
+          ]
+        }
+      },
+      "sw_ucb_true": {
+        "mean_gain_ci": [
+          -0.1244,
+          -0.1482,
+          -0.0992
+        ],
+        "paired_vs_seq_halving": [
+          -0.12,
+          -0.1436,
+          -0.0947
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.4463,
+        "harm_005": 0.7222,
+        "harm_025": 0.6667,
+        "cvar_10": -0.5491,
+        "final_deploy_switch_rate": 0.8111,
+        "steps_off_g1_frac": 0.6976,
+        "per_family": {
+          "q_const_eps005": [
+            0.0924,
+            0.0308,
+            0.159
+          ],
+          "reinforce_pg": [
+            -0.0192,
+            -0.0317,
+            -0.0069
+          ],
+          "threshold_retaliator_stoch": [
+            -0.4463,
+            -0.4705,
+            -0.4242
+          ]
+        }
+      },
+      "conservative_ucb": {
+        "mean_gain_ci": [
+          -0.0106,
+          -0.0149,
+          -0.0058
+        ],
+        "paired_vs_seq_halving": [
+          -0.0063,
+          -0.0116,
+          -0.0003
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.0141,
+        "harm_005": 0.3944,
+        "harm_025": 0.1556,
+        "cvar_10": -0.0713,
+        "final_deploy_switch_rate": 0.0444,
+        "steps_off_g1_frac": 0.0268,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0128,
+            -0.025,
+            0.0014
+          ],
+          "reinforce_pg": [
+            -0.005,
+            -0.0096,
+            -0.0015
+          ],
+          "threshold_retaliator_stoch": [
+            -0.0141,
+            -0.019,
+            -0.0094
+          ]
+        }
+      },
+      "batched_min_reactive": {
+        "mean_gain_ci": [
+          -0.2222,
+          -0.2415,
+          -0.203
+        ],
+        "paired_vs_seq_halving": [
+          -0.2179,
+          -0.2364,
+          -0.1987
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.4906,
+        "harm_005": 0.8778,
+        "harm_025": 0.8444,
+        "cvar_10": -0.5602,
+        "final_deploy_switch_rate": 0.8556,
+        "steps_off_g1_frac": 0.8778,
+        "per_family": {
+          "q_const_eps005": [
+            -0.092,
+            -0.141,
+            -0.0388
+          ],
+          "reinforce_pg": [
+            -0.0841,
+            -0.1062,
+            -0.0633
+          ],
+          "threshold_retaliator_stoch": [
+            -0.4906,
+            -0.5052,
+            -0.4753
+          ]
+        }
+      },
+      "bpr_plus": {
+        "mean_gain_ci": [
+          0.0217,
+          0.0046,
+          0.04
+        ],
+        "paired_vs_seq_halving": [
+          0.026,
+          0.0092,
+          0.0439
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.0187,
+        "harm_005": 0.5722,
+        "harm_025": 0.1,
+        "cvar_10": -0.0945,
+        "final_deploy_switch_rate": 0.4722,
+        "steps_off_g1_frac": 0.4277,
+        "per_family": {
+          "q_const_eps005": [
+            0.0628,
+            0.0174,
+            0.1147
+          ],
+          "reinforce_pg": [
+            0.021,
+            0.0119,
+            0.0304
+          ],
+          "threshold_retaliator_stoch": [
+            -0.0187,
+            -0.0342,
+            -0.0088
+          ]
+        }
+      },
+      "cc_ucb": {
+        "mean_gain_ci": [
+          -0.001,
+          -0.0016,
+          -0.0005
+        ],
+        "paired_vs_seq_halving": [
+          0.0033,
+          -0.0001,
+          0.0076
+        ],
+        "worst_family": "threshold_retaliator_stoch",
+        "worst_family_mean": -0.002,
+        "harm_005": 0.0778,
+        "harm_025": 0.0,
+        "cvar_10": -0.0086,
+        "final_deploy_switch_rate": 0.0,
+        "steps_off_g1_frac": 0.0013,
+        "per_family": {
+          "q_const_eps005": [
+            -0.0003,
+            -0.0015,
+            0.001
+          ],
+          "reinforce_pg": [
+            -0.0009,
+            -0.0021,
+            0.0002
+          ],
+          "threshold_retaliator_stoch": [
+            -0.002,
+            -0.0025,
+            -0.0015
+          ]
+        }
+      }
+    }
+  },
+  "elapsed_s": 205.85
+}

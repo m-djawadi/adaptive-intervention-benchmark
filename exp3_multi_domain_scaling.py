@@ -26,10 +26,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-P1_ROOT = ROOT / "paper1_pricing_audits"
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "src"))
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "experiments"))
-sys.path.insert(0, str(P1_ROOT / "audit-opponent-models" / "revision"))
+VENDOR = HERE / "vendor"
+sys.path.insert(0, str(VENDOR))
 
 import candidate_sources as cs  # noqa: E402
 from counterplay.games import cournot_game  # noqa: E402
@@ -40,7 +38,7 @@ from decisive_robust_vs_probe import (  # noqa: E402
     _eval_online_ucb_horizons,
     _eval_seq_halving_horizons,
 )
-from persona_and_lowbudget import boot_ci  # noqa: E402
+from stats_utils import boot_ci  # noqa: E402
 
 OUT_JSON = HERE / "results" / "exp3_multi_domain_scaling.json"
 OUT_MD = HERE / "results" / "exp3_multi_domain_scaling.md"

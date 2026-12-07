@@ -1,0 +1,53 @@
+# Track B (T2) on Cournot quantity competition (strategic substitutes, 15 quantities).
+
+[zoo]
+name = "counterplay-t2-cournot"
+root_seed = 20261220
+
+[game]
+name = "cournot"
+m = 15
+A = 2.0
+B = 1.0
+xi = 0.1
+discount = 0.95
+
+[training]
+sessions = 40
+alpha = 0.15
+beta = 4e-6
+max_periods = 50_000_000
+stable_periods = 100_000
+chunk = 100_000
+
+[splits]
+pattern = ["train", "dev", "test", "test", "test", "test", "test", "test", "test", "test"]
+
+[adaptive]
+root_seed = 20261221
+splits = ["test"]
+horizon = 200_000
+probe_budget = 1_000
+tau = 0.025
+disclose_greedy = true
+rivals = [
+  "frozen",
+  "frozen_stochastic",
+  "continuing",
+  "restart_eps0.1",
+  "slow_qlearning",
+  "delayed_qlearning",
+  "actor_critic",
+  "scheduled_br",
+]
+heldout_rivals = ["actor_critic", "scheduled_br"]
+auditors = [
+  "always_keep",
+  "always_switch",
+  "frozen_disclosure",
+  "follower_disclosure",
+  "short_trial",
+  "persistence_probe",
+  "consistency_probe",
+  "conservative_live",
+]

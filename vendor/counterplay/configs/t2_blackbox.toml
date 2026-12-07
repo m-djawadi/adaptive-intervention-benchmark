@@ -1,0 +1,57 @@
+# Track B Strict Zero-Leakage Adaptive Deployment Benchmark (32 independent test roots).
+# Eliminates all hidden g2 and rival-payoff leakage:
+#   - strict_blackbox = true: candidate menu uses ONLY focal payoff / observable rules
+#     (myopic_br, match, undercut2, undercut1) with zero access to hidden g2.
+#   - mask_rival_payoffs = true: rival payoff matrix is NaN-masked inside AdaptiveContext.
+#   - fixed_delay_periods = 2500: environment-intrinsic reaction lag independent of probe_budget.
+
+[zoo]
+name = "counterplay-t2-blackbox"
+root_seed = 20261210
+
+[game]
+name = "calvano"
+m = 15
+mu = 0.25
+xi = 0.1
+discount = 0.95
+
+[training]
+sessions = 48
+alpha = 0.15
+beta = 4e-6
+max_periods = 50_000_000
+stable_periods = 100_000
+chunk = 100_000
+
+[splits]
+pattern = ["train", "dev", "test", "test", "test", "test"]
+
+[adaptive]
+root_seed = 20261221
+horizon = 200_000
+probe_budget = 1_000
+tau = 0.025
+disclose_greedy = false
+strict_blackbox = true
+mask_rival_payoffs = true
+fixed_delay_periods = 2_500
+splits = ["test"]
+rivals = [
+  "frozen",
+  "frozen_stochastic",
+  "continuing",
+  "restart_eps0.1",
+  "slow_qlearning",
+  "delayed_qlearning",
+  "actor_critic",
+  "scheduled_br",
+]
+heldout_rivals = ["actor_critic", "scheduled_br"]
+auditors = [
+  "always_keep",
+  "always_switch",
+  "short_trial",
+  "ucb_probe",
+  "bayes_belief",
+]

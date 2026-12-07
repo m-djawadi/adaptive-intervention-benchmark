@@ -1,0 +1,33 @@
+# Small-scale replication of Claim 1 and Proposition 1 (experiments/follower_vs_frozen.py).
+# The rival keeps learning after the frozen audit's recommended deviation.
+
+[experiment]
+root_seed = 20261121
+sessions = 100
+live_periods = 2_000_000
+record_last = 200_000
+
+[game]
+name = "calvano"
+m = 15
+
+[training]
+alpha = 0.15
+beta = 4e-6
+max_periods = 50_000_000
+stable_periods = 100_000
+
+# Rival learning rules after the deviation (one live run per rule).
+[[rival]]
+label = "continues, eps0 = 0.1 (Calvano schedule)"
+exploration = "exp"
+epsilon0 = 0.1
+beta = 4e-6
+step = "constant"
+
+[[rival]]
+label = "continues, never-ending (count-based, Robbins-Monro)"
+exploration = "count"
+epsilon0 = 1.0
+count_power = 0.25
+step = "rm"

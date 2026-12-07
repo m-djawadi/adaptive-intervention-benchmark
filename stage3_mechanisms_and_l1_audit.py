@@ -36,14 +36,12 @@ from scipy.stats import spearmanr
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-P1_ROOT = ROOT / "paper1_pricing_audits"
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "src"))
-sys.path.insert(0, str(P1_ROOT / "counterplay" / "experiments"))
-sys.path.insert(0, str(P1_ROOT / "audit-opponent-models" / "revision"))
+VENDOR = HERE / "vendor"
+sys.path.insert(0, str(VENDOR))
 
 import candidate_sources as cs  # noqa: E402
 from decisive_robust_vs_probe import _argmax_1d, _build_firm_menu_and_passive_est  # noqa: E402
-from persona_and_lowbudget import boot_ci, parse_seed_range  # noqa: E402
+from stats_utils import boot_ci, parse_seed_range  # noqa: E402
 
 OUT_JSON = HERE / "results" / "stage3_mechanisms_l1_audit.json"
 OUT_MD = HERE / "results" / "stage3_mechanisms_l1_audit.md"
