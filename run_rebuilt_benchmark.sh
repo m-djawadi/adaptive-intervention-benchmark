@@ -7,16 +7,16 @@ if ! command -v "$PY" >/dev/null 2>&1 && [ ! -x "$PY" ]; then
   PY="python3"
 fi
 
-echo "=== [Rebuilt A] Paired CRN Persistence, Constant-Eps Control & Occupancy Audit ==="
-"$PY" rebuilt_a_paired_persistence.py --seeds 700-749 --mc-crn 20
+echo "=== [Rebuilt A - Round 3] Paired CRN Persistence, Row-Forgetting FP & Zero-g2 Occupancy (Seeds 900-949) ==="
+"$PY" rebuilt_a_paired_persistence.py --seeds 900-949 --mc-crn 20
 
-echo "=== [Rebuilt B] Deployable Zero-Oracle Stage 4 vs. Oracle Ceiling ==="
-"$PY" rebuilt_b_deployable_stage4.py --dev-seeds 800-839 --test-seeds 700-749 --mc-traj 16
+echo "=== [Rebuilt B - Round 3] Offline-Trained Test-Time Black-Box Probing, Per-Regime Harm & Unseen Q (Test 900-949) ==="
+"$PY" rebuilt_b_deployable_stage4.py --dev-seeds 800-839 --test-seeds 900-949 --mc-traj 12
 
-echo "=== [Rebuilt C] Principled CC-UCB vs. Conservative/Batched/BPR+/SW-UCB (Seen + Held-Out) ==="
-"$PY" rebuilt_c_principled_cc_ucb.py --dev-seeds 800-829 --test-seeds 700-759
+echo "=== [Rebuilt C - Round 3] Equal-Footing Tuned Baselines, True BPR+, & Gated Probe-Exploit (Test 900-959) ==="
+"$PY" rebuilt_c_principled_cc_ucb.py --dev-seeds 800-829 --test-seeds 900-959
 
-echo "=== [Rebuilt D] Theorem 1 Non-Vacuousness Calibration & Recovery-Time tau Scaling ==="
-"$PY" rebuilt_d_theory_calibration.py --seeds 700-729
+echo "=== [Rebuilt D - Round 3] Full-2^B-History Calibration (d+ > 0), Impossibility & Out-of-Sample tau (Test 900-929) ==="
+"$PY" rebuilt_d_theory_calibration.py --dev-seeds 800-819 --test-seeds 900-929
 
-echo "=== REBUILT BENCHMARK SUITE COMPLETE ==="
+echo "=== ROUND 3 BENCHMARK SUITE COMPLETE ==="

@@ -181,7 +181,9 @@ def _step_independent_rival(
             for j in range(m):
                 probs[j] /= ps
             a2 = _sample_probs(probs)
-        opp_counts[st, a1] = 0.99 * opp_counts[st, a1] + 1.0
+        for j in range(m):
+            opp_counts[st, j] *= 0.99
+        opp_counts[st, a1] += 1.0
     elif rtype == 2:  # logit_qre_inertia
         a2 = _sample_probs(pi_r[st])
         # Update toward myopic logit QRE given firm 1's realized action a1

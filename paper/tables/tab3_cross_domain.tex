@@ -1,7 +1,7 @@
 \begin{table}[t]
 \centering
 \small
-\caption{Converged cross-domain generalization (100 1M-step converged roots each on Bertrand and Cournot at $H=200{,}000$; 40 roots on Contested Gridworld at $H=50{,}000$), reporting balanced gain over \texttt{always\_keep} alongside formal safety metrics: worst-regime mean gain, harm rate $\Pr(\Delta < -0.005)$, and $\mathrm{CVaR}_{0.10}$.}
+\caption{Cross-domain comparison between Bertrand pricing (strategic complements) and Cournot quantities (strategic substitutes) at $H=200{,}000$ across $100$ converged roots each, reporting balanced gain over \texttt{always\_keep}, worst-regime mean gain, harm rate $\Pr(\Delta < -0.005)$, and $\mathrm{CVaR}_{0.10}$.}
 \label{tab:cross_domain}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}llrrrr@{}}
@@ -19,11 +19,6 @@ Cournot ($H=200\text{k}$) & \texttt{passive\_log\_frozen\_br} & +0.249 [+0.208, 
 Cournot ($H=200\text{k}$) & \texttt{seq\_halving\_b1000} & +0.114 [+0.076, +0.157] & $-$0.019 & 11.5\% & $-$0.134 \\
 Cournot ($H=200\text{k}$) & \texttt{online\_sliding\_ucb} & +0.367 [+0.331, +0.405] & +0.331 & 4.0\% & +0.010 \\
 Cournot ($H=200\text{k}$) & \texttt{online\_exp3} & +0.035 [+0.015, +0.055] & $-$0.013 & 30.5\% & $-$0.235 \\
-\midrule
-Contested Gridworld ($H=50\text{k}$) & \texttt{always\_keep} & +0.000 [+0.000, +0.000] & +0.000 & --- & --- \\
-Contested Gridworld ($H=50\text{k}$) & \texttt{random\_pick} & $-$1.017 [$-$1.192, $-$0.842] & $-$1.033 & --- & --- \\
-Contested Gridworld ($H=50\text{k}$) & \texttt{seq\_halving\_b1000} & $-$0.011 [$-$0.011, $-$0.011] & $-$0.011 & --- & --- \\
-Contested Gridworld ($H=50\text{k}$) & \texttt{online\_sliding\_ucb} & $-$0.044 [$-$0.045, $-$0.044] & $-$0.045 & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

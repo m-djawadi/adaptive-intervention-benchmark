@@ -1,25 +1,28 @@
-# Rebuilt Exp D: Theorem 1 Calibration & Recovery-Time Carryover Scaling
+# Rebuilt Exp D (Round 3): Full-2^B-History Calibration (d^+ > 0), Short-Check Impossibility & Out-of-Sample tau
 
-- **Exact DP 2-regime game violations:** 0/6 | **Non-vacuous positive RHS:** 6/6 | **Positive info term:** 6/6
-- **Combined predictor `d_occ * tau_eff` vs CRN 10k loss:** Spearman = `+0.1485`
+- **Full-2^B-History 3-State DP Game (B=1..8):** violations = `0/8`, `d^+ > 0` in `8/8` budgets, positive LB in `7/8`, positive info term in `5/8` (true regret min at `B=7`, LB min at `B=8`)
+- **Constructive Short-Check Impossibility (B=200, W=150, H=20,000):** `TV_{B+W} = 0.0000`, gain on benign $M_A$ if deploy = `+0.1960`, fallback loss on delayed $M_B$ even if revert = `-0.4426`
+- **Out-of-sample `d_occ_obs * dev_tau_fit` vs fresh-seed held-out-probe 25k CRN loss:** Spearman = `+0.3262`
 
-## Exact DP Game: Theorem 1 Lower Bound vs. True Bayes-Optimal Regret
+## Full-2^B-History 3-State Calibration (All Budgets B = 1..8, Strictly Positive d^+)
 
-| B | TV_B | VOI_post | d+ | Info Term | Thm 1 LB | True Bayes Regret | Tightness Gap |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 0.150 | 0.060 | 0.000 | +0.0510 | +0.0447 | +0.0695 | +0.0248 |
-| 2 | 0.383 | 0.060 | 0.000 | +0.0371 | +0.0311 | +0.0787 | +0.0476 |
-| 3 | 0.499 | 0.060 | 0.000 | +0.0301 | +0.0283 | +0.0861 | +0.0578 |
-| 4 | 0.567 | 0.060 | 0.000 | +0.0260 | +0.0308 | +0.0823 | +0.0515 |
-| 6 | 0.752 | 0.060 | 0.000 | +0.0149 | +0.0391 | +0.0920 | +0.0529 |
-| 8 | 0.847 | 0.060 | 0.000 | +0.0092 | +0.0558 | +0.1046 | +0.0488 |
+| B | 2^B Hist | TV (Full) | TV (Count) | VOI_post | d+ | Info Term | Thm 1 LB | True Bayes Regret | Reg/LB |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 0.1616 | 0.1616 | 0.0700 | 0.0062 | +0.0525 | +0.0482 | +0.0668 | 1.39x |
+| 2 | 4 | 0.2346 | 0.2167 | 0.0700 | 0.0151 | +0.0385 | +0.0335 | +0.0611 | 1.82x |
+| 3 | 8 | 0.3010 | 0.3010 | 0.0700 | 0.0242 | +0.0248 | +0.0217 | +0.0570 | 2.63x |
+| 4 | 16 | 0.3682 | 0.3614 | 0.0700 | 0.0327 | +0.0116 | +0.0123 | +0.0548 | 4.46x |
+| 5 | 32 | 0.4221 | 0.3937 | 0.0700 | 0.0402 | +0.0003 | +0.0061 | +0.0534 | 8.81x |
+| 6 | 64 | 0.4718 | 0.4537 | 0.0700 | 0.0466 | -0.0097 | +0.0021 | +0.0523 | 25.15x |
+| 7 | 128 | 0.5151 | 0.4840 | 0.0700 | 0.0523 | -0.0183 | +0.0001 | +0.0521 | 866.53x |
+| 8 | 256 | 0.5518 | 0.5112 | 0.0700 | 0.0573 | -0.0260 | -0.0004 | +0.0525 | --- |
 
-## Empirical Recovery Burden tau_eff Across Calvano Rival Families
+## Non-Circular Out-of-Sample Recovery Time (`match` on Dev -> Held-Out Probes on Fresh Test Seeds)
 
-| Rival Family | tau_eff [95% CI] | CRN Post-Revert Loss (T=2.5k) [95% CI] |
+| Rival Family | Dev `tau_fit` (from `match`, t<=2.5k) [95% CI] | Fresh Test 25k Loss (Held-Out Probes) [95% CI] |
 |---|---:|---:|
-| `stationary_eps005` | 50.9 [48.8, 54.1] | +0.0008 [+0.0007, +0.0009] |
-| `logit_qre_inertia` | 791.0 [551.5, 1076.5] | -0.0002 [-0.0024, +0.0023] |
-| `fictitious_play` | 15140.1 [13251.6, 16915.7] | +0.0092 [+0.0067, +0.0119] |
-| `q_const_eps005` | 7721.4 [3614.8, 13335.8] | +0.0550 [+0.0316, +0.0819] |
-| `q_continuing_decay` | 12789.3 [3615.2, 27387.5] | +0.0506 [+0.0304, +0.0719] |
+| `stationary_eps005` | 93.3 [81.5, 100.7] | +0.0001 [+0.0001, +0.0001] |
+| `logit_qre_inertia` | 156.0 [0.0, 436.7] | -0.0001 [-0.0004, +0.0002] |
+| `fictitious_play` | 325.7 [71.2, 650.7] | +0.0005 [-0.0000, +0.0011] |
+| `q_const_eps005` | 444.9 [297.4, 591.0] | +0.0192 [-0.0044, +0.0426] |
+| `q_continuing_decay` | 450.3 [328.2, 572.8] | +0.0271 [-0.0025, +0.0559] |
