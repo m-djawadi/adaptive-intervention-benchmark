@@ -353,6 +353,7 @@ def _eval_group_on_test(mk, test_seeds: list[int], B: int, H: int, grp: tuple, d
             g1_list, or1_list = [], []
             p1_hits = 0
             p1_mc0 = 0
+            indep_r_idx = int((seed * 131 + p_idx * 17) % len(grp))
             for r_idx, (rt, _, dl) in enumerate(grp):
                 for mc in range(n_mc):
                     k_f, d_f, pred_ad, _ = _deploy_closed_loop_crn(
@@ -360,7 +361,7 @@ def _eval_group_on_test(mk, test_seeds: list[int], B: int, H: int, grp: tuple, d
                     )
                     g1_list.append((d_f - k_f) / gap0)
                     p1_hits += pred_ad
-                    if mc == 0 and r_idx == 0:
+                    if mc == 0 and r_idx == indep_r_idx:
                         p1_mc0 = pred_ad
 
                 uk1, _, kp1, _ = _paired_crn_rollout(

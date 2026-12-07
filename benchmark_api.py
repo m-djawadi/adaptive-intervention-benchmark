@@ -137,3 +137,58 @@ def evaluate_evaluator(
         if (t + 1) in h_set:
             out[t + 1] = tot / float(t + 1)
     return out
+
+
+# Canonical Round 4 opponent split for external benchmark users
+SEEN_OPPONENT_SPLIT = (
+    "stationary_eps005",
+    "q_continuing",
+    "delayed_q_d500",
+    "fictitious_play",
+    "logit_qre_inertia",
+    "wolf_phc",
+)
+
+HELD_OUT_OPPONENT_SPLIT = (
+    "q_const_eps005",
+    "reinforce_pg",
+    "threshold_retaliator_stoch",
+)
+
+
+def evaluate_matched_crn(
+    evaluator: Evaluator,
+    menu: np.ndarray,
+    own_payoffs: np.ndarray,
+    make_paired_rival_fn,
+    n_actions: int,
+    n_states: int,
+    s0: int,
+    gap0: float,
+    horizons: Sequence[int],
+    crn_seed: int,
+) -> dict[int, dict[str, float]]:
+    """Score an external `Evaluator` against `AlwaysKeepEvaluator` under identical CRN noise.
+
+    `make_paired_rival_fn(crn_seed)` must return a fresh `step_rival_fn(t, st, a1) -> (a2, r1)`
+    driven by the same underlying random stream `crn_seed` on each call.
+    Returns `{H: {'delta_keep': ..., 'eval_payoff': ..., 'keep_payoff': ..., 'severe_harm': ...}}`.
+    """
+    keep_eval = AlwaysKeepEvaluator()
+    keep_out = evaluate_evaluator(
+        keep_eval, menu, own_payoffs, make_paired_rival_fn(crn_seed), n_actions, n_states, s0, horizons
+    )
+    alg_out = evaluate_evaluator(
+        evaluator, menu, own_payoffs, make_paired_rival_fn(crn_seed), n_actions, n_states, s0, horizons
+    )
+    g0 = max(float(gap0), 1e-8)
+    res: dict[int, dict[str, float]] = {}
+    for h in horizons:
+        dk = (alg_out[h] - keep_out[h]) / g0
+        res[h] = {
+            "delta_keep": dk,
+            "eval_payoff": alg_out[h],
+            "keep_payoff": keep_out[h],
+            "severe_harm": 1.0 if dk < -0.025 else 0.0,
+        }
+    return res

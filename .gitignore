@@ -8,3 +8,5 @@ __pycache__/
 *.out
 *.blg
 *.bbl
+results/_root_cache/
+round4_results_bundle.tar.gz
