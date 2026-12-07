@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Stage~5 ablation study and behavioral switch audit across all eight rival families ($100$ sessions per horizon). \texttt{full\_pas\_ucb} actively switches away from $g_1$ in $38.8\%$ of sessions with $+0.0108$ conditional gain at $H=200{,}000$, cutting harm ($<-0.025$) by $9.5\times$ relative to \texttt{online\_sliding\_ucb} ($3.4\%$ vs.\ $32.4\%$), while incurring modest short-horizon screening overhead at $H \le 100{,}000$.}
+\label{tab:stage5_ablations}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Horizon & Method & Balanced 50/50 [95\% CI] & Switch & Explore & Cond.\ Gain $|$ Sw. & Harm ($0.005$) & Harm ($0.025$) \\
+\midrule
+20k & \texttt{full\_pas\_ucb} & $-$0.0164 [$-$0.0206, $-$0.0126] & 38.8\% & 7.36\% & $-$0.0067 & 60.8\% & 18.9\% \\
+20k & \texttt{ablate\_dist\_order} & $-$0.0191 [$-$0.0220, $-$0.0160] & 14.6\% & 7.26\% & +0.0216 & 62.9\% & 30.2\% \\
+20k & \texttt{ablate\_revert\_check} & $-$0.0157 [$-$0.0190, $-$0.0126] & 42.5\% & 5.00\% & $-$0.0041 & 60.5\% & 21.1\% \\
+20k & \texttt{ablate\_lcb\_admit} & $-$0.0166 [$-$0.0207, $-$0.0128] & 44.8\% & 7.36\% & $-$0.0085 & 61.0\% & 19.1\% \\
+20k & \texttt{simple\_occasional\_5pct} & $-$0.0181 [$-$0.0375, $-$0.0046] & 4.2\% & 0.00\% & $-$0.2675 & 3.2\% & 3.1\% \\
+20k & \texttt{seq\_halving\_b1000} & $-$0.0084 [$-$0.0124, $-$0.0050] & 100.0\% & 5.00\% & $-$0.0091 & 58.9\% & 4.5\% \\
+20k & \texttt{online\_sliding\_ucb} & $-$0.2036 [$-$0.2125, $-$0.1939] & 100.0\% & 100.00\% & $-$0.1591 & 91.9\% & 80.1\% \\
+\midrule
+200k & \texttt{full\_pas\_ucb} & +0.0009 [$-$0.0023, +0.0042] & 38.8\% & 0.74\% & +0.0108 & 16.6\% & 3.4\% \\
+200k & \texttt{ablate\_dist\_order} & +0.0005 [$-$0.0025, +0.0035] & 14.6\% & 0.73\% & +0.0371 & 18.6\% & 3.5\% \\
+200k & \texttt{ablate\_revert\_check} & +0.0030 [$-$0.0006, +0.0068] & 42.5\% & 0.50\% & +0.0146 & 18.4\% & 4.0\% \\
+200k & \texttt{ablate\_lcb\_admit} & +0.0013 [$-$0.0019, +0.0047] & 44.8\% & 0.74\% & +0.0117 & 16.5\% & 3.5\% \\
+200k & \texttt{simple\_occasional\_5pct} & $-$0.0173 [$-$0.0369, $-$0.0034] & 4.2\% & 0.00\% & $-$0.2324 & 2.5\% & 2.4\% \\
+200k & \texttt{seq\_halving\_b1000} & +0.0000 [$-$0.0017, +0.0021] & 100.0\% & 0.50\% & $-$0.0011 & 10.0\% & 2.2\% \\
+200k & \texttt{online\_sliding\_ucb} & +0.0240 [+0.0111, +0.0372] & 100.0\% & 100.00\% & +0.0623 & 44.4\% & 32.4\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

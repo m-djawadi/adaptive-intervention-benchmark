@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Matched counterfactual recovery (Stage~2, 50 sessions, $B=1{,}000$ \texttt{undercut-2} unless noted) and opponent-memory / $L_1$ mechanism audit (Stage~3, 50 sessions, $N=1{,}400$ policy audits). Unweighted $L_1$ policy distance exhibits near-zero correlation with matched post-revert loss ($\rho_s = -0.050$) and can mask $+0.657$ worst-case loss even when $L_1 \le 0.05$.}
+\label{tab:stage2_stage3}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\emph{A. Matched post-revert fallback loss across recovery horizons $T_{\mathrm{rev}}$ ($B=1{,}000$)}} \\
+Rival family & Probe $\pi$ & Probe $[0,B)$ & $T_{\mathrm{rev}}=100$ & $T_{\mathrm{rev}}=10\text{k}$ & $T_{\mathrm{rev}}=500\text{k}$ \\
+\midrule
+\texttt{stationary\_eps005} & \texttt{undercut-2} & +0.616 & +0.017 & +0.000 & +0.000 \\
+\texttt{logit\_qre\_inertia} & \texttt{undercut-2} & +0.021 & +0.003 & $-$0.000 & +0.000 \\
+\texttt{fictitious\_play} & \texttt{undercut-2} & +0.018 & +0.006 & +0.009 & +0.007 \\
+\texttt{threshold\_retaliator} & \texttt{undercut-2} & +0.843 & +0.820 & +0.084 & +0.002 \\
+\texttt{threshold\_retaliator} & \texttt{periodic\_10pct} & +0.187 & +0.121 & +0.016 & +0.000 \\
+\texttt{q\_continuing} & \texttt{undercut-2} & +0.486 & +0.216 & +0.023 & $-$0.000 \\
+\texttt{q\_continuing} & \texttt{const\_low} & +0.381 & +0.139 & +0.023 & +0.053 \\
+\texttt{q\_restart01} & \texttt{const\_low} & +0.293 & +0.111 & +0.017 & $-$0.045 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{B. Causal memory drivers ($T_{\mathrm{rev}}=100\text{k}$, $B=1{,}000$) and $L_1$ vs.\ occupancy audit ($N=1{,}400$)}} \\
+\multicolumn{3}{@{}l}{Memory setting: matched loss [95\% CI]} & \multicolumn{3}{r}{Policy-distance audit metric} \\
+\midrule
+\multicolumn{3}{@{}l}{\texttt{alpha=0.02, D=0}: $-$0.0004 [$-$0.0039, +0.0031] vs.\ \texttt{alpha=0.30}: +0.0455 [$-$0.0009, +0.0928]} & \multicolumn{3}{r}{Spearman($L_1$, Q loss): $-$0.0503} \\
+\multicolumn{3}{@{}l}{\texttt{D=250}: $-$0.0015 [$-$0.0174, +0.0115] vs.\ \texttt{D=1000 ($\ge B$)}: +0.0000 [$-$0.0001, +0.0000]} & \multicolumn{3}{r}{Spearman(occ.\ div., Q loss): +0.2549} \\
+\multicolumn{3}{@{}l}{\texttt{fp\_decay=0.90}: +0.0252 [+0.0242, +0.0262] vs.\ \texttt{0.999}: +0.0017 [+0.0014, +0.0020]} & \multicolumn{3}{r}{Small-$L_1\le 0.05$ ($n=1063$): mean +0.0099, max +0.6566} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

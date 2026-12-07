@@ -400,6 +400,231 @@ def write_tables(dec: dict, exp1: dict, exp3: dict, exp4: dict | None, exp5: dic
     (TAB_DIR / "tab4_info_vs_perturbation.tex").write_text("\n".join(t4) + "\n")
 
 
+def make_fig5_recovery_and_l1(s2: dict, s3: dict) -> None:
+    """Two-panel figure: (a) Stage 2 recovery curves vs T_rev; (b) Stage 3 memory sweep + L1 audit."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 4.0))
+
+    trevs = [100, 1000, 10000, 100000, 500000]
+    rivals = [
+        ("stationary_eps005", "Stationary (eps=0.05)", "#009e73", "o", "-"),
+        ("logit_qre_inertia", "Logit QRE", "#56b4e9", "s", "--"),
+        ("fictitious_play", "Fictitious Play", "#0072b2", "^", "-"),
+        ("threshold_retaliator", "Threshold Retaliator (W=1k)", "#e69f00", "D", "-"),
+        ("q_continuing", "Q-Continuing", "#d55e00", "v", "-"),
+        ("q_restart01", "Q-Restart", "#cc79a7", "P", ":"),
+    ]
+    for rk, lbl, col, mk, ls in rivals:
+        ys = [s2["results"][rk]["undercut-2"]["1000"]["post_loss"][str(T)][0] for T in trevs]
+        ax1.plot(trevs, ys, marker=mk, color=col, ls=ls, lw=1.8, markersize=5, label=lbl)
+    ax1.axhline(0.0, color="#333333", lw=0.9, ls=":")
+    ax1.set_xscale("log")
+    ax1.set_xlabel("Post-Revert Evaluation Horizon T_rev (log scale)", fontsize=9.5, fontweight="bold")
+    ax1.set_ylabel("Matched Post-Revert Loss vs Always-Keep", fontsize=9.5, fontweight="bold")
+    ax1.set_title("(a) Stage 2: Post-Revert Recovery (B=1,000 undercut-2)", fontsize=10, fontweight="bold")
+    ax1.grid(alpha=0.25)
+    ax1.legend(fontsize=7.8, loc="upper right", frameon=True)
+
+    ms = s3["memory_sweep"]
+    cfgs = [
+        ("alpha=0.02_eps=0.05_D=0", "Q alpha=0.02"),
+        ("alpha=0.30_eps=0.05_D=0", "Q alpha=0.30"),
+        ("alpha=0.15_eps=0.01_D=0", "Q eps=0.01"),
+        ("alpha=0.15_eps=0.05_D=250", "Q D=250"),
+        ("alpha=0.15_eps=0.05_D=1000", "Q D=1000 (>=B)"),
+        ("fp_decay=0.90", "FP decay=0.90"),
+        ("fp_decay=0.99", "FP decay=0.99"),
+        ("fp_decay=0.999", "FP decay=0.999"),
+    ]
+    y_pos = np.arange(len(cfgs))
+    vals = [ms[k][0] for k, _ in cfgs]
+    lo_err = [max(0.0, ms[k][0] - ms[k][1]) for k, _ in cfgs]
+    hi_err = [max(0.0, ms[k][2] - ms[k][0]) for k, _ in cfgs]
+    cols = ["#d55e00" if v > 0.01 else "#0072b2" for v in vals]
+    ax2.barh(y_pos, vals, xerr=[lo_err, hi_err], color=cols, alpha=0.85, capsize=3)
+    ax2.axvline(0.0, color="#333333", lw=0.9, ls=":")
+    ax2.set_yticks(y_pos)
+    ax2.set_yticklabels([lbl for _, lbl in cfgs], fontsize=8.3)
+    ax2.invert_yaxis()
+    ax2.set_xlabel("Matched Post-Revert Loss (T_rev=100k) [95% CI]", fontsize=9.5, fontweight="bold")
+    ax2.set_title("(b) Stage 3: Rival Memory Parameters Drive Persistence", fontsize=10, fontweight="bold")
+    ax2.grid(axis="x", alpha=0.25)
+
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "fig5_recovery_and_l1.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def make_fig6_stage4_stage5(s4: dict, s5: dict) -> None:
+    """Two-panel figure: (a) Stage 4 black-box TV vs Net Gain; (b) Stage 5 Gain-Harm Frontier at H=200k."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 4.0))
+
+    bp_q = s4["by_budget"]["1000"]["by_probe"]["q_rivals"]
+    bp_nq = s4["by_budget"]["1000"]["by_probe"]["non_q_rivals"]
+    probes = [
+        ("keep (g1)", "keep", "#4d4d4d", "o"),
+        ("q1_perturbed", "q1_pert", "#999999", "s"),
+        ("match", "match", "#009e73", "^"),
+        ("own_myopic", "own_myop", "#56b4e9", "D"),
+        ("const_low", "const_low", "#0072b2", "*"),
+        ("undercut-2", "undercut-2", "#e69f00", "v"),
+        ("const_high", "const_high", "#d55e00", "X"),
+    ]
+    for pk, lbl, col, mk in probes:
+        dq = bp_q[pk]
+        dn = bp_nq[pk]
+        sz = 110 if pk == "const_low" else 65
+        ax1.scatter(dq["tv_lcb95"][0], dq["net_gain"][0], color=col, marker=mk, s=sz, label=lbl, zorder=4)
+        ax1.scatter(dn["tv_lcb95"][0], dn["net_gain"][0], color=col, marker=mk, s=sz * 0.75, facecolors="none", lw=1.6, zorder=3)
+    ax1.axhline(0.0, color="#333333", lw=0.8, ls=":")
+    ax1.set_xlabel("Strictly Black-Box TV_LCB95 (B=1,000, zero g2)", fontsize=9.5, fontweight="bold")
+    ax1.set_ylabel("Net E2E Gain vs Always-Keep", fontsize=9.5, fontweight="bold")
+    ax1.set_title("(a) Stage 4: Active Probing Unlocks Decision Value (Solid=Q, Open=Non-Q)", fontsize=9.5, fontweight="bold")
+    ax1.grid(alpha=0.25)
+    ax1.legend(fontsize=7.6, loc="upper left", ncol=2, frameon=True)
+
+    d200 = s5["by_horizon"]["H=200,000"]
+    eps_keys = ["eps=0.0", "eps=0.001", "eps=0.005", "eps=0.01", "eps=0.025", "eps=0.05"]
+    eps_vals = [0.0, 0.001, 0.005, 0.01, 0.025, 0.05]
+    methods = [
+        ("full_pas_ucb", "PAS-UCB (full, sw=38.8%)", "#0072b2", "o", "-"),
+        ("ablate_dist_order", "Ablate dist order (sw=14.6%)", "#56b4e9", "s", "--"),
+        ("ablate_revert_check", "Ablate revert check (sw=42.5%)", "#009e73", "^", "-."),
+        ("seq_halving_b1000", "Seq. Halving (sw=100%)", "#e69f00", "D", ":"),
+        ("online_sliding_ucb", "Sliding UCB (sw=100%)", "#d55e00", "v", "-"),
+        ("simple_occasional_5pct", "Occasional 5% (sw=4.3%)", "#cc79a7", "P", "--"),
+    ]
+    for mk, lbl, col, mkr, ls in methods:
+        ys = [100.0 * d200[mk]["harm_curve"][ek] for ek in eps_keys]
+        ax2.plot(range(len(eps_vals)), ys, marker=mkr, color=col, ls=ls, lw=1.8, markersize=5, label=lbl)
+    ax2.set_xticks(range(len(eps_vals)))
+    ax2.set_xticklabels([str(e) for e in eps_vals], fontsize=8.5)
+    ax2.set_xlabel("Harm Threshold eps (P(Delta_keep < -eps))", fontsize=9.5, fontweight="bold")
+    ax2.set_ylabel("Session Harm Rate (%)", fontsize=9.5, fontweight="bold")
+    ax2.set_title("(b) Stage 5: Harm-Threshold Curve Across 8 Rivals (H=200,000)", fontsize=9.5, fontweight="bold")
+    ax2.grid(alpha=0.25)
+    ax2.legend(fontsize=7.3, loc="upper right", frameon=True)
+
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "fig6_stage4_stage5.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def write_stage_tables(s2: dict, s3: dict, s4: dict, s5: dict) -> None:
+    """Write Stage 2-5 LaTeX tables directly from verified JSONs."""
+    # Table 5: Stage 2 & Stage 3 compact summary
+    t5 = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        r"\caption{Matched counterfactual recovery (Stage~2, 50 sessions, $B=1{,}000$ \texttt{undercut-2} unless noted) and opponent-memory / $L_1$ mechanism audit (Stage~3, 50 sessions, $N=1{,}400$ policy audits). Unweighted $L_1$ policy distance exhibits near-zero correlation with matched post-revert loss ($\rho_s = -0.050$) and can mask $+0.657$ worst-case loss even when $L_1 \le 0.05$.}",
+        r"\label{tab:stage2_stage3}",
+        r"\begin{adjustbox}{max width=\textwidth}",
+        r"\begin{tabular}{@{}llrrrr@{}}",
+        r"\toprule",
+        r"\multicolumn{6}{@{}l}{\emph{A. Matched post-revert fallback loss across recovery horizons $T_{\mathrm{rev}}$ ($B=1{,}000$)}} \\",
+        r"Rival family & Probe $\pi$ & Probe $[0,B)$ & $T_{\mathrm{rev}}=100$ & $T_{\mathrm{rev}}=10\text{k}$ & $T_{\mathrm{rev}}=500\text{k}$ \\",
+        r"\midrule",
+    ]
+    s2_rows = [
+        ("stationary_eps005", "undercut-2"),
+        ("logit_qre_inertia", "undercut-2"),
+        ("fictitious_play", "undercut-2"),
+        ("threshold_retaliator", "undercut-2"),
+        ("threshold_retaliator", "periodic_10pct"),
+        ("q_continuing", "undercut-2"),
+        ("q_continuing", "const_low"),
+        ("q_restart01", "const_low"),
+    ]
+    for rk, pk in s2_rows:
+        c = s2["results"][rk][pk]["1000"]
+        p = c["post_loss"]
+        t5.append(
+            f"\\texttt{{{rk.replace('_', '\\_')}}} & \\texttt{{{pk.replace('_', '\\_')}}} & "
+            f"{_fmt_num(c['probe_loss'][0])} & {_fmt_num(p['100'][0])} & "
+            f"{_fmt_num(p['10000'][0])} & {_fmt_num(p['500000'][0])} \\\\"
+        )
+
+    l1 = s3["l1_audit"]
+    ms = s3["memory_sweep"]
+    t5 += [
+        r"\midrule",
+        r"\multicolumn{6}{@{}l}{\emph{B. Causal memory drivers ($T_{\mathrm{rev}}=100\text{k}$, $B=1{,}000$) and $L_1$ vs.\ occupancy audit ($N=1{,}400$)}} \\",
+        r"\multicolumn{3}{@{}l}{Memory setting: matched loss [95\% CI]} & \multicolumn{3}{r}{Policy-distance audit metric} \\",
+        r"\midrule",
+        f"\\multicolumn{{3}}{{@{{}}l}}{{\\texttt{{alpha=0.02, D=0}}: {_fmt_ci(ms['alpha=0.02_eps=0.05_D=0'], 4)} vs.\\ \\texttt{{alpha=0.30}}: {_fmt_ci(ms['alpha=0.30_eps=0.05_D=0'], 4)}}} & "
+        f"\\multicolumn{{3}}{{r}}{{Spearman($L_1$, Q loss): {_fmt_num(l1['spearman_l1_vs_loss_q'], 4)}}} \\\\",
+        f"\\multicolumn{{3}}{{@{{}}l}}{{\\texttt{{D=250}}: {_fmt_ci(ms['alpha=0.15_eps=0.05_D=250'], 4)} vs.\\ \\texttt{{D=1000 ($\\ge B$)}}: {_fmt_ci(ms['alpha=0.15_eps=0.05_D=1000'], 4)}}} & "
+        f"\\multicolumn{{3}}{{r}}{{Spearman(occ.\\ div., Q loss): {_fmt_num(l1['spearman_occ_vs_loss_q'], 4)}}} \\\\",
+        f"\\multicolumn{{3}}{{@{{}}l}}{{\\texttt{{fp\\_decay=0.90}}: {_fmt_ci(ms['fp_decay=0.90'], 4)} vs.\\ \\texttt{{0.999}}: {_fmt_ci(ms['fp_decay=0.999'], 4)}}} & "
+        f"\\multicolumn{{3}}{{r}}{{Small-$L_1\\le 0.05$ ($n={l1['small_l1_le_005_count']}$): mean {_fmt_num(l1['small_l1_le_005_mean_loss_q'], 4)}, max {_fmt_num(l1['small_l1_le_005_max_loss_q'], 4)}}} \\\\",
+        r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}",
+    ]
+    (TAB_DIR / "tab5_stage2_stage3.tex").write_text("\n".join(t5) + "\n")
+
+    # Table 6: Stage 4 Strictly Black-Box Probe Value ($B=1,000$)
+    t6 = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        r"\caption{Stage~4 strictly black-box probe distinguishability ($\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{BB}}$, zero $g_2$ access) versus end-to-end baseline-relative net gain over \texttt{always\_keep} ($B=1{,}000, H=200{,}000$, 50 sessions, leave-one-session-out cross-fitted objectives).}",
+        r"\label{tab:stage4_blackbox}",
+        r"\begin{adjustbox}{max width=\textwidth}",
+        r"\begin{tabular}{@{}lrrrr|rrrr@{}}",
+        r"\toprule",
+        r"& \multicolumn{4}{c|}{\emph{Q-Rivals (\texttt{q\_continuing}, \texttt{q\_restart01})}} & \multicolumn{4}{c}{\emph{Non-Q Adaptive Rivals}} \\",
+        r"Probe / LOO Objective & Acc & $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{BB}}$ & Rev.\ Loss & Net Gain [95\% CI] & Acc & $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{BB}}$ & Rev.\ Loss & Net Gain [95\% CI] \\",
+        r"\midrule",
+    ]
+    bp_q = s4["by_budget"]["1000"]["by_probe"]["q_rivals"]
+    bp_nq = s4["by_budget"]["1000"]["by_probe"]["non_q_rivals"]
+    for pk in ["keep (g1)", "match", "own_myopic", "const_low", "undercut-2", "const_high"]:
+        dq, dn = bp_q[pk], bp_nq[pk]
+        t6.append(
+            f"\\texttt{{{pk.replace('_', '\\_')}}} & "
+            f"{100*dq['acc'][0]:.1f}\\% & {dq['tv_lcb95'][0]:.3f} & {dq['rev_loss'][0]:.3f} & {_fmt_ci(dq['net_gain'], 3)} & "
+            f"{100*dn['acc'][0]:.1f}\\% & {dn['tv_lcb95'][0]:.3f} & {dn['rev_loss'][0]:.3f} & {_fmt_ci(dn['net_gain'], 3)} \\\\"
+        )
+    t6.append(r"\midrule")
+    bo_q = s4["by_budget"]["1000"]["by_objective"]["q_rivals"]
+    bo_nq = s4["by_budget"]["1000"]["by_objective"]["non_q_rivals"]
+    for ok in ["max_probe_reward", "max_identification", "max_net_decision_value"]:
+        dq, dn = bo_q[ok], bo_nq[ok]
+        t6.append(
+            f"LOO: \\texttt{{{ok.replace('_', '\\_')}}} & --- & --- & {dq['rev_loss'][0]:.3f} & {_fmt_ci(dq['net_gain'], 3)} & "
+            f"--- & --- & {dn['rev_loss'][0]:.3f} & {_fmt_ci(dn['net_gain'], 3)} \\\\"
+        )
+    t6 += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}"]
+    (TAB_DIR / "tab6_stage4_blackbox.tex").write_text("\n".join(t6) + "\n")
+
+    # Table 7: Stage 5 Ablations & Conditional Switch Audit
+    t7 = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        r"\caption{Stage~5 ablation study and behavioral switch audit across all eight rival families ($100$ sessions per horizon). \texttt{full\_pas\_ucb} actively switches away from $g_1$ in $38.8\%$ of sessions with $+0.0108$ conditional gain at $H=200{,}000$, cutting harm ($<-0.025$) by $9.5\times$ relative to \texttt{online\_sliding\_ucb} ($3.4\%$ vs.\ $32.4\%$), while incurring modest short-horizon screening overhead at $H \le 100{,}000$.}",
+        r"\label{tab:stage5_ablations}",
+        r"\begin{adjustbox}{max width=\textwidth}",
+        r"\begin{tabular}{@{}llrrrrrr@{}}",
+        r"\toprule",
+        r"Horizon & Method & Balanced 50/50 [95\% CI] & Switch & Explore & Cond.\ Gain $|$ Sw. & Harm ($0.005$) & Harm ($0.025$) \\",
+        r"\midrule",
+    ]
+    for h_idx, (hk, hlbl) in enumerate([("H=20,000", "20k"), ("H=200,000", "200k")]):
+        if h_idx > 0:
+            t7.append(r"\midrule")
+        hd = s5["by_horizon"][hk]
+        for mk in ["full_pas_ucb", "ablate_dist_order", "ablate_revert_check", "ablate_lcb_admit", "simple_occasional_5pct", "seq_halving_b1000", "online_sliding_ucb"]:
+            d = hd[mk]
+            t7.append(
+                f"{hlbl} & \\texttt{{{mk.replace('_', '\\_')}}} & {_fmt_ci(d['balanced_50_50'], 4)} & "
+                f"{100*d['switch_rate']:.1f}\\% & {100*d['explore_frac']:.2f}\\% & "
+                f"{_fmt_num(d['cond_gain_if_switched'], 4)} & "
+                f"{100*d['harm_curve']['eps=0.005']:.1f}\\% & {100*d['harm_curve']['eps=0.025']:.1f}\\% \\\\"
+            )
+    t7 += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}"]
+    (TAB_DIR / "tab7_stage5_ablations.tex").write_text("\n".join(t7) + "\n")
+
+
 def main() -> int:
     dec = json.load(open(RES / "decisive_robust_vs_probe.json"))
     exp1 = json.load(open(RES / "exp1_distinguishability_frontier.json"))
@@ -414,7 +639,22 @@ def main() -> int:
     make_fig3_cross_domain(exp3, exp4)
     make_fig4_info_vs_perturbation(exp5)
     write_tables(dec, exp1, exp3, exp4, exp5)
-    print("Generated all 4 figures and 4 LaTeX tables cleanly.")
+
+    s2_p = RES / "stage2_matched_fallback.json"
+    s3_p = RES / "stage3_mechanisms_l1_audit.json"
+    s4_p = RES / "stage4_id_vs_decision_value.json"
+    s5_p = RES / "stage5_ablations_switch_audit.json"
+    if s2_p.exists() and s3_p.exists() and s4_p.exists() and s5_p.exists():
+        s2 = json.load(open(s2_p))
+        s3 = json.load(open(s3_p))
+        s4 = json.load(open(s4_p))
+        s5 = json.load(open(s5_p))
+        make_fig5_recovery_and_l1(s2, s3)
+        make_fig6_stage4_stage5(s4, s5)
+        write_stage_tables(s2, s3, s4, s5)
+        print("Generated all 6 figures and 7 LaTeX tables cleanly.")
+    else:
+        print("Generated all 4 figures and 4 LaTeX tables cleanly.")
     return 0
 
 
