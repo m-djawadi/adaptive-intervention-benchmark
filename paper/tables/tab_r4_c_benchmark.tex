@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Equal-footing 7-point grid benchmark across $150$ fresh test roots (\texttt{1000--1149}; tuned on $80$ dev roots \texttt{800--879}). At $H=200{,}000$, paired held-out differences are \texttt{gated\_ood\_guard} $-$ \texttt{gaussian\_bayes\_ucb} $= +0.0429 [+0.0274, +0.0580]$ and \texttt{conservative\_ucb\_oracle\_mu0} $-$ \texttt{conservative\_ucb\_valid} $= +0.0422 [+0.0267, +0.0589]$. ``Grid'' denotes whether the dev optimum lies in the strict interior (\texttt{Int}) or boundary (\texttt{Bnd}) of the 7-point grid.}
+\label{tab:r4_c_benchmark}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+$H$ & Method & Grid & Seen Mean [95\% CI] & Seen Harm & Seen Worst Family & Held-Out Mean [95\% CI] & Held Harm & Held Worst Family & Held Sw \\
+\midrule
+20k & \texttt{always\_keep} & --- & +0.0000 [+0.0000, +0.0000] & 0.0\% & \texttt{stationary\_eps005} (+0.000) & +0.0000 [+0.0000, +0.0000] & 0.0\% & \texttt{q\_const\_eps005} (+0.000) & 0.0\% \\
+20k & \texttt{gated\_ood\_guard} & Int & +0.0000 [+0.0000, +0.0000] & 0.0\% & \texttt{stationary\_eps005} (+0.000) & +0.0000 [+0.0000, +0.0000] & 0.0\% & \texttt{q\_const\_eps005} (+0.000) & 0.0\% \\
+20k & \texttt{tau\_safe\_probe} & Bnd & $-$0.0023 [$-$0.0060, +0.0003] & 2.0\% & \texttt{wolf\_phc} ($-$0.003) & $-$0.0059 [$-$0.0122, $-$0.0016] & 2.7\% & \texttt{threshold\_retaliator\_stoch} ($-$0.010) & 100.0\% \\
+20k & \texttt{gaussian\_bayes\_ucb} & Int & $-$0.0145 [$-$0.0200, $-$0.0086] & 56.6\% & \texttt{stationary\_eps005} ($-$0.039) & $-$0.0348 [$-$0.0404, $-$0.0291] & 64.9\% & \texttt{threshold\_retaliator\_stoch} ($-$0.062) & 51.6\% \\
+20k & \texttt{conservative\_ucb\_valid} & Bnd & +0.0000 [+0.0000, +0.0000] & 0.0\% & \texttt{stationary\_eps005} (+0.000) & +0.0000 [+0.0000, +0.0000] & 0.0\% & \texttt{q\_const\_eps005} (+0.000) & 0.0\% \\
+20k & \texttt{conservative\_ucb\_oracle\_mu0} & Int & $-$0.0055 [$-$0.0108, $-$0.0001] & 6.0\% & \texttt{q\_continuing} ($-$0.014) & $-$0.0147 [$-$0.0195, $-$0.0103] & 36.0\% & \texttt{threshold\_retaliator\_stoch} ($-$0.037) & 3.8\% \\
+20k & \texttt{safe\_exploit\_gift} & Bnd & $-$0.0089 [$-$0.0116, $-$0.0065] & 9.4\% & \texttt{q\_continuing} ($-$0.029) & $-$0.0057 [$-$0.0070, $-$0.0044] & 11.8\% & \texttt{threshold\_retaliator\_stoch} ($-$0.013) & 1.1\% \\
+\midrule
+200k & \texttt{always\_keep} & --- & +0.0000 [+0.0000, +0.0000] & 0.0\% & \texttt{stationary\_eps005} (+0.000) & +0.0000 [+0.0000, +0.0000] & 0.0\% & \texttt{q\_const\_eps005} (+0.000) & 0.0\% \\
+200k & \texttt{gated\_probe\_exploit} & Int & +0.0783 [+0.0605, +0.0966] & 5.1\% & \texttt{stationary\_eps005} ($-$0.138) & +0.0522 [+0.0316, +0.0724] & 24.4\% & \texttt{reinforce\_pg} ($-$0.133) & 55.3\% \\
+200k & \texttt{gated\_ood\_guard} & Int & +0.0694 [+0.0551, +0.0843] & 2.6\% & \texttt{stationary\_eps005} ($-$0.048) & +0.0745 [+0.0554, +0.0923] & 15.6\% & \texttt{reinforce\_pg} ($-$0.082) & 41.3\% \\
+200k & \texttt{tau\_safe\_probe} & Bnd & +0.0222 [+0.0091, +0.0367] & 2.2\% & \texttt{stationary\_eps005} ($-$0.003) & +0.0151 [+0.0023, +0.0275] & 2.9\% & \texttt{threshold\_retaliator\_stoch} ($-$0.009) & 100.0\% \\
+200k & \texttt{gaussian\_bayes\_ucb} & Int & +0.0412 [+0.0277, +0.0561] & 2.0\% & \texttt{stationary\_eps005} ($-$0.004) & +0.0316 [+0.0209, +0.0432] & 5.6\% & \texttt{threshold\_retaliator\_stoch} ($-$0.006) & 53.8\% \\
+200k & \texttt{conservative\_ucb\_shipped\_b250} & Int & $-$0.0514 [$-$0.0599, $-$0.0429] & 31.7\% & \texttt{q\_continuing} ($-$0.149) & $-$0.0172 [$-$0.0234, $-$0.0122] & 18.0\% & \texttt{q\_const\_eps005} ($-$0.031) & 6.0\% \\
+200k & \texttt{conservative\_ucb\_valid} & Bnd & $-$0.0510 [$-$0.0626, $-$0.0393] & 32.4\% & \texttt{delayed\_q\_d500} ($-$0.133) & $-$0.0217 [$-$0.0283, $-$0.0156] & 31.1\% & \texttt{q\_const\_eps005} ($-$0.029) & 7.3\% \\
+200k & \texttt{conservative\_ucb\_oracle\_mu0} & Int & +0.0150 [$-$0.0053, +0.0365] & 19.2\% & \texttt{stationary\_eps005} ($-$0.023) & +0.0205 [+0.0039, +0.0384] & 30.4\% & \texttt{threshold\_retaliator\_stoch} ($-$0.024) & 26.7\% \\
+200k & \texttt{bpr\_horizon\_matched} & Bnd & +0.0215 [+0.0144, +0.0288] & 2.1\% & \texttt{stationary\_eps005} ($-$0.012) & $-$0.0079 [$-$0.0162, +0.0010] & 18.0\% & \texttt{reinforce\_pg} ($-$0.043) & 20.7\% \\
+200k & \texttt{safe\_exploit\_gift} & Bnd & $-$0.0353 [$-$0.0444, $-$0.0257] & 19.6\% & \texttt{q\_continuing} ($-$0.106) & $-$0.0146 [$-$0.0204, $-$0.0093] & 16.2\% & \texttt{q\_const\_eps005} ($-$0.025) & 6.9\% \\
+200k & \texttt{fu\_conservative\_greedy} & Bnd & +0.0011 [$-$0.0031, +0.0048] & 2.6\% & \texttt{delayed\_q\_d500} ($-$0.021) & $-$0.0081 [$-$0.0133, $-$0.0037] & 6.0\% & \texttt{q\_const\_eps005} ($-$0.012) & 5.8\% \\
+200k & \texttt{cert\_restricted\_resp} & Bnd & $-$0.0120 [$-$0.0187, $-$0.0055] & 4.2\% & \texttt{delayed\_q\_d500} ($-$0.039) & $-$0.0169 [$-$0.0234, $-$0.0111] & 8.9\% & \texttt{q\_const\_eps005} ($-$0.033) & 0.0\% \\
+200k & \texttt{sw\_ucb\_tuned} & Bnd & +0.0278 [+0.0117, +0.0448] & 14.3\% & \texttt{stationary\_eps005} ($-$0.016) & +0.0063 [$-$0.0060, +0.0193] & 41.3\% & \texttt{threshold\_retaliator\_stoch} ($-$0.078) & 70.4\% \\
+200k & \texttt{seq\_halving\_tuned} & Int & +0.0039 [$-$0.0017, +0.0096] & 3.4\% & \texttt{q\_continuing} ($-$0.010) & $-$0.0173 [$-$0.0257, $-$0.0094] & 11.8\% & \texttt{reinforce\_pg} ($-$0.031) & 23.8\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

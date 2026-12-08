@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Independent multi-environment rollback and approval benchmark across $150$ fresh roots per game ($H=100,000$, exact $0.0000000000$ null error including \texttt{benchmark\_api.evaluate\_matched\_crn}). Short $2\text{k}$ rollback ranking reverses or decorrelates from matched-CRN evaluation ($\rho_s \in [-0.556, +0.074]$) and flips the top-1 selected algorithm in every game.}
+\label{tab:r4_f_crossbench}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Environment & $1\text{k}$ Post Loss [95\% CI] & $\theta_B$ Share & False-Safe & Canary Abort & $\rho_s$ (Short vs.\ CRN) & Top-1 (Short $2\text{k}$ $\to$ CRN) & Held Cons-UCB / Oracle & Held Bayes-UCB \\
+\midrule
+\texttt{first\_price\_auction} & +0.0637 [+0.0432, +0.0865] & 89.8\% & 1.5\% & 42.5\% & $-$0.371 & \texttt{always\_keep} $\to$ \texttt{gaussian\_bayes\_ucb} & $-$0.024 / +0.042 & +0.065 [+0.053, +0.078] \\
+\texttt{commons\_congestion} & +0.3455 [+0.2775, +0.4185] & 99.3\% & 18.3\% & 62.5\% & +0.074 & \texttt{always\_keep} $\to$ \texttt{gaussian\_bayes\_ucb} & $-$0.228 / +0.001 & +0.044 [+0.017, +0.074] \\
+\texttt{cournot\_substitutes} & +0.0359 [+0.0096, +0.0639] & 105.2\% & 3.5\% & 46.6\% & $-$0.556 & \texttt{safe\_exploit\_gift} $\to$ \texttt{gaussian\_bayes\_ucb} & $-$0.005 / +0.112 & +0.149 [+0.130, +0.169] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

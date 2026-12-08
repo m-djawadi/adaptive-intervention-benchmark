@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Canary-and-rollback backfire, 5-fold OOF 95\% Mahalanobis OOD guard, and controlled gate ablations ($80$ dev roots \texttt{800--879}, $150$ fresh test roots \texttt{1000--1149}, $H=200,000$, $12$ paired CRN trajectories/cell; per-family breakdowns report the \textbf{worst family first}). Mixture-sampled 1-draw/root Clopper--Pearson classifier advantage is $\hat{J}=0.533$ ($\mathrm{LCB}_{95}=0.360 > 0$) on unseen $Q_{\varepsilon=0.05}$ vs.\ stationary, and $|\hat{J}|=0.047$ ($\mathrm{LCB}_{95}=0.000$) on the uniform non-$Q$ mixture. Across $N=4,050$ candidate trials, short canary checks abort $88.1\%$ of beneficial switches and issue $1.3\%$ false-safe rollback certificates.}
+\label{tab:r4_b_gates_canary}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Gate / Canary Variant & Seen Mean [95\% CI] & Seen Harm & Seen Worst Family & Held-Out Mean [95\% CI] & Held Harm & Held Worst Family & $Q$ Deploy / Abort & $p_{\mathrm{stat}}^*$ \\
+\midrule
+\texttt{always\_keep} & +0.0000 [+0.0000, +0.0000] & 0.0\% & \texttt{stationary\_eps005} (+0.000) & +0.0000 [+0.0000, +0.0000] & 0.0\% & \texttt{q\_const\_eps005} (+0.000) & 0.0\% / 0.0\% & 100.0\% \\
+\texttt{gated\_probe\_exploit} & +0.0835 [+0.0659, +0.1018] & 6.0\% & \texttt{stationary\_eps005} ($-$0.136) & +0.0492 [+0.0303, +0.0676] & 28.7\% & \texttt{reinforce\_pg} ($-$0.138) & 76.2\% / 0.0\% & 72.0\% \\
+\texttt{gated\_ood\_guard} & +0.0741 [+0.0600, +0.0890] & 4.0\% & \texttt{stationary\_eps005} ($-$0.061) & +0.0772 [+0.0609, +0.0933] & 21.1\% & \texttt{reinforce\_pg} ($-$0.082) & 72.6\% / 0.0\% & 84.5\% \\
+\midrule
+\texttt{gated\_canary\_rollback\_2k} & $-$0.0110 [$-$0.0161, $-$0.0060] & 9.1\% & \texttt{q\_continuing} ($-$0.041) & $-$0.0139 [$-$0.0196, $-$0.0081] & 11.6\% & \texttt{q\_const\_eps005} ($-$0.038) & 76.2\% / 76.0\% & 0.0\% \\
+\texttt{gated\_ood\_canary\_rollback\_2k} & $-$0.0099 [$-$0.0148, $-$0.0052] & 8.1\% & \texttt{q\_continuing} ($-$0.040) & $-$0.0137 [$-$0.0194, $-$0.0081] & 11.8\% & \texttt{q\_const\_eps005} ($-$0.037) & 72.6\% / 72.4\% & 0.0\% \\
+\texttt{gated\_dev\_tuned\_canary} & $-$0.0110 [$-$0.0161, $-$0.0060] & 9.1\% & \texttt{q\_continuing} ($-$0.041) & $-$0.0139 [$-$0.0196, $-$0.0081] & 11.6\% & \texttt{q\_const\_eps005} ($-$0.038) & 76.2\% / 76.0\% & 0.0\% \\
+\midrule
+\texttt{ctrl\_passive\_detector} & +0.0583 [+0.0420, +0.0758] & 14.8\% & \texttt{stationary\_eps005} ($-$0.420) & $-$0.0880 [$-$0.1036, $-$0.0711] & 38.0\% & \texttt{threshold\_retaliator\_stoch} ($-$0.559) & 72.6\% / 0.0\% & 42.5\% \\
+\texttt{ctrl\_probe\_uncond\_revert} & $-$0.0032 [$-$0.0063, $-$0.0008] & 2.2\% & \texttt{q\_continuing} ($-$0.011) & $-$0.0059 [$-$0.0091, $-$0.0033] & 3.3\% & \texttt{q\_const\_eps005} ($-$0.014) & 0.0\% / 0.0\% & 0.0\% \\
+\texttt{ctrl\_probe\_uncond\_deploy} & +0.0964 [+0.0745, +0.1197] & 23.2\% & \texttt{stationary\_eps005} ($-$0.569) & $-$0.1596 [$-$0.1782, $-$0.1394] & 59.6\% & \texttt{threshold\_retaliator\_stoch} ($-$0.784) & 100.0\% / 0.0\% & 45.0\% \\
+\texttt{ctrl\_gated\_no\_revcheck} & +0.0835 [+0.0660, +0.1020] & 6.0\% & \texttt{stationary\_eps005} ($-$0.136) & +0.0492 [+0.0301, +0.0677] & 28.7\% & \texttt{reinforce\_pg} ($-$0.138) & 76.3\% / 0.0\% & 72.1\% \\
+\texttt{ctrl\_gated\_ood\_no\_revcheck} & +0.0744 [+0.0601, +0.0892] & 4.0\% & \texttt{stationary\_eps005} ($-$0.061) & +0.0777 [+0.0614, +0.0939] & 21.3\% & \texttt{reinforce\_pg} ($-$0.082) & 72.7\% / 0.0\% & 84.5\% \\
+\midrule
+\texttt{ctrl\_offline\_gain\_reg\_ood} & +0.1049 [+0.0893, +0.1207] & 6.1\% & \texttt{stationary\_eps005} ($-$0.100) & +0.0953 [+0.0804, +0.1111] & 22.7\% & \texttt{reinforce\_pg} ($-$0.089) & 86.9\% / 0.0\% & 79.8\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

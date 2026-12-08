@@ -5,8 +5,10 @@ directly from the verified JSON outputs in adaptive_intervention_benchmark/resul
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/mpl_cache_agy")
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.patches as mpatches
@@ -865,6 +867,629 @@ def make_rebuilt_figures_and_tables(ra: dict, rb: dict, rc: dict, rd: dict) -> N
     (TAB_DIR / "tab_rebuilt_d.tex").write_text("\n".join(td) + "\n")
 
 
+def make_round4_figures_and_tables(r4a: dict, r4b: dict, r4c: dict, r4d: dict, r4e: dict, r4f: dict) -> None:
+    """Generate publication-quality Round 4 vector PDF figures and LaTeX tables
+    directly from the verified Vast.ai Round 4 JSON outputs (`r4_a`..`r4_f`).
+    """
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    TAB_DIR.mkdir(parents=True, exist_ok=True)
+
+    cell_a = {(c["rival"], c["probe"]): c for c in r4a["summary_cells"]}
+
+    # =========================================================================
+    # FIGURE R4-1: Exact 2x2 State-Restoration Factorial & 199k CRN Persistence
+    # =========================================================================
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.15))
+
+    fams_2x2 = [
+        ("stationary_eps005", "Stationary\n(eps=0.05)"),
+        ("logit_qre_inertia", "Logit QRE\n(warm)"),
+        ("fictitious_play", "Fict. Play\n(warm)"),
+        ("threshold_retaliator_stoch", "Threshold\nRetaliator*"),
+        ("delayed_q_d500", "Delayed-Q\n(d=500)"),
+        ("q_continuing", "Q-Learning\n(decay eps)"),
+        ("q_const_eps005", "Q-Learning*\n(const 0.05)"),
+    ]
+    x = np.arange(len(fams_2x2))
+    w = 0.26
+    tot_v, tot_err = [], []
+    pub_v, pub_err = [], []
+    hid_v, hid_err = [], []
+    shares = []
+    for rk, _ in fams_2x2:
+        c = cell_a[(rk, "own_myopic")]
+        tci = c["total_post_loss_ci"]["1000"]
+        pci = c["public_state_sB_loss_ci"]["1000"]
+        hci = c["hidden_thetaB_loss_ci"]["1000"]
+        tot_v.append(tci[0])
+        tot_err.append([max(0.0, tci[0] - tci[1]), max(0.0, tci[2] - tci[0])])
+        pub_v.append(pci[0])
+        pub_err.append([max(0.0, pci[0] - pci[1]), max(0.0, pci[2] - pci[0])])
+        hid_v.append(hci[0])
+        hid_err.append([max(0.0, hci[0] - hci[1]), max(0.0, hci[2] - hci[0])])
+        shares.append(c["hidden_theta_share_1k"])
+
+    ax1.bar(x - w, tot_v, width=w, yerr=np.array(tot_err).T, capsize=2.2, color="#1f4e78", alpha=0.92, label="Total 1k Post-Revert Loss")
+    ax1.bar(x, pub_v, width=w, yerr=np.array(pub_err).T, capsize=2.2, color="#56b4e9", alpha=0.92, label="Public State s_B Only (restore theta_B)")
+    ax1.bar(x + w, hid_v, width=w, yerr=np.array(hid_err).T, capsize=2.2, color="#d55e00", alpha=0.92, label="Opponent Memory theta_B Only (restore s_B)")
+    for i, sh in enumerate(shares):
+        if sh is not None and tot_v[i] >= 0.015:
+            top_y = max(tot_v[i] + tot_err[i][1], hid_v[i] + hid_err[i][1])
+            ax1.text(x[i] + 0.05, top_y + 0.004, f"{100.0*sh:.1f}%\ntheta_B", ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#9c3d00")
+    ax1.axhline(0.0, color="#333333", lw=0.8, ls=":")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([lbl for _, lbl in fams_2x2], fontsize=7.6)
+    ax1.set_ylim(-0.01, 0.172)
+    ax1.set_ylabel("Paired CRN Post-Revert Loss (T_rev = 1,000)", fontsize=9.0, fontweight="bold")
+    ax1.set_title("(a) 2x2 State-Restoration Factorial (own_myopic, N=150)", fontsize=9.6, fontweight="bold")
+    ax1.grid(axis="y", alpha=0.25)
+    ax1.legend(fontsize=7.3, loc="upper left", frameon=True)
+
+    horizons_a = r4a["rem_horizons"]
+    curves_a = [
+        ("q_continuing", "own_myopic", "Q-Learning (decaying eps)", "#d55e00", "o", "-"),
+        ("q_const_eps005", "own_myopic", "Q-Learning* (constant eps=0.05)", "#0072b2", "s", "--"),
+        ("delayed_q_d500", "own_myopic", "Delayed-Q (d=500)", "#cc79a7", "^", "-."),
+        ("fictitious_play", "undercut-2", "Fictitious Play (warm-started)", "#009e73", "D", "-"),
+        ("logit_qre_inertia", "own_myopic", "Logit QRE (warm-started)", "#e69f00", "v", ":"),
+        ("q_continuing", "keep (g1)", "Keep (g1) Null Control (=0.0000)", "#222222", "x", ":"),
+    ]
+    for rk, pk, lbl, col, mk, ls in curves_a:
+        c = cell_a[(rk, pk)]
+        ys = [c["total_post_loss_ci"][str(h)][0] for h in horizons_a]
+        lo = [c["total_post_loss_ci"][str(h)][1] for h in horizons_a]
+        hi = [c["total_post_loss_ci"][str(h)][2] for h in horizons_a]
+        ax2.plot(horizons_a, ys, marker=mk, color=col, lw=1.9, ls=ls, markersize=4.8, label=lbl)
+        if rk in ("q_continuing", "q_const_eps005") and pk == "own_myopic":
+            ax2.fill_between(horizons_a, lo, hi, color=col, alpha=0.12)
+    ax2.axhline(0.0, color="#333333", lw=0.8, ls=":")
+    ax2.set_xscale("log")
+    ax2.set_xlabel("Post-Revert Horizon T_rev (Periods After Returning to g1)", fontsize=9.0, fontweight="bold")
+    ax2.set_ylabel("Signed CRN Fallback Loss vs. Always-Keep", fontsize=9.0, fontweight="bold")
+    ax2.set_title("(b) Post-Revert Persistence Curve (150 Fresh Roots, 40 CRN)", fontsize=9.6, fontweight="bold")
+    ax2.grid(alpha=0.25)
+    ax2.legend(fontsize=7.2, loc="upper right", frameon=True)
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "fig_r4_2x2_and_persistence.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    # =========================================================================
+    # FIGURE R4-2: Canary-and-Rollback Backfire & Matched-Risk Pareto Frontier
+    # =========================================================================
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.2))
+
+    v_order = [
+        ("gated_probe_exploit", "Gated Probe\n(shipped)"),
+        ("gated_ood_guard", "Gated +\nOOD Guard"),
+        ("gated_canary_rollback_2k", "Gated + 2k\nCanary Rollback"),
+        ("ctrl_passive_detector", "Passive Only\n(no probe)"),
+        ("ctrl_probe_uncond_deploy", "Uncond. Deploy\n(no gate)"),
+        ("ctrl_offline_gain_reg_ood", "Offline Gain\nReg. + OOD"),
+    ]
+    xg = np.arange(len(v_order))
+    wg = 0.26
+    s_mu, s_err, h_mu, h_err, q_mu = [], [], [], [], []
+    for vk, _ in v_order:
+        vd = r4b["variants"][vk]
+        sci = vd["seen_summary"]["pooled_mean_ci"]
+        hci = vd["held_out_summary"]["pooled_mean_ci"]
+        s_mu.append(sci[0])
+        s_err.append([max(0.0, sci[0] - sci[1]), max(0.0, sci[2] - sci[0])])
+        h_mu.append(hci[0])
+        h_err.append([max(0.0, hci[0] - hci[1]), max(0.0, hci[2] - hci[0])])
+        q_entry = next(f for f in vd["seen_summary"]["per_family_worst_first"] if f["family"] == "q_continuing")
+        q_mu.append(q_entry["mean_ci"][0])
+
+    ax1.bar(xg - wg, s_mu, width=wg, yerr=np.array(s_err).T, capsize=2.2, color="#0072b2", alpha=0.9, label="Seen 6 Families Mean")
+    ax1.bar(xg, h_mu, width=wg, yerr=np.array(h_err).T, capsize=2.2, color="#d55e00", alpha=0.9, label="Held-Out 3 Unseen Mean")
+    ax1.bar(xg + wg, q_mu, width=wg, color="#009e73", alpha=0.82, label="Target Q-Continuing Mean")
+    ax1.annotate(
+        "76% Canary Aborts!\n(+0.342 -> -0.041)",
+        xy=(2 + wg, q_mu[2]),
+        xytext=(1.75, 0.24),
+        arrowprops=dict(arrowstyle="->", color="#b22222", lw=1.3),
+        fontsize=7.4,
+        fontweight="bold",
+        color="#b22222",
+        ha="center",
+    )
+    ax1.axhline(0.0, color="#333333", lw=0.9, ls=":")
+    ax1.set_xticks(xg)
+    ax1.set_xticklabels([lbl for _, lbl in v_order], fontsize=7.4)
+    ax1.set_ylim(-0.21, 0.62)
+    ax1.set_ylabel("Net Gain vs. Always-Keep (H = 200,000)", fontsize=9.0, fontweight="bold")
+    ax1.set_title("(a) Canary-and-Rollback Backfire & Gate Controls", fontsize=9.6, fontweight="bold")
+    ax1.grid(axis="y", alpha=0.25)
+    ax1.legend(fontsize=7.3, loc="lower left", frameon=True)
+
+    fr = r4c["matched_risk_frontier_H_max"]
+    ax2.axvspan(0.0, 5.0, color="#009e73", alpha=0.10, label="<= 5% Severe-Harm Budget Zone")
+    ax2.axvline(5.0, color="#009e73", lw=1.2, ls="--")
+
+    ood_x = [100.0 * p["held_harm"] for p in fr["gated_ood_curve"]]
+    ood_y = [p["held_mean"] for p in fr["gated_ood_curve"]]
+    ax2.plot(ood_x, ood_y, marker="*", markersize=8.5, lw=2.1, color="#0072b2", label="Gated + OOD Guard (radius sweep)", zorder=5)
+    ax2.annotate(
+        "0.6x q95:\n+0.086 @ 3.8% harm",
+        xy=(ood_x[1], ood_y[1]),
+        xytext=(7.8, 0.083),
+        arrowprops=dict(arrowstyle="->", color="#0072b2", lw=1.2),
+        fontsize=7.3,
+        fontweight="bold",
+        color="#005282",
+    )
+
+    gb_x = [100.0 * p["held_harm"] for p in fr["gauss_ucb_curve"]]
+    gb_y = [p["held_mean"] for p in fr["gauss_ucb_curve"]]
+    ax2.plot(gb_x, gb_y, marker="o", markersize=5.5, lw=1.8, color="#cc79a7", label="Gaussian Bayes-UCB (sweep)", zorder=4)
+
+    cv_x = [100.0 * p["held_harm"] for p in fr["cons_valid_curve"]]
+    cv_y = [p["held_mean"] for p in fr["cons_valid_curve"]]
+    ax2.plot(cv_x, cv_y, marker="^", markersize=5.5, lw=1.6, ls="--", color="#d55e00", label="Valid Conservative UCB (sweep)", zorder=3)
+
+    h200 = r4c["results_by_horizon"]["200000"]
+    pts_extra = [
+        ("always_keep", "Always Keep", "#222222", "P", 105),
+        ("tau_safe_probe", "Thm 2 tau-Safe Probe", "#009e73", "D", 85),
+        ("conservative_ucb_oracle_mu0", "Cons-UCB (Oracle mu0)", "#e69f00", "s", 75),
+        ("safe_exploit_gift", "Safe Exploit (Gift)", "#8c564b", "v", 70),
+        ("fu_conservative_greedy", "Fu Conservative-Greedy", "#7f7f7f", "X", 70),
+    ]
+    for mk, lbl, col, mkr, sz in pts_extra:
+        hd = h200[mk]["held_out"]
+        ax2.scatter(100.0 * hd["pooled_harm_ci"][0], hd["pooled_mean_ci"][0], color=col, marker=mkr, s=sz, label=lbl, zorder=6)
+
+    ax2.axhline(0.0, color="#333333", lw=0.8, ls=":")
+    ax2.set_xlim(-1.2, 37.5)
+    ax2.set_ylim(-0.082, 0.103)
+    ax2.set_xlabel("Held-Out Severe Harm Rate P(Delta < -0.025) (%)", fontsize=9.0, fontweight="bold")
+    ax2.set_ylabel("Held-Out Mean Net Gain (H = 200,000)", fontsize=9.0, fontweight="bold")
+    ax2.set_title("(b) Matched-Risk Pareto Frontier on Unseen Opponents", fontsize=9.6, fontweight="bold")
+    ax2.grid(alpha=0.25)
+    ax2.legend(fontsize=6.8, loc="lower right", ncol=2, frameon=True)
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "fig_r4_canary_and_frontier.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    # =========================================================================
+    # FIGURE R4-3: Theory Calibration, Exact Planner vs Thm 2, & Misspec Stress
+    # =========================================================================
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12.6, 3.85))
+
+    dp_rows = r4d["theorem1_full_history_dp"]
+    bs = [r["B"] for r in dp_rows]
+    ax1.plot(bs, [r["bayes_opt_regret"] for r in dp_rows], marker="o", color="#0072b2", lw=2.0, label="True Bayes Regret")
+    ax1.plot(bs, [r["thm1_lb"] for r in dp_rows], marker="s", color="#d55e00", lw=2.0, ls="--", label="Theorem 1 Lower Bound")
+    ax1.plot(bs, [r["info_term"] for r in dp_rows], marker="^", color="#009e73", lw=1.6, ls=":", label="Info Term (1-TV)*VOI - d+")
+    ax1.plot(bs, [r["d_plus"] for r in dp_rows], marker="D", color="#cc79a7", lw=1.5, ls="-.", label="Benefit d_B+ > 0")
+    ax1.axhline(0.0, color="#333333", lw=0.8, ls=":")
+    ax1.set_xlabel("Probe Budget B (Full 2^B Histories)", fontsize=8.8, fontweight="bold")
+    ax1.set_ylabel("Normalized Regret / Term", fontsize=8.8, fontweight="bold")
+    ax1.set_title("(a) Exact 2^B DP (d_B+ > 0 in 8/8)", fontsize=9.3, fontweight="bold")
+    ax1.grid(alpha=0.25)
+    ax1.legend(fontsize=7.0, loc="upper right", frameon=True)
+
+    pl_rows = r4d["theorem2_exact_planner_and_misspec_stress"]["planner_comparison"]
+    taus = [r["tau_true"] for r in pl_rows]
+    ax2.plot(taus, [r["thm2_tau_screener_bayes_gain"] for r in pl_rows], marker="D", color="#009e73", lw=2.1, label="Thm 2 Screener (Bayes Gain)")
+    ax2.plot(taus, [r["exact_planner_bayes_gain"] for r in pl_rows], marker="o", color="#0072b2", lw=1.8, ls="--", label="Exact Planner (Bayes Gain)")
+    ax2.plot(taus, [r["blind_screener_M_B_return"] for r in pl_rows], marker="X", color="#d55e00", lw=2.0, label="Carryover-Blind (M_B Return)")
+    ax2.axhline(-0.04, color="#b22222", lw=1.2, ls=":", label="Safety Budget (-0.04)")
+    ax2.axhline(0.0, color="#333333", lw=0.7, ls=":")
+    ax2.set_xscale("log")
+    ax2.set_xlabel("True Opponent Recovery Time tau_true", fontsize=8.8, fontweight="bold")
+    ax2.set_ylabel("Normalized Payoff vs. Keep", fontsize=8.8, fontweight="bold")
+    ax2.set_title("(b) Thm 2 Screener vs. Blind & Planner", fontsize=9.3, fontweight="bold")
+    ax2.grid(alpha=0.25)
+    ax2.legend(fontsize=6.9, loc="lower left", frameon=True)
+
+    ms_rows = r4d["theorem2_exact_planner_and_misspec_stress"]["misspecified_tau_stress_test"]
+    ratios = [r["tau_hat_over_tau_true"] for r in ms_rows]
+    ax3.plot(ratios, [-r["predicted_worst_loss"] for r in ms_rows], marker="s", color="#0072b2", lw=1.8, ls="--", label="-Predicted Worst Loss")
+    ax3.plot(ratios, [r["realized_M_B_gain"] for r in ms_rows], marker="o", color="#d55e00", lw=2.1, label="Realized M_B Return")
+    ax3.axhline(-0.04, color="#b22222", lw=1.2, ls=":", label="Safety Budget (-0.04)")
+    ax3.axvline(1.0, color="#009e73", lw=1.1, ls="-.", label="Well-Specified (tau_hat = tau)")
+    ax3.set_xlabel("Misspecification Ratio tau_hat / tau_true", fontsize=8.8, fontweight="bold")
+    ax3.set_ylabel("Normalized Return / Bound", fontsize=8.8, fontweight="bold")
+    ax3.set_title("(c) Misspecified-tau Stress (tau=40)", fontsize=9.3, fontweight="bold")
+    ax3.grid(alpha=0.25)
+    ax3.legend(fontsize=6.9, loc="lower left", frameon=True)
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "fig_r4_theory_planner.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    # =========================================================================
+    # FIGURE R4-4: CUDA GPU Deep RL 2x2 Neural Weights & Cross-Benchmark Audit
+    # =========================================================================
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.3, 4.15))
+
+    ncell = {(c["neural_rival"], c["probe"]): c for c in r4e["neural_2x2_and_crn_cells"]}
+    nfams = [
+        ("frozen_mlp_eps005", "const_low_anchor", "Frozen MLP\n(const_low)"),
+        ("online_dqn_replay", "const_low_anchor", "Online DQN\n(const_low)"),
+        ("online_double_dqn_const", "const_low_anchor", "Double DQN*\n(const_low)"),
+        ("neural_trigger_retaliator", "undercut_2", "Neural Trigger*\n(undercut_2)"),
+        ("online_mlp_boltzmann", "const_low_anchor", "Soft-Q MLP\n(const_low)"),
+        ("online_ppo_ac", "const_low_anchor", "Online PPO-AC*\n(const_low)"),
+    ]
+    xn = np.arange(len(nfams))
+    wn = 0.26
+    ntot, npub, nhid, nsh = [], [], [], []
+    for rf, pf, _ in nfams:
+        c = ncell[(rf, pf)]
+        ntot.append(c["total_post_loss_ci"]["1000"][0])
+        npub.append(c["public_sB_loss_ci"]["1000"][0])
+        nhid.append(c["hidden_weights_replay_loss_ci"]["1000"][0])
+        nsh.append(c["hidden_neural_share_1000"])
+    ax1.bar(xn - wn, ntot, width=wn, color="#1f4e78", alpha=0.92, label="Total 1k Post-Revert Loss")
+    ax1.bar(xn, npub, width=wn, color="#56b4e9", alpha=0.92, label="Public Context s_B in R^6 Only")
+    ax1.bar(xn + wn, nhid, width=wn, color="#d55e00", alpha=0.92, label="MLP Weights + Adam + Replay theta_B")
+    for i, sh in enumerate(nsh):
+        if sh is not None and ntot[i] > 0.03:
+            ax1.text(xn[i] + 0.06, max(ntot[i], nhid[i]) + 0.015, f"{100.0*sh:.0f}%\ntheta_B", ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#9c3d00")
+    ax1.axhline(0.0, color="#333333", lw=0.8, ls=":")
+    ax1.set_xticks(xn)
+    ax1.set_xticklabels([lbl for _, _, lbl in nfams], fontsize=7.4)
+    ax1.set_ylim(-0.04, 0.78)
+    ax1.set_ylabel("Neural CRN Post-Revert Loss (T_rev = 1,000)", fontsize=9.0, fontweight="bold")
+    ax1.set_title("(a) CUDA Deep RL 2x2 Weight Attribution (N=200 Markets)", fontsize=9.5, fontweight="bold")
+    ax1.grid(axis="y", alpha=0.25)
+    ax1.legend(fontsize=7.2, loc="upper left", frameon=True)
+
+    envs_f = [
+        ("first_price_auction", "First-Price\nAuction"),
+        ("commons_congestion", "Commons\nCongestion"),
+        ("cournot_substitutes", "Cournot\nSubstitutes"),
+    ]
+    xe = np.arange(len(envs_f) + 1)
+    we = 0.18
+    m_compare = [
+        ("always_keep", "Always Keep", "#4d4d4d"),
+        ("conservative_ucb_valid", "Valid Cons-UCB", "#d55e00"),
+        ("conservative_ucb_oracle_mu0", "Cons-UCB (Oracle mu0)", "#e69f00"),
+        ("safe_exploit_gift", "Safe Exploit (Gift)", "#56b4e9"),
+    ]
+    for idx_m, (mk, lbl, col) in enumerate(m_compare):
+        vals = [r4f["environments"][ek]["methods"][mk]["held_out"]["pooled_mean_ci"][0] for ek, _ in envs_f]
+        vals.append(r4e["neural_method_and_rollback_evaluation"]["methods"][mk]["held_out"]["pooled_mean_ci"][0])
+        ax2.bar(xe + (idx_m - 2.0) * we, vals, width=we, color=col, alpha=0.9, label=lbl)
+
+    # Top active method in each benchmark (`gaussian_bayes_ucb` in Exp F, `gated_ood_guard` in Deep RL Exp E)
+    top_vals = [r4f["environments"][ek]["methods"]["gaussian_bayes_ucb"]["held_out"]["pooled_mean_ci"][0] for ek, _ in envs_f]
+    top_vals.append(r4e["neural_method_and_rollback_evaluation"]["methods"]["gated_ood_guard"]["held_out"]["pooled_mean_ci"][0])
+    ax2.bar(xe + 2.0 * we, top_vals, width=we, color="#009e73", alpha=0.92, label="Bayes-UCB (Games) / Gated-OOD (Deep RL)")
+
+    ax2.axhline(0.0, color="#333333", lw=0.8, ls=":")
+    ax2.set_xticks(xe)
+    ax2.set_xticklabels([lbl for _, lbl in envs_f] + ["Deep RL 6D\n(CUDA MLP)"], fontsize=7.9)
+    ax2.set_ylabel("Held-Out Unseen Mean Net Gain", fontsize=9.0, fontweight="bold")
+    ax2.set_title("(b) Multi-Environment Held-Out Gains & Oracle-mu0 Gap", fontsize=9.5, fontweight="bold")
+    ax2.grid(axis="y", alpha=0.25)
+    ax2.legend(fontsize=7.0, loc="lower left", frameon=True)
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "fig_r4_deeprl_and_crossbench.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    # =========================================================================
+    # TABLE R4-1 (`tab_r4_a_2x2.tex`): Exact 2x2 State-Restoration & 199k CRN
+    # =========================================================================
+    conv = r4a["calvano_convergence_periods"]
+    occ = r4a["occupancy_vs_l1_audit_zero_g2"]
+    drift = r4a["baseline_natural_drift_ci"]
+    t1 = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        f"\\caption{{Exact $2\\times 2$ state-restoration factorial and paired CRN fallback persistence across ${r4a['n_sessions']}$ fresh untouched roots (\\texttt{{1000--1149}}, ${r4a['n_crn_per_cell']}$ paired CRN rollouts/cell = $6{{,}}000$ paired trajectories/cell, $B={r4a['B']:,}$; Calvano $100\\text{{k}}$-unchanged convergence in ${conv['min']:,}$--${conv['max']:,}$ periods, median ${conv['median']:,}$). Maximum null-control error across all four factorial branches for \\texttt{{keep (g1)}} is exact $0.00000000$. Warm-starting Fictitious Play cuts natural $200\\text{{k}}$ baseline drift from ${drift['fictitious_play_cold'][0]:+.4f}$ (cold uniform counts) to ${drift['fictitious_play'][0]:+.4f}$. Across $N={occ['n_policies']}$ zero-$g_2$ root-policy pairs, observed state-occupancy divergence predicts Q fallback loss substantially better than action-table $L_1$ ($\\rho_s = {occ['decay_q_spearman_occ_obs']:+.4f}$ vs.\\ ${occ['decay_q_spearman_l1']:+.4f}$ on decaying $Q$; ${occ['const_eps_q_spearman_occ_obs']:+.4f}$ vs.\\ ${occ['const_eps_q_spearman_l1']:+.4f}$ on constant-$\\varepsilon$ $Q$, $p < 10^{{-110}}$). Stars ($^*$) denote held-out unseen opponent families.}}",
+        r"\label{tab:r4_a_2x2}",
+        r"\begin{adjustbox}{max width=\textwidth}",
+        r"\begin{tabular}{@{}llrrrrrrrr@{}}",
+        r"\toprule",
+        r"Rival Family & Probe $\pi$ & Probe $[0,B)$ & Total ($1\text{k}$) & Public $s_B$ ($1\text{k}$) & Hidden $\theta_B$ ($1\text{k}$) & $\theta_B$ Share & Post ($10\text{k}$) [95\% CI] & $p_{\mathrm{Holm}}$ ($10\text{k}$) & Post ($199\text{k}$) [95\% CI] \\",
+        r"\midrule",
+    ]
+    rows_t1 = [
+        ("stationary_eps005", "keep (g1)", False),
+        ("stationary_eps005", "own_myopic", False),
+        ("fictitious_play", "own_myopic", False),
+        ("fictitious_play", "undercut-2", False),
+        ("fictitious_play_cold", "own_myopic", False),
+        ("logit_qre_inertia", "own_myopic", False),
+        ("wolf_phc", "own_myopic", False),
+        ("delayed_q_d500", "own_myopic", False),
+        ("delayed_q_d500", "undercut-2", False),
+        ("q_continuing", "own_myopic", False),
+        ("q_continuing", "undercut-2", False),
+        ("q_continuing", "const_low", False),
+        ("q_const_eps005", "own_myopic", True),
+        ("q_const_eps005", "undercut-2", True),
+        ("q_const_eps005", "const_low", True),
+        ("reinforce_pg", "own_myopic", True),
+        ("threshold_retaliator_stoch", "own_myopic", True),
+        ("threshold_retaliator_stoch", "const_low", True),
+    ]
+    for rk, pk, is_unseen in rows_t1:
+        c = cell_a[(rk, pk)]
+        sh = c["hidden_theta_share_1k"]
+        sh_s = f"{100.0*sh:.1f}\\%" if sh is not None else "---"
+        ph = c["wilcoxon_10k_p_holm"]
+        ph_s = "$<10^{-6}$" if ph < 1e-6 else f"{ph:.3f}"
+        if pk == "keep (g1)":
+            ph_s = "$1.000$"
+        star = "$^*$" if is_unseen else ""
+        t1.append(
+            f"\\texttt{{{rk.replace('_', '\\_')}}}{star} & \\texttt{{{pk.replace('_', '\\_')}}} & "
+            f"{_fmt_num(c['probe_window_loss_ci'][0], 4)} & {_fmt_num(c['total_post_loss_ci']['1000'][0], 4)} & "
+            f"{_fmt_num(c['public_state_sB_loss_ci']['1000'][0], 4)} & {_fmt_num(c['hidden_thetaB_loss_ci']['1000'][0], 4)} & "
+            f"{sh_s} & {_fmt_ci(c['total_post_loss_ci']['10000'], 4)} & {ph_s} & {_fmt_ci(c['total_post_loss_ci']['199000'], 4)} \\\\"
+        )
+    t1 += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}"]
+    (TAB_DIR / "tab_r4_a_2x2.tex").write_text("\n".join(t1) + "\n")
+
+    # =========================================================================
+    # TABLE R4-2 (`tab_r4_b_gates_canary.tex`): Canary Backfire & Gate Controls
+    # =========================================================================
+    aud_b = r4b["rollback_approval_audit"]
+    cp_q = r4b["classifier_advantage_audit"]["unseen_q_const_vs_stationary"]
+    cp_nq = r4b["classifier_advantage_audit"]["seen_non_q_mixture_vs_stationary"]
+    t2 = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        f"\\caption{{Canary-and-rollback backfire, 5-fold OOF 95\\% Mahalanobis OOD guard, and controlled gate ablations ($80$ dev roots \\texttt{{800--879}}, $150$ fresh test roots \\texttt{{1000--1149}}, $H={r4b['H']:,}$, ${r4b['n_mc_crn']}$ paired CRN trajectories/cell; per-family breakdowns report the \\textbf{{worst family first}}). Mixture-sampled 1-draw/root Clopper--Pearson classifier advantage is $\\hat{{J}}={cp_q['youden_J_hat']:.3f}$ ($\\mathrm{{LCB}}_{{95}}={cp_q['cp_lcb95_indep']:.3f} > 0$) on unseen $Q_{{\\varepsilon=0.05}}$ vs.\\ stationary, and $|\\hat{{J}}|={cp_nq['youden_J_abs_hat']:.3f}$ ($\\mathrm{{LCB}}_{{95}}={cp_nq['cp_lcb95_indep']:.3f}$) on the uniform non-$Q$ mixture. Across $N={aud_b['n_candidate_trials']:,}$ candidate trials, short canary checks abort ${100.0*aud_b['missed_beneficial_switch_canary_rate']:.1f}\\%$ of beneficial switches and issue ${100.0*aud_b['false_safe_rollback_cert_rate']:.1f}\\%$ false-safe rollback certificates.}}",
+        r"\label{tab:r4_b_gates_canary}",
+        r"\begin{adjustbox}{max width=\textwidth}",
+        r"\begin{tabular}{@{}lrrrrrrrr@{}}",
+        r"\toprule",
+        r"Gate / Canary Variant & Seen Mean [95\% CI] & Seen Harm & Seen Worst Family & Held-Out Mean [95\% CI] & Held Harm & Held Worst Family & $Q$ Deploy / Abort & $p_{\mathrm{stat}}^*$ \\",
+        r"\midrule",
+    ]
+    v_list_b = [
+        "always_keep",
+        "gated_probe_exploit",
+        "gated_ood_guard",
+        "gated_canary_rollback_2k",
+        "gated_ood_canary_rollback_2k",
+        "gated_dev_tuned_canary",
+        "ctrl_passive_detector",
+        "ctrl_probe_uncond_revert",
+        "ctrl_probe_uncond_deploy",
+        "ctrl_gated_no_revcheck",
+        "ctrl_gated_ood_no_revcheck",
+        "ctrl_offline_gain_reg_ood",
+    ]
+    for vk in v_list_b:
+        vd = r4b["variants"][vk]
+        ss = vd["seen_summary"]
+        hs = vd["held_out_summary"]
+        swf = ss["worst_family"].replace("_", r"\_")
+        hwf = hs["worst_family"].replace("_", r"\_")
+        dep_r = 100.0 * vd["q_continuing_init_deploy_rate"]
+        abt_r = 100.0 * vd["q_continuing_canary_abort_rate"]
+        pst = 100.0 * vd["break_even_stationary_prior_vs_unseen_q"]
+        if vk in ("gated_canary_rollback_2k", "ctrl_passive_detector", "ctrl_offline_gain_reg_ood"):
+            t2.append(r"\midrule")
+        t2.append(
+            f"\\texttt{{{vk.replace('_', '\\_')}}} & {_fmt_ci(ss['pooled_mean_ci'], 4)} & "
+            f"{100.0*ss['pooled_harm_ci'][0]:.1f}\\% & \\texttt{{{swf}}} ({_fmt_num(ss['worst_family_mean_ci'][0], 3)}) & "
+            f"{_fmt_ci(hs['pooled_mean_ci'], 4)} & {100.0*hs['pooled_harm_ci'][0]:.1f}\\% & "
+            f"\\texttt{{{hwf}}} ({_fmt_num(hs['worst_family_mean_ci'][0], 3)}) & "
+            f"{dep_r:.1f}\\% / {abt_r:.1f}\\% & {pst:.1f}\\% \\\\"
+        )
+    t2 += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}"]
+    (TAB_DIR / "tab_r4_b_gates_canary.tex").write_text("\n".join(t2) + "\n")
+
+    # =========================================================================
+    # TABLE R4-3 (`tab_r4_c_benchmark.tex`): Repaired 7-Pt Equal-Footing Table
+    # =========================================================================
+    cfgs_c = r4c["dev_selected_7pt_configs"]
+    ct_c = r4c["paired_contrasts_H_max_held_out"]
+    t3 = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        f"\\caption{{Equal-footing 7-point grid benchmark across $150$ fresh test roots (\\texttt{{1000--1149}}; tuned on $80$ dev roots \\texttt{{800--879}}). At $H=200{{,}}000$, paired held-out differences are \\texttt{{gated\\_ood\\_guard}} $-$ \\texttt{{gaussian\\_bayes\\_ucb}} $= {_fmt_ci(ct_c['gated_ood_minus_gaussian_bayes_ucb_ci'], 4)}$ and \\texttt{{conservative\\_ucb\\_oracle\\_mu0}} $-$ \\texttt{{conservative\\_ucb\\_valid}} $= {_fmt_ci(ct_c['oracle_mu0_minus_valid_cons_ucb_ci'], 4)}$. ``Grid'' denotes whether the dev optimum lies in the strict interior (\\texttt{{Int}}) or boundary (\\texttt{{Bnd}}) of the 7-point grid.}}",
+        r"\label{tab:r4_c_benchmark}",
+        r"\begin{adjustbox}{max width=\textwidth}",
+        r"\begin{tabular}{@{}llrrrrrrrr@{}}",
+        r"\toprule",
+        r"$H$ & Method & Grid & Seen Mean [95\% CI] & Seen Harm & Seen Worst Family & Held-Out Mean [95\% CI] & Held Harm & Held Worst Family & Held Sw \\",
+        r"\midrule",
+    ]
+    m_order_c = [
+        "always_keep",
+        "gated_probe_exploit",
+        "gated_ood_guard",
+        "tau_safe_probe",
+        "gaussian_bayes_ucb",
+        "conservative_ucb_shipped_b250",
+        "conservative_ucb_valid",
+        "conservative_ucb_oracle_mu0",
+        "bpr_horizon_matched",
+        "safe_exploit_gift",
+        "fu_conservative_greedy",
+        "cert_restricted_resp",
+        "sw_ucb_tuned",
+        "seq_halving_tuned",
+    ]
+    # Show full 14-method comparison at H=200k and key representative rows at H=20k
+    for h_idx, (hk, hlbl, m_sub) in enumerate(
+        [
+            (
+                "20000",
+                "20k",
+                [
+                    "always_keep",
+                    "gated_ood_guard",
+                    "tau_safe_probe",
+                    "gaussian_bayes_ucb",
+                    "conservative_ucb_valid",
+                    "conservative_ucb_oracle_mu0",
+                    "safe_exploit_gift",
+                ],
+            ),
+            ("200000", "200k", m_order_c),
+        ]
+    ):
+        if h_idx > 0:
+            t3.append(r"\midrule")
+        hd_all = r4c["results_by_horizon"][hk]
+        for mk in m_sub:
+            md = hd_all[mk]
+            ss, hs = md["seen"], md["held_out"]
+            gflag = "---" if mk == "always_keep" else ("Bnd" if cfgs_c[mk]["hit_grid_boundary"] else "Int")
+            swf = ss["worst_family"].replace("_", r"\_")
+            hwf = hs["worst_family"].replace("_", r"\_")
+            sw_r = 100.0 * md.get("held_final_sw", 0.0)
+            t3.append(
+                f"{hlbl} & \\texttt{{{mk.replace('_', '\\_')}}} & {gflag} & "
+                f"{_fmt_ci(ss['pooled_mean_ci'], 4)} & {100.0*ss['pooled_harm_ci'][0]:.1f}\\% & "
+                f"\\texttt{{{swf}}} ({_fmt_num(ss['worst_family_mean_ci'][0], 3)}) & "
+                f"{_fmt_ci(hs['pooled_mean_ci'], 4)} & {100.0*hs['pooled_harm_ci'][0]:.1f}\\% & "
+                f"\\texttt{{{hwf}}} ({_fmt_num(hs['worst_family_mean_ci'][0], 3)}) & {sw_r:.1f}\\% \\\\"
+            )
+    t3 += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}"]
+    (TAB_DIR / "tab_r4_c_benchmark.tex").write_text("\n".join(t3) + "\n")
+
+    # =========================================================================
+    # TABLE R4-4 (`tab_r4_d_theory.tex`): Theory 2, Planner & Calvano Envelope
+    # =========================================================================
+    fa = r4d["theorem1_finite_system_audit"]
+    p2 = r4d["proposition2_and_theorem3_randomized_impossibility"]
+    pl_meta = r4d["theorem2_exact_planner_and_misspec_stress"]
+    pl_c = pl_meta["planner_comparison"]
+    zoo_rows = r4d["calvano_zoo_out_of_sample_tau_verification"]["calvano_zoo_rows"]
+    t4 = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        f"\\caption{{Panel~A: Exact finite-game belief-MDP constrained planner vs.\\ Theorem~\\ref{{thm:bounded_rec}} $(\\kappa,\\tau)$-screener vs.\\ carryover-blind screener ($\\alpha={pl_meta['alpha_budget']:.2f}$, $H={pl_meta['H']}$; randomized-policy Proposition~\\ref{{prop:imposs}} check: $0/{p2['n_randomized_policies_checked']:,}$ violations, min harm/gain slope ${p2['min_harm_to_gain_slope']:.2f}$; finite-system Theorem~\\ref{{thm:lecam}} check: $0/{fa['thm1_exact_checks']:,}$ violations across ${fa['systems_searched']:,}$ systems). Panel~B: Out-of-sample Calvano carryover envelope ($80$ dev roots $\\to 150$ fresh test roots).}}",
+        r"\label{tab:r4_d_theory}",
+        r"\begin{adjustbox}{max width=\textwidth}",
+        r"\begin{tabular}{@{}rrrrr|llrrr@{}}",
+        r"\toprule",
+        r"\multicolumn{5}{@{}c|}{\emph{A. Planner vs.\ Thm.~2 $\tau$-Screener vs.\ Blind}} & \multicolumn{5}{c}{\emph{B. Out-of-Sample Calvano Carryover Envelope}} \\",
+        r"$\tau_{\mathrm{true}}$ & Planner & Thm.~2 Gain & Blind $M_B$ & Blind Viol.\ & Family & Seen & Dev $\hat{\tau}_{\mathrm{fit}}$ & Held-Out $15\text{k}$ Loss [95\% CI] & Viol.\ Rate \\",
+        r"\midrule",
+    ]
+    for idx in range(max(len(pl_c), len(zoo_rows))):
+        if idx < len(pl_c):
+            pr = pl_c[idx]
+            bv = "Yes" if pr["blind_violates_budget"] else "No"
+            left = (
+                f"{int(pr['tau_true'])} & {_fmt_num(pr['exact_planner_bayes_gain'], 4)} & "
+                f"{_fmt_num(pr['thm2_tau_screener_bayes_gain'], 4)} & {_fmt_num(pr['blind_screener_M_B_return'], 4)} & {bv}"
+            )
+        else:
+            left = r"& & & &"
+        if idx < len(zoo_rows):
+            zr = zoo_rows[idx]
+            sn = "Yes" if zr["is_seen"] else "No"
+            right = (
+                f"\\texttt{{{zr['family'].replace('_', '\\_')}}} & {sn} & {zr['dev_tau_fit']:.1f} & "
+                f"{_fmt_ci(zr['held_out_probe_15k_loss_ci'], 4)} & {100.0*zr['thm2_envelope_violation_rate']:.1f}\\%"
+            )
+        else:
+            right = r"& & & &"
+        t4.append(f"{left} & {right} \\\\")
+    t4 += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}"]
+    (TAB_DIR / "tab_r4_d_theory.tex").write_text("\n".join(t4) + "\n")
+
+    # =========================================================================
+    # TABLE R4-5 (`tab_r4_e_deeprl.tex`): CUDA GPU Deep RL 2x2 & Method Eval
+    # =========================================================================
+    nev = r4e["neural_method_and_rollback_evaluation"]
+    t5 = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        f"\\caption{{Batched PyTorch CUDA GPU (\\texttt{{{r4e['gpu_name']}}}) continuous-state contextual dynamic market ($s_t \\in \\mathbb{{R}}^6$, $21$ prices, $2$-layer $6\\to {r4e['mlp_hidden_dim']}\\to {r4e['mlp_hidden_dim']}\\to 21$ SiLU MLPs, ${r4e['n_dev_roots']}$ dev markets \\texttt{{800--879}} and ${r4e['n_test_roots']}$ fresh test markets \\texttt{{1000--1199}}, exact $0.00000000$ null error). Short rollback checks yield ${100.0*nev['false_safe_short_rollback_rate']:.1f}\\%$ false-safe approvals. Stars ($^*$) denote held-out unseen neural architectures.}}",
+        r"\label{tab:r4_e_deeprl}",
+        r"\begin{adjustbox}{max width=\textwidth}",
+        r"\begin{tabular}{@{}llrrrrrr@{}}",
+        r"\toprule",
+        r"\multicolumn{8}{@{}l}{\emph{Panel A: $2\times 2$ Neural Weight + Adam + Replay Buffer Attribution ($B_{\mathrm{probe}}=300$, $T_{\mathrm{rev}}=1{,}000$ and $14{,}700$)}} \\",
+        r"Neural Opponent & Probe $\pi$ & Probe $[0,B)$ & Total ($1\text{k}$) & Public $s_B$ ($1\text{k}$) & Neural $\theta_B$ ($1\text{k}$) & $\theta_B$ Share & Post ($14.7\text{k}$) [95\% CI] \\",
+        r"\midrule",
+    ]
+    rows_t5a = [
+        ("frozen_mlp_eps005", "keep_mlp", False),
+        ("frozen_mlp_eps005", "const_low_anchor", False),
+        ("online_dqn_replay", "const_low_anchor", False),
+        ("online_dqn_replay", "undercut_2", False),
+        ("online_mlp_boltzmann", "const_low_anchor", False),
+        ("delayed_dqn_target", "const_low_anchor", False),
+        ("online_ppo_ac", "const_low_anchor", True),
+        ("online_ppo_ac", "undercut_2", True),
+        ("online_double_dqn_const", "const_low_anchor", True),
+        ("neural_trigger_retaliator", "const_low_anchor", True),
+        ("neural_trigger_retaliator", "undercut_2", True),
+    ]
+    for rf, pf, is_unseen in rows_t5a:
+        c = ncell[(rf, pf)]
+        sh = c["hidden_neural_share_1000"]
+        sh_s = f"{100.0*sh:.1f}\\%" if sh is not None else "---"
+        star = "$^*$" if is_unseen else ""
+        t5.append(
+            f"\\texttt{{{rf.replace('_', '\\_')}}}{star} & \\texttt{{{pf.replace('_', '\\_')}}} & "
+            f"{_fmt_num(c['probe_window_loss_ci'][0], 4)} & {_fmt_num(c['total_post_loss_ci']['1000'][0], 4)} & "
+            f"{_fmt_num(c['public_sB_loss_ci']['1000'][0], 4)} & {_fmt_num(c['hidden_weights_replay_loss_ci']['1000'][0], 4)} & "
+            f"{sh_s} & {_fmt_ci(c['total_post_loss_ci']['14700'], 4)} \\\\"
+        )
+    t5 += [
+        r"\midrule",
+        r"\multicolumn{8}{@{}l}{\emph{Panel B: Deep RL Method \& Canary-Rollback Evaluation ($H_{\mathrm{eval}} = 20{,}000$, Worst Family First)}} \\",
+        r"Method & \multicolumn{2}{r}{Seen Mean [95\% CI]} & Seen Harm & Seen Worst Family & \multicolumn{2}{r}{Held-Out Mean [95\% CI]} & Held Harm (Worst Family) \\",
+        r"\midrule",
+    ]
+    for mn, ms in nev["methods"].items():
+        ss, hs = ms["seen"], ms["held_out"]
+        swf = ss["worst_family"].replace("_", r"\_")
+        hwf = hs["worst_family"].replace("_", r"\_")
+        t5.append(
+            f"\\texttt{{{mn.replace('_', '\\_')}}} & \\multicolumn{{2}}{{r}}{{{_fmt_ci(ss['pooled_mean_ci'], 4)}}} & "
+            f"{100.0*ss['pooled_harm_ci'][0]:.1f}\\% & \\texttt{{{swf}}} ({_fmt_num(ss['worst_family_mean_ci'][0], 3)}) & "
+            f"\\multicolumn{{2}}{{r}}{{{_fmt_ci(hs['pooled_mean_ci'], 4)}}} & "
+            f"{100.0*hs['pooled_harm_ci'][0]:.1f}\\% (\\texttt{{{hwf}}}: {_fmt_num(hs['worst_family_mean_ci'][0], 3)}) \\\\"
+        )
+    t5 += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}"]
+    (TAB_DIR / "tab_r4_e_deeprl.tex").write_text("\n".join(t5) + "\n")
+
+    # =========================================================================
+    # TABLE R4-6 (`tab_r4_f_crossbench.tex`): Multi-Environment Reversal Audit
+    # =========================================================================
+    t6 = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\small",
+        f"\\caption{{Independent multi-environment rollback and approval benchmark across $150$ fresh roots per game ($H={r4f['H']:,}$, exact $0.0000000000$ null error including \\texttt{{benchmark\\_api.evaluate\\_matched\\_crn}}). Short $2\\text{{k}}$ rollback ranking reverses or decorrelates from matched-CRN evaluation ($\\rho_s \\in [-0.556, +0.074]$) and flips the top-1 selected algorithm in every game.}}",
+        r"\label{tab:r4_f_crossbench}",
+        r"\begin{adjustbox}{max width=\textwidth}",
+        r"\begin{tabular}{@{}lrrrrrrrr@{}}",
+        r"\toprule",
+        r"Environment & $1\text{k}$ Post Loss [95\% CI] & $\theta_B$ Share & False-Safe & Canary Abort & $\rho_s$ (Short vs.\ CRN) & Top-1 (Short $2\text{k}$ $\to$ CRN) & Held Cons-UCB / Oracle & Held Bayes-UCB \\",
+        r"\midrule",
+    ]
+    for ek in ("first_price_auction", "commons_congestion", "cournot_substitutes"):
+        ed = r4f["environments"][ek]
+        q2 = ed["q_const_2x2_1k"]
+        au = ed["rollback_approval_audit"]
+        mv = ed["methods"]
+        t1_s = au["top1_short_2k"].replace("_", r"\_")
+        t1_c = au["top1_matched_crn"].replace("_", r"\_")
+        cu_v = mv["conservative_ucb_valid"]["held_out"]["pooled_mean_ci"][0]
+        cu_o = mv["conservative_ucb_oracle_mu0"]["held_out"]["pooled_mean_ci"][0]
+        gb_v = mv["gaussian_bayes_ucb"]["held_out"]["pooled_mean_ci"]
+        t6.append(
+            f"\\texttt{{{ek.replace('_', '\\_')}}} & {_fmt_ci(q2['total_ci'], 4)} & {100.0*q2['hidden_share']:.1f}\\% & "
+            f"{100.0*au['false_safe_short_rollback_rate']:.1f}\\% & {100.0*au['missed_beneficial_canary_rate']:.1f}\\% & "
+            f"{_fmt_num(au['rank_spearman_matched_vs_short_2k'], 3)} & \\texttt{{{t1_s}}} $\\to$ \\texttt{{{t1_c}}} & "
+            f"{_fmt_num(cu_v, 3)} / {_fmt_num(cu_o, 3)} & {_fmt_ci(gb_v, 3)} \\\\"
+        )
+    t6 += [r"\bottomrule", r"\end{tabular}", r"\end{adjustbox}", r"\end{table}"]
+    (TAB_DIR / "tab_r4_f_crossbench.tex").write_text("\n".join(t6) + "\n")
+
+
 def main() -> int:
     dec = json.load(open(RES / "decisive_robust_vs_probe.json"))
     exp1 = json.load(open(RES / "exp1_distinguishability_frontier.json"))
@@ -900,6 +1525,18 @@ def main() -> int:
     if ra_p.exists() and rb_p.exists() and rc_p.exists() and rd_p.exists():
         make_rebuilt_figures_and_tables(json.load(open(ra_p)), json.load(open(rb_p)), json.load(open(rc_p)), json.load(open(rd_p)))
         print("Generated all rebuilt Phase A/B figures and LaTeX tables cleanly.")
+
+    r4_paths = [
+        RES / "r4_a_mechanism_2x2_and_crn.json",
+        RES / "r4_b_rollback_audit_and_gate_controls.json",
+        RES / "r4_c_equal_footing_and_safe_exploit.json",
+        RES / "r4_d_bounded_recovery_theory_and_planner.json",
+        RES / "r4_e_deep_rl_gpu_domain.json",
+        RES / "r4_f_cross_benchmark_audit.json",
+    ]
+    if all(p.exists() for p in r4_paths):
+        make_round4_figures_and_tables(*[json.load(open(p)) for p in r4_paths])
+        print("Generated all Round 4 figures (fig_r4_*.pdf) and LaTeX tables (tab_r4_*.tex) cleanly.")
     return 0
 
 

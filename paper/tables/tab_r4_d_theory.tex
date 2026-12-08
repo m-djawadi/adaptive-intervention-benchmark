@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Panel~A: Exact finite-game belief-MDP constrained planner vs.\ Theorem~\ref{thm:bounded_rec} $(\kappa,\tau)$-screener vs.\ carryover-blind screener ($\alpha=0.04$, $H=300$; randomized-policy Proposition~\ref{prop:imposs} check: $0/2,000$ violations, min harm/gain slope $2.25$; finite-system Theorem~\ref{thm:lecam} check: $0/160,000$ violations across $5,000$ systems). Panel~B: Out-of-sample Calvano carryover envelope ($80$ dev roots $\to 150$ fresh test roots).}
+\label{tab:r4_d_theory}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}rrrrr|llrrr@{}}
+\toprule
+\multicolumn{5}{@{}c|}{\emph{A. Planner vs.\ Thm.~2 $\tau$-Screener vs.\ Blind}} & \multicolumn{5}{c}{\emph{B. Out-of-Sample Calvano Carryover Envelope}} \\
+$\tau_{\mathrm{true}}$ & Planner & Thm.~2 Gain & Blind $M_B$ & Blind Viol.\ & Family & Seen & Dev $\hat{\tau}_{\mathrm{fit}}$ & Held-Out $15\text{k}$ Loss [95\% CI] & Viol.\ Rate \\
+\midrule
+2 & +0.0706 & +0.0878 & $-$0.0102 & No & \texttt{stationary\_eps005} & Yes & 1517.5 & +0.0001 [+0.0001, +0.0001] & 0.0\% \\
+5 & +0.0000 & +0.0864 & $-$0.0133 & No & \texttt{q\_continuing} & Yes & 2119.3 & +0.0234 [+0.0124, +0.0364] & 7.8\% \\
+10 & +0.0000 & +0.0841 & $-$0.0186 & No & \texttt{delayed\_q\_d500} & Yes & 1330.9 & +0.0003 [$-$0.0002, +0.0011] & 0.2\% \\
+25 & +0.0000 & +0.0770 & $-$0.0342 & No & \texttt{fictitious\_play} & Yes & 488.3 & +0.0014 [+0.0012, +0.0017] & 0.0\% \\
+50 & +0.0000 & +0.0000 & $-$0.0602 & Yes & \texttt{logit\_qre\_inertia} & Yes & 728.0 & +0.0004 [+0.0003, +0.0004] & 0.0\% \\
+100 & +0.0000 & +0.0000 & $-$0.1072 & Yes & \texttt{wolf\_phc} & Yes & 1325.0 & $-$0.0025 [$-$0.0049, $-$0.0005] & 0.9\% \\
+& & & & & \texttt{q\_const\_eps005} & No & 2119.3 & +0.0105 [+0.0027, +0.0185] & 6.4\% \\
+& & & & & \texttt{reinforce\_pg} & No & 2119.3 & $-$0.0003 [$-$0.0005, +0.0000] & 0.0\% \\
+& & & & & \texttt{threshold\_retaliator\_stoch} & No & 2119.3 & +0.0255 [+0.0244, +0.0266] & 0.9\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

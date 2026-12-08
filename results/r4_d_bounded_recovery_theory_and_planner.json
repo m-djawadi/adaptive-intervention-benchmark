@@ -1,0 +1,424 @@
+{
+  "experiment": "r4_d_bounded_recovery_theory_and_planner",
+  "theorem1_full_history_dp": [
+    {
+      "B": 1,
+      "n_histories": 2,
+      "TV_full_history": 0.1616,
+      "TV_count_summary": 0.1616,
+      "VOI_post": 0.07,
+      "d_plus": 0.0062,
+      "d_minus": 0.0474,
+      "info_term": 0.0525,
+      "thm1_lb": 0.0482,
+      "bayes_opt_regret": 0.0668,
+      "ratio_reg_to_lb": 1.39
+    },
+    {
+      "B": 2,
+      "n_histories": 4,
+      "TV_full_history": 0.2346,
+      "TV_count_summary": 0.2167,
+      "VOI_post": 0.07,
+      "d_plus": 0.0151,
+      "d_minus": 0.0795,
+      "info_term": 0.0385,
+      "thm1_lb": 0.0335,
+      "bayes_opt_regret": 0.0611,
+      "ratio_reg_to_lb": 1.82
+    },
+    {
+      "B": 3,
+      "n_histories": 8,
+      "TV_full_history": 0.301,
+      "TV_count_summary": 0.301,
+      "VOI_post": 0.07,
+      "d_plus": 0.0242,
+      "d_minus": 0.0922,
+      "info_term": 0.0248,
+      "thm1_lb": 0.0217,
+      "bayes_opt_regret": 0.057,
+      "ratio_reg_to_lb": 2.63
+    },
+    {
+      "B": 4,
+      "n_histories": 16,
+      "TV_full_history": 0.3682,
+      "TV_count_summary": 0.3614,
+      "VOI_post": 0.07,
+      "d_plus": 0.0327,
+      "d_minus": 0.0987,
+      "info_term": 0.0116,
+      "thm1_lb": 0.0123,
+      "bayes_opt_regret": 0.0548,
+      "ratio_reg_to_lb": 4.46
+    },
+    {
+      "B": 5,
+      "n_histories": 32,
+      "TV_full_history": 0.4221,
+      "TV_count_summary": 0.3937,
+      "VOI_post": 0.07,
+      "d_plus": 0.0402,
+      "d_minus": 0.1042,
+      "info_term": 0.0003,
+      "thm1_lb": 0.0061,
+      "bayes_opt_regret": 0.0534,
+      "ratio_reg_to_lb": 8.81
+    },
+    {
+      "B": 6,
+      "n_histories": 64,
+      "TV_full_history": 0.4718,
+      "TV_count_summary": 0.4537,
+      "VOI_post": 0.07,
+      "d_plus": 0.0466,
+      "d_minus": 0.1098,
+      "info_term": -0.0097,
+      "thm1_lb": 0.0021,
+      "bayes_opt_regret": 0.0523,
+      "ratio_reg_to_lb": 25.15
+    },
+    {
+      "B": 7,
+      "n_histories": 128,
+      "TV_full_history": 0.5151,
+      "TV_count_summary": 0.484,
+      "VOI_post": 0.07,
+      "d_plus": 0.0523,
+      "d_minus": 0.116,
+      "info_term": -0.0183,
+      "thm1_lb": 0.0001,
+      "bayes_opt_regret": 0.0521,
+      "ratio_reg_to_lb": 866.53
+    },
+    {
+      "B": 8,
+      "n_histories": 256,
+      "TV_full_history": 0.5518,
+      "TV_count_summary": 0.5112,
+      "VOI_post": 0.07,
+      "d_plus": 0.0573,
+      "d_minus": 0.1228,
+      "info_term": -0.026,
+      "thm1_lb": -0.0004,
+      "bayes_opt_regret": 0.0525,
+      "ratio_reg_to_lb": null
+    }
+  ],
+  "theorem1_finite_system_audit": {
+    "systems_searched": 5000,
+    "positive_dplus_systems": 9392,
+    "thm1_exact_checks": 160000,
+    "thm1_lb_violations": 0,
+    "thm1_ub_violations": 0,
+    "prop1_exact_checks": 140000,
+    "prop1_violations": 0
+  },
+  "proposition2_and_theorem3_randomized_impossibility": {
+    "n_randomized_policies_checked": 2000,
+    "randomized_envelope_violations": 0,
+    "min_harm_to_gain_slope": 2.25,
+    "tau_lower_bound_sweep": [
+      {
+        "tau": 2,
+        "empirical_probe_revert_loss": 0.0035,
+        "theorem3_minimax_lb": 0.0035,
+        "matches_exact": true
+      },
+      {
+        "tau": 5,
+        "empirical_probe_revert_loss": 0.00687,
+        "theorem3_minimax_lb": 0.00688,
+        "matches_exact": true
+      },
+      {
+        "tau": 10,
+        "empirical_probe_revert_loss": 0.0125,
+        "theorem3_minimax_lb": 0.0125,
+        "matches_exact": true
+      },
+      {
+        "tau": 25,
+        "empirical_probe_revert_loss": 0.02937,
+        "theorem3_minimax_lb": 0.02937,
+        "matches_exact": true
+      },
+      {
+        "tau": 50,
+        "empirical_probe_revert_loss": 0.0575,
+        "theorem3_minimax_lb": 0.0575,
+        "matches_exact": true
+      },
+      {
+        "tau": 100,
+        "empirical_probe_revert_loss": 0.11375,
+        "theorem3_minimax_lb": 0.11375,
+        "matches_exact": true
+      },
+      {
+        "tau": 200,
+        "empirical_probe_revert_loss": 0.22625,
+        "theorem3_minimax_lb": 0.22625,
+        "matches_exact": true
+      },
+      {
+        "tau": 400,
+        "empirical_probe_revert_loss": 0.44,
+        "theorem3_minimax_lb": 0.44,
+        "matches_exact": true
+      }
+    ]
+  },
+  "theorem2_exact_planner_and_misspec_stress": {
+    "alpha_budget": 0.04,
+    "H": 300,
+    "planner_comparison": [
+      {
+        "tau_true": 2.0,
+        "exact_planner_action": "probe_deploy_pos",
+        "exact_planner_bayes_gain": 0.07061,
+        "exact_planner_worst_regime": -0.03764,
+        "thm2_tau_screener_approves": true,
+        "thm2_tau_screener_bayes_gain": 0.08783,
+        "thm2_tau_screener_M_B_return": -0.01023,
+        "thm2_violates_budget": false,
+        "blind_screener_approves": true,
+        "blind_screener_M_B_return": -0.01023,
+        "blind_violates_budget": false
+      },
+      {
+        "tau_true": 5.0,
+        "exact_planner_action": "abstain",
+        "exact_planner_bayes_gain": 0.0,
+        "exact_planner_worst_regime": 0.0,
+        "thm2_tau_screener_approves": true,
+        "thm2_tau_screener_bayes_gain": 0.08643,
+        "thm2_tau_screener_M_B_return": -0.01334,
+        "thm2_violates_budget": false,
+        "blind_screener_approves": true,
+        "blind_screener_M_B_return": -0.01334,
+        "blind_violates_budget": false
+      },
+      {
+        "tau_true": 10.0,
+        "exact_planner_action": "abstain",
+        "exact_planner_bayes_gain": 0.0,
+        "exact_planner_worst_regime": 0.0,
+        "thm2_tau_screener_approves": true,
+        "thm2_tau_screener_bayes_gain": 0.08408,
+        "thm2_tau_screener_M_B_return": -0.01856,
+        "thm2_violates_budget": false,
+        "blind_screener_approves": true,
+        "blind_screener_M_B_return": -0.01856,
+        "blind_violates_budget": false
+      },
+      {
+        "tau_true": 25.0,
+        "exact_planner_action": "abstain",
+        "exact_planner_bayes_gain": 0.0,
+        "exact_planner_worst_regime": 0.0,
+        "thm2_tau_screener_approves": true,
+        "thm2_tau_screener_bayes_gain": 0.07702,
+        "thm2_tau_screener_M_B_return": -0.03423,
+        "thm2_violates_budget": false,
+        "blind_screener_approves": true,
+        "blind_screener_M_B_return": -0.03423,
+        "blind_violates_budget": false
+      },
+      {
+        "tau_true": 50.0,
+        "exact_planner_action": "abstain",
+        "exact_planner_bayes_gain": 0.0,
+        "exact_planner_worst_regime": 0.0,
+        "thm2_tau_screener_approves": false,
+        "thm2_tau_screener_bayes_gain": 0.0,
+        "thm2_tau_screener_M_B_return": 0.0,
+        "thm2_violates_budget": false,
+        "blind_screener_approves": true,
+        "blind_screener_M_B_return": -0.06022,
+        "blind_violates_budget": true
+      },
+      {
+        "tau_true": 100.0,
+        "exact_planner_action": "abstain",
+        "exact_planner_bayes_gain": 0.0,
+        "exact_planner_worst_regime": 0.0,
+        "thm2_tau_screener_approves": false,
+        "thm2_tau_screener_bayes_gain": 0.0,
+        "thm2_tau_screener_M_B_return": 0.0,
+        "thm2_violates_budget": false,
+        "blind_screener_approves": true,
+        "blind_screener_M_B_return": -0.10719,
+        "blind_violates_budget": true
+      }
+    ],
+    "misspecified_tau_stress_test": [
+      {
+        "tau_hat_over_tau_true": 0.0,
+        "predicted_worst_loss": 0.00757,
+        "approved": true,
+        "realized_M_B_gain": -0.04989,
+        "budget_violated": true
+      },
+      {
+        "tau_hat_over_tau_true": 0.1,
+        "predicted_worst_loss": 0.01175,
+        "approved": true,
+        "realized_M_B_gain": -0.04989,
+        "budget_violated": true
+      },
+      {
+        "tau_hat_over_tau_true": 0.25,
+        "predicted_worst_loss": 0.01803,
+        "approved": true,
+        "realized_M_B_gain": -0.04989,
+        "budget_violated": true
+      },
+      {
+        "tau_hat_over_tau_true": 0.5,
+        "predicted_worst_loss": 0.02848,
+        "approved": true,
+        "realized_M_B_gain": -0.04989,
+        "budget_violated": true
+      },
+      {
+        "tau_hat_over_tau_true": 1.0,
+        "predicted_worst_loss": 0.04939,
+        "approved": false,
+        "realized_M_B_gain": 0.0,
+        "budget_violated": false
+      },
+      {
+        "tau_hat_over_tau_true": 1.5,
+        "predicted_worst_loss": 0.07029,
+        "approved": false,
+        "realized_M_B_gain": 0.0,
+        "budget_violated": false
+      },
+      {
+        "tau_hat_over_tau_true": 2.0,
+        "predicted_worst_loss": 0.0912,
+        "approved": false,
+        "realized_M_B_gain": 0.0,
+        "budget_violated": false
+      }
+    ]
+  },
+  "calvano_zoo_out_of_sample_tau_verification": {
+    "dev_class_kt_95_envelope": 1.6644,
+    "out_of_sample_tau_spearman": -0.1068,
+    "out_of_sample_tau_p": 2.6787488606603618e-08,
+    "calvano_zoo_rows": [
+      {
+        "family": "stationary_eps005",
+        "is_seen": true,
+        "dev_tau_fit": 1517.5,
+        "dev_fam_kt_q95": 0.0099,
+        "held_out_probe_15k_loss_ci": [
+          0.0001,
+          0.0001,
+          0.0001
+        ],
+        "thm2_envelope_violation_rate": 0.0
+      },
+      {
+        "family": "q_continuing",
+        "is_seen": true,
+        "dev_tau_fit": 2119.3,
+        "dev_fam_kt_q95": 1.6644,
+        "held_out_probe_15k_loss_ci": [
+          0.0234,
+          0.0124,
+          0.0364
+        ],
+        "thm2_envelope_violation_rate": 0.0778
+      },
+      {
+        "family": "delayed_q_d500",
+        "is_seen": true,
+        "dev_tau_fit": 1330.9,
+        "dev_fam_kt_q95": 0.011,
+        "held_out_probe_15k_loss_ci": [
+          0.0003,
+          -0.0002,
+          0.0011
+        ],
+        "thm2_envelope_violation_rate": 0.0022
+      },
+      {
+        "family": "fictitious_play",
+        "is_seen": true,
+        "dev_tau_fit": 488.3,
+        "dev_fam_kt_q95": 0.098,
+        "held_out_probe_15k_loss_ci": [
+          0.0014,
+          0.0012,
+          0.0017
+        ],
+        "thm2_envelope_violation_rate": 0.0
+      },
+      {
+        "family": "logit_qre_inertia",
+        "is_seen": true,
+        "dev_tau_fit": 728.0,
+        "dev_fam_kt_q95": 0.0101,
+        "held_out_probe_15k_loss_ci": [
+          0.0004,
+          0.0003,
+          0.0004
+        ],
+        "thm2_envelope_violation_rate": 0.0
+      },
+      {
+        "family": "wolf_phc",
+        "is_seen": true,
+        "dev_tau_fit": 1325.0,
+        "dev_fam_kt_q95": 0.2158,
+        "held_out_probe_15k_loss_ci": [
+          -0.0025,
+          -0.0049,
+          -0.0005
+        ],
+        "thm2_envelope_violation_rate": 0.0089
+      },
+      {
+        "family": "q_const_eps005",
+        "is_seen": false,
+        "dev_tau_fit": 2119.3,
+        "dev_fam_kt_q95": 1.6644,
+        "held_out_probe_15k_loss_ci": [
+          0.0105,
+          0.0027,
+          0.0185
+        ],
+        "thm2_envelope_violation_rate": 0.0644
+      },
+      {
+        "family": "reinforce_pg",
+        "is_seen": false,
+        "dev_tau_fit": 2119.3,
+        "dev_fam_kt_q95": 1.6644,
+        "held_out_probe_15k_loss_ci": [
+          -0.0003,
+          -0.0005,
+          -0.0
+        ],
+        "thm2_envelope_violation_rate": 0.0
+      },
+      {
+        "family": "threshold_retaliator_stoch",
+        "is_seen": false,
+        "dev_tau_fit": 2119.3,
+        "dev_fam_kt_q95": 1.6644,
+        "held_out_probe_15k_loss_ci": [
+          0.0255,
+          0.0244,
+          0.0266
+        ],
+        "thm2_envelope_violation_rate": 0.0089
+      }
+    ]
+  },
+  "elapsed_s": 510.41
+}

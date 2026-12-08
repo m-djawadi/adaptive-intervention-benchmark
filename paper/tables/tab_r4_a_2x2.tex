@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Exact $2\times 2$ state-restoration factorial and paired CRN fallback persistence across $150$ fresh untouched roots (\texttt{1000--1149}, $40$ paired CRN rollouts/cell = $6{,}000$ paired trajectories/cell, $B=1,000$; Calvano $100\text{k}$-unchanged convergence in $1,269,564$--$3,031,558$ periods, median $1,789,507$). Maximum null-control error across all four factorial branches for \texttt{keep (g1)} is exact $0.00000000$. Warm-starting Fictitious Play cuts natural $200\text{k}$ baseline drift from $-0.1221$ (cold uniform counts) to $-0.0214$. Across $N=1950$ zero-$g_2$ root-policy pairs, observed state-occupancy divergence predicts Q fallback loss substantially better than action-table $L_1$ ($\rho_s = +0.4834$ vs.\ $+0.3420$ on decaying $Q$; $+0.4814$ vs.\ $+0.3213$ on constant-$\varepsilon$ $Q$, $p < 10^{-110}$). Stars ($^*$) denote held-out unseen opponent families.}
+\label{tab:r4_a_2x2}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Rival Family & Probe $\pi$ & Probe $[0,B)$ & Total ($1\text{k}$) & Public $s_B$ ($1\text{k}$) & Hidden $\theta_B$ ($1\text{k}$) & $\theta_B$ Share & Post ($10\text{k}$) [95\% CI] & $p_{\mathrm{Holm}}$ ($10\text{k}$) & Post ($199\text{k}$) [95\% CI] \\
+\midrule
+\texttt{stationary\_eps005} & \texttt{keep (g1)} & +0.0000 & +0.0000 & +0.0000 & +0.0000 & --- & +0.0000 [+0.0000, +0.0000] & $1.000$ & +0.0000 [+0.0000, +0.0000] \\
+\texttt{stationary\_eps005} & \texttt{own\_myopic} & +0.5152 & +0.0018 & +0.0018 & +0.0000 & --- & +0.0002 [+0.0002, +0.0002] & $<10^{-6}$ & +0.0000 [+0.0000, +0.0000] \\
+\texttt{fictitious\_play} & \texttt{own\_myopic} & $-$0.0370 & +0.0080 & +0.0000 & +0.0080 & 100.0\% & +0.0033 [+0.0027, +0.0039] & $<10^{-6}$ & +0.0002 [+0.0002, +0.0003] \\
+\texttt{fictitious\_play} & \texttt{undercut-2} & $-$0.0037 & +0.0174 & +0.0000 & +0.0174 & 100.0\% & +0.0049 [+0.0043, +0.0055] & $<10^{-6}$ & +0.0003 [+0.0002, +0.0003] \\
+\texttt{fictitious\_play\_cold} & \texttt{own\_myopic} & $-$0.0124 & $-$0.0001 & +0.0000 & $-$0.0001 & --- & +0.0022 [+0.0016, +0.0028] & $<10^{-6}$ & +0.0002 [+0.0002, +0.0002] \\
+\texttt{logit\_qre\_inertia} & \texttt{own\_myopic} & $-$0.0374 & +0.0061 & +0.0000 & +0.0061 & 99.9\% & +0.0007 [+0.0005, +0.0008] & $<10^{-6}$ & +0.0000 [+0.0000, +0.0000] \\
+\texttt{wolf\_phc} & \texttt{own\_myopic} & +0.4225 & +0.0051 & +0.0014 & +0.0036 & 69.9\% & $-$0.0036 [$-$0.0058, $-$0.0015] & 0.061 & $-$0.0013 [$-$0.0021, $-$0.0005] \\
+\texttt{delayed\_q\_d500} & \texttt{own\_myopic} & +0.4849 & +0.0702 & +0.0018 & +0.0689 & 98.2\% & +0.0176 [+0.0104, +0.0260] & $<10^{-6}$ & +0.0051 [+0.0000, +0.0111] \\
+\texttt{delayed\_q\_d500} & \texttt{undercut-2} & +0.5325 & +0.0734 & +0.0018 & +0.0719 & 97.9\% & +0.0199 [+0.0116, +0.0287] & $<10^{-6}$ & +0.0114 [+0.0030, +0.0210] \\
+\texttt{q\_continuing} & \texttt{own\_myopic} & +0.4195 & +0.1320 & +0.0018 & +0.1287 & 97.5\% & +0.0417 [+0.0292, +0.0549] & $<10^{-6}$ & +0.0185 [+0.0071, +0.0313] \\
+\texttt{q\_continuing} & \texttt{undercut-2} & +0.4596 & +0.1172 & +0.0017 & +0.1158 & 98.8\% & +0.0438 [+0.0306, +0.0574] & $<10^{-6}$ & +0.0233 [+0.0110, +0.0363] \\
+\texttt{q\_continuing} & \texttt{const\_low} & +0.3522 & +0.0797 & +0.0020 & +0.0761 & 95.6\% & +0.0334 [+0.0210, +0.0478] & $<10^{-6}$ & +0.0165 [+0.0038, +0.0310] \\
+\texttt{q\_const\_eps005}$^*$ & \texttt{own\_myopic} & +0.4175 & +0.1296 & +0.0015 & +0.1268 & 97.8\% & +0.0377 [+0.0264, +0.0498] & $<10^{-6}$ & +0.0179 [+0.0074, +0.0299] \\
+\texttt{q\_const\_eps005}$^*$ & \texttt{undercut-2} & +0.4593 & +0.1193 & +0.0016 & +0.1160 & 97.2\% & +0.0428 [+0.0301, +0.0561] & $<10^{-6}$ & +0.0195 [+0.0093, +0.0305] \\
+\texttt{q\_const\_eps005}$^*$ & \texttt{const\_low} & +0.3513 & +0.0771 & +0.0016 & +0.0737 & 95.6\% & +0.0308 [+0.0191, +0.0446] & $<10^{-6}$ & +0.0206 [+0.0096, +0.0333] \\
+\texttt{reinforce\_pg}$^*$ & \texttt{own\_myopic} & +0.0202 & $-$0.0009 & +0.0001 & $-$0.0011 & --- & $-$0.0009 [$-$0.0011, $-$0.0006] & $<10^{-6}$ & $-$0.0005 [$-$0.0008, $-$0.0002] \\
+\texttt{threshold\_retaliator\_stoch}$^*$ & \texttt{own\_myopic} & +0.7678 & +0.0203 & +0.0020 & +0.0197 & 97.0\% & +0.0020 [+0.0016, +0.0025] & $<10^{-6}$ & +0.0001 [+0.0001, +0.0001] \\
+\texttt{threshold\_retaliator\_stoch}$^*$ & \texttt{const\_low} & +0.7360 & +0.0365 & +0.0019 & +0.0358 & 97.9\% & +0.0037 [+0.0027, +0.0048] & $<10^{-6}$ & +0.0002 [+0.0001, +0.0002] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

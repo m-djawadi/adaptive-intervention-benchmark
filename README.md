@@ -1,37 +1,46 @@
-# Adaptive Intervention Benchmark
+# Adaptive Intervention Benchmark (Round 4 Full CPU + CUDA GPU Suite)
 
-**Central Research Question:** *How can an evaluator safely improve on a baseline policy $g_1$ when testing alternatives alters the counterparty's learned state, creating a history-dependent fallback?*
+**Central Research Question:** *How can an evaluator safely improve upon an incumbent policy $g_1$ when testing alternatives alters a learning counterparty's internal state $\theta_t$, creating a history-dependent fallback and causing standard canary-and-rollback safeguards to fail?*
 
-This repository is **fully standalone** (all core game environments, rival families, and statistical utilities are vendored in [`vendor/`](vendor/)) and includes exact finite-sample Clopper--Pearson distinguishability bounds, a common-random-numbers (CRN) paired counterfactual evaluator on untouched converged test roots (`900-959`), an offline-trained zero-oracle deployment pipeline, and equal-footing carryover-aware and adaptive bandit baselines.
+This repository is **fully standalone** (all core game environments, rival learners, and statistical utilities are vendored in [`vendor/`](vendor/)) and provides:
+1. **Exact $2\times 2$ Counterfactual State-Restoration Factorials & Paired CRN Evaluation** (`0.00000000` null-control error across `150` fresh untouched converged Bertrand roots `1000-1149` $\times 40$ CRN pairs, `200` CUDA GPU continuous-state Deep RL markets `1000-1199`, and `3` independent multi-agent games),
+2. **Operational Canary-and-Rollback Backfire & Rollback Approval Audits**, plus a **5-Fold Out-of-Fold Mahalanobis OOD Guard** and **5 Controlled Gate Ablations**,
+3. **Equal 7-Point Grid Benchmark (`14` methods)** including repaired & oracle-$\mu_0$ Conservative UCB, game-theoretic safe-exploitation baselines (`safe_exploit_gift`, `fu_conservative_greedy`, `cert_restricted_resp`, `bpr_horizon_matched`), and our **Theorem 2 Bounded-Recovery Screener (`tau_safe_probe`)**,
+4. **Batched PyTorch CUDA GPU Continuous-State Contextual Deep RL Market (`s_t in R^6`)** across **7 live neural architectures** (`frozen_mlp_eps005`, `online_dqn_replay`, `online_mlp_boltzmann`, `delayed_dqn_target`, and unseen `online_ppo_ac`, `online_double_dqn_const`, `neural_trigger_retaliator`),
+5. **Reusable Matched-CRN Evaluation API** ([`benchmark_api.py`](benchmark_api.py): `evaluate_matched_crn`, `SEEN_OPPONENT_SPLIT`, `HELD_OUT_OPPONENT_SPLIT`).
 
-## Quick Start (Standalone Setup)
+---
+
+## Quick Start (Standalone Setup & Fast Smoke Verification)
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements_vastai.txt
 
-# Fast end-to-end smoke test (~1 minute on CPU)
-python gate1_verify_foundations.py --smoke
-python rebuilt_a_paired_persistence.py --smoke
-python rebuilt_b_deployable_stage4.py --smoke
-python rebuilt_c_principled_cc_ucb.py --smoke
-python rebuilt_d_theory_calibration.py --smoke
+# Fast end-to-end smoke check across all 6 Round 4 modules (~1 minute on CPU)
+python r4_a_mechanism_2x2_and_crn.py --smoke
+python r4_b_rollback_audit_and_gate_controls.py --smoke
+python r4_c_equal_footing_and_safe_exploit.py --smoke
+python r4_d_bounded_recovery_theory_and_planner.py --smoke
+python r4_e_deep_rl_gpu_domain.py --smoke
+python r4_f_cross_benchmark_audit.py --smoke
 ```
 
-## Full Rebuilt Benchmark Suite (Round 3 Fresh Test Roots `900-959`)
+## Full Heavy Round 4 CPU + CUDA GPU Suite
 
 ```bash
-PYTHON_BIN=python bash run_rebuilt_benchmark.sh
-python gate1_verify_foundations.py --systems 2000 --seeds 900-949 --mc-traj 100
+bash run_round4_vastai.sh
 python make_paper_assets.py
 ```
 
-## Core Rebuilt Experiments & Modules
+## Round 4 Modules & Saved Results
 
-- [`rebuilt_a_paired_persistence.py`](rebuilt_a_paired_persistence.py): Paired CRN counterfactual persistence (`keep` null control = `0.0000` on fresh roots `900-949`), natural `always_keep` drift audit, row-forgetting Fictitious Play (`0.99` row decay), constant-$\varepsilon=0.05$ Q-learning control (`q_const_eps005`), and strictly zero-$g_2$ observed-history state occupancy divergence audit.
-- [`rebuilt_b_deployable_stage4.py`](rebuilt_b_deployable_stage4.py): Offline simulator training (`dev 800-839`) and test-time black-box probing (`test 900-949`), reporting root-clustered $\mathrm{TV}$, 1-draw-per-root independent Clopper--Pearson $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{indep}}$, per-regime Stationary vs. Adaptive gains/harm, and zero-shot transfer to held-out `q_const_eps005`.
-- [`rebuilt_c_principled_cc_ucb.py`](rebuilt_c_principled_cc_ucb.py): Equal 4-configuration dev tuning (`dev 800-829`) evaluated on 60 fresh test roots (`900-959`) across 6 seen and 3 held-out unseen opponent families (`q_const_eps005`, `reinforce_pg`, `threshold_retaliator_stoch`), comparing `always_keep`, `gated_probe_exploit`, `gaussian_bayes_ucb`, opponent-type `bpr_true`, `seq_halving_tuned`, `sw_ucb_tuned`, `conservative_ucb_tuned`, `batched_elim_tuned`, and `cc_ucb` plus carryover-charge ablations (`cc_ucb_no_charge`, `probe_revert_only`).
-- [`rebuilt_d_theory_calibration.py`](rebuilt_d_theory_calibration.py): Exact full-$2^B$-history Theorem 1 calibration across $B \in \{1,\dots,8\}$ with strictly positive $\bar{d}_B^+ > 0$, constructive short-check impossibility verification (`TV_{B+W} = 0`), and non-circular out-of-sample recovery time $\hat{\tau}_{\mathrm{fit}}$ (`dev 800-819` -> `test 900-929`).
-- [`gate1_verify_foundations.py`](gate1_verify_foundations.py): Finite-system checks for Theorem 1 / Proposition 1 and observable Clopper--Pearson $\mathrm{TV}_{\mathrm{LCB95}}^{\mathrm{CP}}$ bounds.
-- [`vendor/`](vendor/), [`benchmark_api.py`](benchmark_api.py), [`make_paper_assets.py`](make_paper_assets.py), [`paper/main.pdf`](paper/main.pdf), [`LICENSE`](LICENSE).
+- [`r4_shared.py`](r4_shared.py): Multi-core Calvano root loader with `.npz` caching, warm-started pre-$t=0$ equilibrium opponent initialization, empirical-Bernstein radii, break-even stationary prior $p_{\mathrm{stat}}^*$, and worst-family-first per-family summaries.
+- [`r4_a_mechanism_2x2_and_crn.py`](r4_a_mechanism_2x2_and_crn.py) $\to$ [`results/r4_a_mechanism_2x2_and_crn.md`](results/r4_a_mechanism_2x2_and_crn.md): Exact $2\times 2$ state-restoration factorial ($s_B$ vs. $\theta_B$), warm vs. cold Fictitious Play drift control, $199\text{k}$-step CRN persistence (`150` fresh roots `1000-1149`, `40` CRN pairs/cell), and zero-$g_2$ observed occupancy audit.
+- [`r4_b_rollback_audit_and_gate_controls.py`](r4_b_rollback_audit_and_gate_controls.py) $\to$ [`results/r4_b_rollback_audit_and_gate_controls.md`](results/r4_b_rollback_audit_and_gate_controls.md): $2{,}000$-step and dev-tuned canary-and-rollback backfire, 5-fold OOF 95% Mahalanobis OOD guard, 5 controlled gate ablations (including matched-offline-data gain regression), mixture-sampled Clopper--Pearson bounds, and rollback approval audit.
+- [`r4_c_equal_footing_and_safe_exploit.py`](r4_c_equal_footing_and_safe_exploit.py) $\to$ [`results/r4_c_equal_footing_and_safe_exploit.md`](results/r4_c_equal_footing_and_safe_exploit.md): 7-point interior tuning grids across $14$ methods ($H \in \{20\text{k}, 50\text{k}, 100\text{k}, 200\text{k}\}$), repaired & oracle-$\mu_0$ Conservative UCB, safe-exploitation baselines, `tau_safe_probe`, and matched-risk Pareto frontier.
+- [`r4_d_bounded_recovery_theory_and_planner.py`](r4_d_bounded_recovery_theory_and_planner.py) $\to$ [`results/r4_d_bounded_recovery_theory_and_planner.md`](results/r4_d_bounded_recovery_theory_and_planner.md): Full-$2^B$-history Theorem 1 DP ($\bar{d}_B^+ > 0$), $5{,}000$-system finite audit, $2{,}000$-policy randomized Proposition 2 check, Theorem 2 $(\kappa,\tau)$ safety screener vs. exact belief-MDP planner, Theorem 3 $\Omega(\tau)$ lower bound, misspecified-$\tau$ stress test, and out-of-sample Calvano carryover envelope.
+- [`r4_e_deep_rl_gpu_domain.py`](r4_e_deep_rl_gpu_domain.py) $\to$ [`results/r4_e_deep_rl_gpu_domain.md`](results/r4_e_deep_rl_gpu_domain.md): Batched PyTorch CUDA GPU 6D continuous-state contextual market (`80` dev + `200` test markets, `6 -> 128 -> 128 -> 21` SiLU MLPs) across 7 live neural opponent architectures with $2\times 2$ weight/Adam/replay restoration.
+- [`r4_f_cross_benchmark_audit.py`](r4_f_cross_benchmark_audit.py) $\to$ [`results/r4_f_cross_benchmark_audit.md`](results/r4_f_cross_benchmark_audit.md): Multi-environment rollback and top-1 decision-reversal benchmark across First-Price Sealed-Bid Auctions, Common-Pool Resource Congestion, and Cournot Strategic Substitutes (`150` fresh roots/game at $H=100{,}000$).
+- [`make_paper_assets.py`](make_paper_assets.py) & [`paper/main.pdf`](paper/main.pdf): Programmatic generation of all vector PDF figures and LaTeX tables and compiled manuscript PDF.

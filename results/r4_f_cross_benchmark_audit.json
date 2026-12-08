@@ -1,0 +1,5593 @@
+{
+  "experiment": "r4_f_cross_benchmark_audit",
+  "test_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049,
+    1050,
+    1051,
+    1052,
+    1053,
+    1054,
+    1055,
+    1056,
+    1057,
+    1058,
+    1059,
+    1060,
+    1061,
+    1062,
+    1063,
+    1064,
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070,
+    1071,
+    1072,
+    1073,
+    1074,
+    1075,
+    1076,
+    1077,
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084,
+    1085,
+    1086,
+    1087,
+    1088,
+    1089,
+    1090,
+    1091,
+    1092,
+    1093,
+    1094,
+    1095,
+    1096,
+    1097,
+    1098,
+    1099,
+    1100,
+    1101,
+    1102,
+    1103,
+    1104,
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110,
+    1111,
+    1112,
+    1113,
+    1114,
+    1115,
+    1116,
+    1117,
+    1118,
+    1119,
+    1120,
+    1121,
+    1122,
+    1123,
+    1124,
+    1125,
+    1126,
+    1127,
+    1128,
+    1129,
+    1130,
+    1131,
+    1132,
+    1133,
+    1134,
+    1135,
+    1136,
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143,
+    1144,
+    1145,
+    1146,
+    1147,
+    1148,
+    1149
+  ],
+  "H": 100000,
+  "null_control_max_abs_error_all_envs": 0.0,
+  "environments": {
+    "first_price_auction": {
+      "n_roots": 150,
+      "benchmarks": {
+        "u_nash": 0.0,
+        "u_coop": 0.5,
+        "gap0": 0.5
+      },
+      "null_control_max_abs_error": 0.0,
+      "q_const_2x2_1k": {
+        "total_ci": [
+          0.0637,
+          0.0432,
+          0.0865
+        ],
+        "public_sB_ci": [
+          0.0014,
+          0.0012,
+          0.0016
+        ],
+        "hidden_thetaB_ci": [
+          0.0573,
+          0.0381,
+          0.08
+        ],
+        "hidden_share": 0.8985
+      },
+      "rollback_approval_audit": {
+        "n_trials": 4050,
+        "false_safe_short_rollback_rate": 0.0152,
+        "false_safe_pre_z0_approval_rate": 0.0,
+        "missed_beneficial_canary_rate": 0.4254,
+        "rank_spearman_matched_vs_pre_z0": 1.0,
+        "rank_spearman_matched_vs_short_2k": -0.3706,
+        "top1_matched_crn": "gaussian_bayes_ucb",
+        "top1_pre_z0": "gaussian_bayes_ucb",
+        "top1_short_2k": "always_keep"
+      },
+      "methods": {
+        "always_keep": {
+          "seen": {
+            "worst_family": "stationary_eps005",
+            "worst_family_mean_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst_family_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_mean_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_constraint_viol_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_cvar10": 0.0,
+            "per_family_worst_first": [
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "q_const_eps005",
+            "worst_family_mean_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst_family_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_mean_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_constraint_viol_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_cvar10": 0.0,
+            "per_family_worst_first": [
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "conservative_ucb_valid": {
+          "seen": {
+            "worst_family": "delayed_q_d500",
+            "worst_family_mean_ci": [
+              -0.1194,
+              -0.1483,
+              -0.0923
+            ],
+            "worst_family_harm_ci": [
+              0.6333,
+              0.5533,
+              0.7067
+            ],
+            "pooled_mean_ci": [
+              -0.023,
+              -0.0316,
+              -0.0148
+            ],
+            "pooled_harm_ci": [
+              0.3133,
+              0.2778,
+              0.3478
+            ],
+            "pooled_constraint_viol_ci": [
+              0.3133,
+              0.2778,
+              0.3478
+            ],
+            "pooled_cvar10": -0.3267,
+            "per_family_worst_first": [
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  -0.1194,
+                  -0.1483,
+                  -0.0923
+                ],
+                "harm_rate_ci": [
+                  0.6333,
+                  0.5533,
+                  0.7067
+                ],
+                "constraint_viol_ci": [
+                  0.6333,
+                  0.5533,
+                  0.7067
+                ],
+                "mod_harm_rate": 0.7,
+                "cvar10": -0.5127,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  -0.1122,
+                  -0.1383,
+                  -0.0881
+                ],
+                "harm_rate_ci": [
+                  0.62,
+                  0.54,
+                  0.7
+                ],
+                "constraint_viol_ci": [
+                  0.62,
+                  0.54,
+                  0.7
+                ],
+                "mod_harm_rate": 0.68,
+                "cvar10": -0.4813,
+                "n": 150
+              },
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  -0.0224,
+                  -0.0243,
+                  -0.0203
+                ],
+                "harm_rate_ci": [
+                  0.38,
+                  0.3,
+                  0.46
+                ],
+                "constraint_viol_ci": [
+                  0.38,
+                  0.3,
+                  0.46
+                ],
+                "mod_harm_rate": 0.9733,
+                "cvar10": -0.0419,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  -0.0223,
+                  -0.0315,
+                  -0.0139
+                ],
+                "harm_rate_ci": [
+                  0.2467,
+                  0.18,
+                  0.32
+                ],
+                "constraint_viol_ci": [
+                  0.2467,
+                  0.18,
+                  0.32
+                ],
+                "mod_harm_rate": 0.5,
+                "cvar10": -0.152,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.0648,
+                  0.0601,
+                  0.0696
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0007,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0736,
+                  0.0718,
+                  0.0752
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0512,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "q_const_eps005",
+            "worst_family_mean_ci": [
+              -0.047,
+              -0.0638,
+              -0.0313
+            ],
+            "worst_family_harm_ci": [
+              0.4333,
+              0.3598,
+              0.5133
+            ],
+            "pooled_mean_ci": [
+              -0.0236,
+              -0.0293,
+              -0.0182
+            ],
+            "pooled_harm_ci": [
+              0.2978,
+              0.26,
+              0.3378
+            ],
+            "pooled_constraint_viol_ci": [
+              0.2978,
+              0.26,
+              0.3378
+            ],
+            "pooled_cvar10": -0.1475,
+            "per_family_worst_first": [
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  -0.047,
+                  -0.0638,
+                  -0.0313
+                ],
+                "harm_rate_ci": [
+                  0.4333,
+                  0.3598,
+                  0.5133
+                ],
+                "constraint_viol_ci": [
+                  0.4333,
+                  0.3598,
+                  0.5133
+                ],
+                "mod_harm_rate": 0.68,
+                "cvar10": -0.3095,
+                "n": 150
+              },
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.0246,
+                  -0.026,
+                  -0.0231
+                ],
+                "harm_rate_ci": [
+                  0.44,
+                  0.36,
+                  0.52
+                ],
+                "constraint_viol_ci": [
+                  0.44,
+                  0.36,
+                  0.52
+                ],
+                "mod_harm_rate": 1.0,
+                "cvar10": -0.0419,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  0.0008,
+                  -0.0004,
+                  0.0022
+                ],
+                "harm_rate_ci": [
+                  0.02,
+                  0.0,
+                  0.0467
+                ],
+                "constraint_viol_ci": [
+                  0.02,
+                  0.0,
+                  0.0467
+                ],
+                "mod_harm_rate": 0.1067,
+                "cvar10": -0.013,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "conservative_ucb_oracle_mu0": {
+          "seen": {
+            "worst_family": "stationary_eps005",
+            "worst_family_mean_ci": [
+              -0.0205,
+              -0.0214,
+              -0.019
+            ],
+            "worst_family_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_mean_ci": [
+              0.0704,
+              0.056,
+              0.086
+            ],
+            "pooled_harm_ci": [
+              0.1056,
+              0.0811,
+              0.1289
+            ],
+            "pooled_constraint_viol_ci": [
+              0.1056,
+              0.0811,
+              0.1289
+            ],
+            "pooled_cvar10": -0.1135,
+            "per_family_worst_first": [
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  -0.0205,
+                  -0.0214,
+                  -0.019
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.9867,
+                "cvar10": -0.0237,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.0657,
+                  0.0424,
+                  0.0893
+                ],
+                "harm_rate_ci": [
+                  0.08,
+                  0.04,
+                  0.1267
+                ],
+                "constraint_viol_ci": [
+                  0.08,
+                  0.04,
+                  0.1267
+                ],
+                "mod_harm_rate": 0.56,
+                "cvar10": -0.1159,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0765,
+                  0.075,
+                  0.078
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0568,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.083,
+                  0.0814,
+                  0.0846
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0618,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  0.1067,
+                  0.0729,
+                  0.1436
+                ],
+                "harm_rate_ci": [
+                  0.28,
+                  0.2067,
+                  0.3533
+                ],
+                "constraint_viol_ci": [
+                  0.28,
+                  0.2067,
+                  0.3533
+                ],
+                "mod_harm_rate": 0.6067,
+                "cvar10": -0.1778,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  0.1107,
+                  0.074,
+                  0.1484
+                ],
+                "harm_rate_ci": [
+                  0.2733,
+                  0.2,
+                  0.34
+                ],
+                "constraint_viol_ci": [
+                  0.2733,
+                  0.2,
+                  0.34
+                ],
+                "mod_harm_rate": 0.6,
+                "cvar10": -0.2065,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "threshold_retaliator_stoch",
+            "worst_family_mean_ci": [
+              -0.0233,
+              -0.0236,
+              -0.023
+            ],
+            "worst_family_harm_ci": [
+              0.2133,
+              0.1533,
+              0.28
+            ],
+            "pooled_mean_ci": [
+              0.0423,
+              0.0282,
+              0.0563
+            ],
+            "pooled_harm_ci": [
+              0.2067,
+              0.1733,
+              0.2422
+            ],
+            "pooled_constraint_viol_ci": [
+              0.2067,
+              0.1733,
+              0.2422
+            ],
+            "pooled_cvar10": -0.2092,
+            "per_family_worst_first": [
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.0233,
+                  -0.0236,
+                  -0.023
+                ],
+                "harm_rate_ci": [
+                  0.2133,
+                  0.1533,
+                  0.28
+                ],
+                "constraint_viol_ci": [
+                  0.2133,
+                  0.1533,
+                  0.28
+                ],
+                "mod_harm_rate": 1.0,
+                "cvar10": -0.0264,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.0542,
+                  0.0129,
+                  0.0936
+                ],
+                "harm_rate_ci": [
+                  0.4067,
+                  0.3267,
+                  0.4867
+                ],
+                "constraint_viol_ci": [
+                  0.4067,
+                  0.3267,
+                  0.4867
+                ],
+                "mod_harm_rate": 0.5867,
+                "cvar10": -0.4285,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  0.0959,
+                  0.0876,
+                  0.1045
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0133,
+                "cvar10": 0.0123,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "gaussian_bayes_ucb": {
+          "seen": {
+            "worst_family": "stationary_eps005",
+            "worst_family_mean_ci": [
+              -0.0017,
+              -0.0053,
+              0.003
+            ],
+            "worst_family_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_mean_ci": [
+              0.0912,
+              0.0756,
+              0.1071
+            ],
+            "pooled_harm_ci": [
+              0.0533,
+              0.0356,
+              0.0711
+            ],
+            "pooled_constraint_viol_ci": [
+              0.0533,
+              0.0356,
+              0.0711
+            ],
+            "pooled_cvar10": -0.0943,
+            "per_family_worst_first": [
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  -0.0017,
+                  -0.0053,
+                  0.003
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.86,
+                "cvar10": -0.008,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.062,
+                  0.0419,
+                  0.0816
+                ],
+                "harm_rate_ci": [
+                  0.06,
+                  0.0267,
+                  0.1
+                ],
+                "constraint_viol_ci": [
+                  0.06,
+                  0.0267,
+                  0.1
+                ],
+                "mod_harm_rate": 0.52,
+                "cvar10": -0.0988,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.1101,
+                  0.1078,
+                  0.1125
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0811,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.1135,
+                  0.1116,
+                  0.1154
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0875,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  0.1305,
+                  0.0902,
+                  0.1716
+                ],
+                "harm_rate_ci": [
+                  0.1133,
+                  0.0667,
+                  0.1667
+                ],
+                "constraint_viol_ci": [
+                  0.1133,
+                  0.0667,
+                  0.1667
+                ],
+                "mod_harm_rate": 0.5933,
+                "cvar10": -0.2002,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  0.1328,
+                  0.0916,
+                  0.1761
+                ],
+                "harm_rate_ci": [
+                  0.1467,
+                  0.0933,
+                  0.2
+                ],
+                "constraint_viol_ci": [
+                  0.1467,
+                  0.0933,
+                  0.2
+                ],
+                "mod_harm_rate": 0.56,
+                "cvar10": -0.2036,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "threshold_retaliator_stoch",
+            "worst_family_mean_ci": [
+              -0.0117,
+              -0.0139,
+              -0.0096
+            ],
+            "worst_family_harm_ci": [
+              0.0933,
+              0.0467,
+              0.1467
+            ],
+            "pooled_mean_ci": [
+              0.0652,
+              0.0533,
+              0.0784
+            ],
+            "pooled_harm_ci": [
+              0.1044,
+              0.08,
+              0.1289
+            ],
+            "pooled_constraint_viol_ci": [
+              0.1044,
+              0.08,
+              0.1289
+            ],
+            "pooled_cvar10": -0.1028,
+            "per_family_worst_first": [
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.0117,
+                  -0.0139,
+                  -0.0096
+                ],
+                "harm_rate_ci": [
+                  0.0933,
+                  0.0467,
+                  0.1467
+                ],
+                "constraint_viol_ci": [
+                  0.0933,
+                  0.0467,
+                  0.1467
+                ],
+                "mod_harm_rate": 0.9667,
+                "cvar10": -0.0386,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.0988,
+                  0.0644,
+                  0.1351
+                ],
+                "harm_rate_ci": [
+                  0.22,
+                  0.1533,
+                  0.2867
+                ],
+                "constraint_viol_ci": [
+                  0.22,
+                  0.1533,
+                  0.2867
+                ],
+                "mod_harm_rate": 0.5067,
+                "cvar10": -0.2291,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  0.1085,
+                  0.1,
+                  0.1174
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0067,
+                "cvar10": 0.0251,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "safe_exploit_gift": {
+          "seen": {
+            "worst_family": "q_continuing",
+            "worst_family_mean_ci": [
+              -0.0739,
+              -0.0971,
+              -0.0527
+            ],
+            "worst_family_harm_ci": [
+              0.4067,
+              0.3333,
+              0.4867
+            ],
+            "pooled_mean_ci": [
+              -0.003,
+              -0.0099,
+              0.0037
+            ],
+            "pooled_harm_ci": [
+              0.1611,
+              0.1356,
+              0.1867
+            ],
+            "pooled_constraint_viol_ci": [
+              0.1611,
+              0.1356,
+              0.1867
+            ],
+            "pooled_cvar10": -0.2284,
+            "per_family_worst_first": [
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  -0.0739,
+                  -0.0971,
+                  -0.0527
+                ],
+                "harm_rate_ci": [
+                  0.4067,
+                  0.3333,
+                  0.4867
+                ],
+                "constraint_viol_ci": [
+                  0.4067,
+                  0.3333,
+                  0.4867
+                ],
+                "mod_harm_rate": 0.6867,
+                "cvar10": -0.4485,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  -0.0629,
+                  -0.0822,
+                  -0.0437
+                ],
+                "harm_rate_ci": [
+                  0.4733,
+                  0.3933,
+                  0.5533
+                ],
+                "constraint_viol_ci": [
+                  0.4733,
+                  0.3933,
+                  0.5533
+                ],
+                "mod_harm_rate": 0.7333,
+                "cvar10": -0.3748,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  -0.012,
+                  -0.0216,
+                  -0.002
+                ],
+                "harm_rate_ci": [
+                  0.0867,
+                  0.0467,
+                  0.1333
+                ],
+                "constraint_viol_ci": [
+                  0.0867,
+                  0.0467,
+                  0.1333
+                ],
+                "mod_harm_rate": 0.42,
+                "cvar10": -0.1233,
+                "n": 150
+              },
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  -0.009,
+                  -0.0115,
+                  -0.0056
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.78,
+                "cvar10": -0.0199,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.0569,
+                  0.0496,
+                  0.0646
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0827,
+                  0.0788,
+                  0.0861
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0266,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "q_const_eps005",
+            "worst_family_mean_ci": [
+              -0.0438,
+              -0.0635,
+              -0.0265
+            ],
+            "worst_family_harm_ci": [
+              0.26,
+              0.1933,
+              0.3333
+            ],
+            "pooled_mean_ci": [
+              -0.0196,
+              -0.0261,
+              -0.0138
+            ],
+            "pooled_harm_ci": [
+              0.1444,
+              0.1155,
+              0.1733
+            ],
+            "pooled_constraint_viol_ci": [
+              0.1444,
+              0.1155,
+              0.1733
+            ],
+            "pooled_cvar10": -0.151,
+            "per_family_worst_first": [
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  -0.0438,
+                  -0.0635,
+                  -0.0265
+                ],
+                "harm_rate_ci": [
+                  0.26,
+                  0.1933,
+                  0.3333
+                ],
+                "constraint_viol_ci": [
+                  0.26,
+                  0.1933,
+                  0.3333
+                ],
+                "mod_harm_rate": 0.5533,
+                "cvar10": -0.3469,
+                "n": 150
+              },
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.016,
+                  -0.0174,
+                  -0.0145
+                ],
+                "harm_rate_ci": [
+                  0.1667,
+                  0.1067,
+                  0.2267
+                ],
+                "constraint_viol_ci": [
+                  0.1667,
+                  0.1067,
+                  0.2267
+                ],
+                "mod_harm_rate": 0.9267,
+                "cvar10": -0.0335,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  0.001,
+                  0.0,
+                  0.002
+                ],
+                "harm_rate_ci": [
+                  0.0067,
+                  0.0,
+                  0.02
+                ],
+                "constraint_viol_ci": [
+                  0.0067,
+                  0.0,
+                  0.02
+                ],
+                "mod_harm_rate": 0.0667,
+                "cvar10": -0.009,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "sw_ucb_tuned": {
+          "seen": {
+            "worst_family": "stationary_eps005",
+            "worst_family_mean_ci": [
+              -0.0895,
+              -0.0924,
+              -0.0856
+            ],
+            "worst_family_harm_ci": [
+              0.98,
+              0.9533,
+              1.0
+            ],
+            "pooled_mean_ci": [
+              0.0344,
+              0.0144,
+              0.0556
+            ],
+            "pooled_harm_ci": [
+              0.4478,
+              0.41,
+              0.4844
+            ],
+            "pooled_constraint_viol_ci": [
+              0.4478,
+              0.41,
+              0.4844
+            ],
+            "pooled_cvar10": -0.2906,
+            "per_family_worst_first": [
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  -0.0895,
+                  -0.0924,
+                  -0.0856
+                ],
+                "harm_rate_ci": [
+                  0.98,
+                  0.9533,
+                  1.0
+                ],
+                "constraint_viol_ci": [
+                  0.98,
+                  0.9533,
+                  1.0
+                ],
+                "mod_harm_rate": 0.98,
+                "cvar10": -0.105,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  0.0334,
+                  -0.0138,
+                  0.0845
+                ],
+                "harm_rate_ci": [
+                  0.58,
+                  0.5,
+                  0.66
+                ],
+                "constraint_viol_ci": [
+                  0.58,
+                  0.5,
+                  0.66
+                ],
+                "mod_harm_rate": 0.5867,
+                "cvar10": -0.3863,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  0.0335,
+                  -0.0175,
+                  0.0859
+                ],
+                "harm_rate_ci": [
+                  0.6,
+                  0.52,
+                  0.6733
+                ],
+                "constraint_viol_ci": [
+                  0.6,
+                  0.52,
+                  0.6733
+                ],
+                "mod_harm_rate": 0.6,
+                "cvar10": -0.3975,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.0367,
+                  0.0103,
+                  0.0644
+                ],
+                "harm_rate_ci": [
+                  0.5267,
+                  0.4533,
+                  0.6
+                ],
+                "constraint_viol_ci": [
+                  0.5267,
+                  0.4533,
+                  0.6
+                ],
+                "mod_harm_rate": 0.56,
+                "cvar10": -0.1686,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0932,
+                  0.091,
+                  0.0953
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0681,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.0993,
+                  0.0974,
+                  0.1012
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0752,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "threshold_retaliator_stoch",
+            "worst_family_mean_ci": [
+              -0.2083,
+              -0.2177,
+              -0.1989
+            ],
+            "worst_family_harm_ci": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "pooled_mean_ci": [
+              -0.0328,
+              -0.0487,
+              -0.0167
+            ],
+            "pooled_harm_ci": [
+              0.5267,
+              0.5,
+              0.5533
+            ],
+            "pooled_constraint_viol_ci": [
+              0.5267,
+              0.5,
+              0.5533
+            ],
+            "pooled_cvar10": -0.3163,
+            "per_family_worst_first": [
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.2083,
+                  -0.2177,
+                  -0.1989
+                ],
+                "harm_rate_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "constraint_viol_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "mod_harm_rate": 1.0,
+                "cvar10": -0.3326,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.0155,
+                  -0.0281,
+                  0.0611
+                ],
+                "harm_rate_ci": [
+                  0.58,
+                  0.5,
+                  0.66
+                ],
+                "constraint_viol_ci": [
+                  0.58,
+                  0.5,
+                  0.66
+                ],
+                "mod_harm_rate": 0.58,
+                "cvar10": -0.3425,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  0.0946,
+                  0.0862,
+                  0.1034
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0067,
+                "cvar10": 0.0109,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "seq_halving_tuned": {
+          "seen": {
+            "worst_family": "delayed_q_d500",
+            "worst_family_mean_ci": [
+              -0.0358,
+              -0.0568,
+              -0.0161
+            ],
+            "worst_family_harm_ci": [
+              0.1467,
+              0.0933,
+              0.2067
+            ],
+            "pooled_mean_ci": [
+              0.0002,
+              -0.0082,
+              0.0075
+            ],
+            "pooled_harm_ci": [
+              0.0556,
+              0.0378,
+              0.0744
+            ],
+            "pooled_constraint_viol_ci": [
+              0.0556,
+              0.0378,
+              0.0744
+            ],
+            "pooled_cvar10": -0.1603,
+            "per_family_worst_first": [
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  -0.0358,
+                  -0.0568,
+                  -0.0161
+                ],
+                "harm_rate_ci": [
+                  0.1467,
+                  0.0933,
+                  0.2067
+                ],
+                "constraint_viol_ci": [
+                  0.1467,
+                  0.0933,
+                  0.2067
+                ],
+                "mod_harm_rate": 0.24,
+                "cvar10": -0.3632,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  -0.0335,
+                  -0.0617,
+                  -0.008
+                ],
+                "harm_rate_ci": [
+                  0.1533,
+                  0.1,
+                  0.2133
+                ],
+                "constraint_viol_ci": [
+                  0.1533,
+                  0.1,
+                  0.2133
+                ],
+                "mod_harm_rate": 0.3067,
+                "cvar10": -0.463,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  -0.0038,
+                  -0.0138,
+                  0.0023
+                ],
+                "harm_rate_ci": [
+                  0.0267,
+                  0.0067,
+                  0.0533
+                ],
+                "constraint_viol_ci": [
+                  0.0267,
+                  0.0067,
+                  0.0533
+                ],
+                "mod_harm_rate": 0.0533,
+                "cvar10": -0.062,
+                "n": 150
+              },
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  0.0002,
+                  -0.0033,
+                  0.0051
+                ],
+                "harm_rate_ci": [
+                  0.0067,
+                  0.0,
+                  0.02
+                ],
+                "constraint_viol_ci": [
+                  0.0067,
+                  0.0,
+                  0.02
+                ],
+                "mod_harm_rate": 0.0067,
+                "cvar10": -0.0105,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.0301,
+                  0.027,
+                  0.0333
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.04,
+                "cvar10": -0.0044,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0437,
+                  0.0388,
+                  0.0494
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.02,
+                "cvar10": -0.0002,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "q_const_eps005",
+            "worst_family_mean_ci": [
+              -0.0215,
+              -0.0455,
+              0.0011
+            ],
+            "worst_family_harm_ci": [
+              0.1467,
+              0.0933,
+              0.2067
+            ],
+            "pooled_mean_ci": [
+              -0.0116,
+              -0.02,
+              -0.0041
+            ],
+            "pooled_harm_ci": [
+              0.0622,
+              0.04,
+              0.0867
+            ],
+            "pooled_constraint_viol_ci": [
+              0.0622,
+              0.04,
+              0.0867
+            ],
+            "pooled_cvar10": -0.1302,
+            "per_family_worst_first": [
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  -0.0215,
+                  -0.0455,
+                  0.0011
+                ],
+                "harm_rate_ci": [
+                  0.1467,
+                  0.0933,
+                  0.2067
+                ],
+                "constraint_viol_ci": [
+                  0.1467,
+                  0.0933,
+                  0.2067
+                ],
+                "mod_harm_rate": 0.3467,
+                "cvar10": -0.3131,
+                "n": 150
+              },
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.012,
+                  -0.0125,
+                  -0.0115
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 1.0,
+                "cvar10": -0.0156,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  -0.0014,
+                  -0.0063,
+                  0.0027
+                ],
+                "harm_rate_ci": [
+                  0.04,
+                  0.0133,
+                  0.08
+                ],
+                "constraint_viol_ci": [
+                  0.04,
+                  0.0133,
+                  0.08
+                ],
+                "mod_harm_rate": 0.2333,
+                "cvar10": -0.05,
+                "n": 150
+              }
+            ]
+          }
+        }
+      }
+    },
+    "commons_congestion": {
+      "n_roots": 150,
+      "benchmarks": {
+        "u_nash": 0.22398,
+        "u_coop": 0.2526,
+        "gap0": 0.02862
+      },
+      "null_control_max_abs_error": 0.0,
+      "q_const_2x2_1k": {
+        "total_ci": [
+          0.3455,
+          0.2775,
+          0.4185
+        ],
+        "public_sB_ci": [
+          0.0015,
+          0.0011,
+          0.0019
+        ],
+        "hidden_thetaB_ci": [
+          0.3432,
+          0.2811,
+          0.412
+        ],
+        "hidden_share": 0.9933
+      },
+      "rollback_approval_audit": {
+        "n_trials": 4050,
+        "false_safe_short_rollback_rate": 0.183,
+        "false_safe_pre_z0_approval_rate": 0.1377,
+        "missed_beneficial_canary_rate": 0.6251,
+        "rank_spearman_matched_vs_pre_z0": 1.0,
+        "rank_spearman_matched_vs_short_2k": 0.0741,
+        "top1_matched_crn": "gaussian_bayes_ucb",
+        "top1_pre_z0": "gaussian_bayes_ucb",
+        "top1_short_2k": "always_keep"
+      },
+      "methods": {
+        "always_keep": {
+          "seen": {
+            "worst_family": "stationary_eps005",
+            "worst_family_mean_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst_family_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_mean_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_constraint_viol_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_cvar10": 0.0,
+            "per_family_worst_first": [
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "q_const_eps005",
+            "worst_family_mean_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst_family_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_mean_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_constraint_viol_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_cvar10": 0.0,
+            "per_family_worst_first": [
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "conservative_ucb_valid": {
+          "seen": {
+            "worst_family": "delayed_q_d500",
+            "worst_family_mean_ci": [
+              -0.2509,
+              -0.3127,
+              -0.1983
+            ],
+            "worst_family_harm_ci": [
+              0.7133,
+              0.64,
+              0.7802
+            ],
+            "pooled_mean_ci": [
+              -0.0803,
+              -0.0975,
+              -0.0651
+            ],
+            "pooled_harm_ci": [
+              0.3133,
+              0.2833,
+              0.3444
+            ],
+            "pooled_constraint_viol_ci": [
+              0.3133,
+              0.2833,
+              0.3444
+            ],
+            "pooled_cvar10": -0.6079,
+            "per_family_worst_first": [
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  -0.2509,
+                  -0.3127,
+                  -0.1983
+                ],
+                "harm_rate_ci": [
+                  0.7133,
+                  0.64,
+                  0.7802
+                ],
+                "constraint_viol_ci": [
+                  0.7133,
+                  0.64,
+                  0.7802
+                ],
+                "mod_harm_rate": 0.7333,
+                "cvar10": -1.0848,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  -0.2134,
+                  -0.2659,
+                  -0.1669
+                ],
+                "harm_rate_ci": [
+                  0.7067,
+                  0.6267,
+                  0.78
+                ],
+                "constraint_viol_ci": [
+                  0.7067,
+                  0.6267,
+                  0.78
+                ],
+                "mod_harm_rate": 0.72,
+                "cvar10": -0.9365,
+                "n": 150
+              },
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  -0.006,
+                  -0.0081,
+                  -0.004
+                ],
+                "harm_rate_ci": [
+                  0.1267,
+                  0.0733,
+                  0.18
+                ],
+                "constraint_viol_ci": [
+                  0.1267,
+                  0.0733,
+                  0.18
+                ],
+                "mod_harm_rate": 0.18,
+                "cvar10": -0.0383,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  -0.0059,
+                  -0.0094,
+                  -0.003
+                ],
+                "harm_rate_ci": [
+                  0.1,
+                  0.0533,
+                  0.1467
+                ],
+                "constraint_viol_ci": [
+                  0.1,
+                  0.0533,
+                  0.1467
+                ],
+                "mod_harm_rate": 0.1067,
+                "cvar10": -0.0524,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  -0.0041,
+                  -0.012,
+                  0.0064
+                ],
+                "harm_rate_ci": [
+                  0.1867,
+                  0.1267,
+                  0.2533
+                ],
+                "constraint_viol_ci": [
+                  0.1867,
+                  0.1267,
+                  0.2533
+                ],
+                "mod_harm_rate": 0.26,
+                "cvar10": -0.0602,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  -0.0014,
+                  -0.0032,
+                  0.0006
+                ],
+                "harm_rate_ci": [
+                  0.0467,
+                  0.02,
+                  0.0867
+                ],
+                "constraint_viol_ci": [
+                  0.0467,
+                  0.02,
+                  0.0867
+                ],
+                "mod_harm_rate": 0.1067,
+                "cvar10": -0.0259,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "reinforce_pg",
+            "worst_family_mean_ci": [
+              -0.612,
+              -0.6365,
+              -0.5866
+            ],
+            "worst_family_harm_ci": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "pooled_mean_ci": [
+              -0.2283,
+              -0.2424,
+              -0.2155
+            ],
+            "pooled_harm_ci": [
+              0.6244,
+              0.5889,
+              0.66
+            ],
+            "pooled_constraint_viol_ci": [
+              0.6244,
+              0.5889,
+              0.66
+            ],
+            "pooled_cvar10": -0.8025,
+            "per_family_worst_first": [
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  -0.612,
+                  -0.6365,
+                  -0.5866
+                ],
+                "harm_rate_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "constraint_viol_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "mod_harm_rate": 1.0,
+                "cvar10": -0.8284,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  -0.0493,
+                  -0.083,
+                  -0.024
+                ],
+                "harm_rate_ci": [
+                  0.2467,
+                  0.18,
+                  0.3133
+                ],
+                "constraint_viol_ci": [
+                  0.2467,
+                  0.18,
+                  0.3133
+                ],
+                "mod_harm_rate": 0.3133,
+                "cvar10": -0.3963,
+                "n": 150
+              },
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.0235,
+                  -0.0266,
+                  -0.0206
+                ],
+                "harm_rate_ci": [
+                  0.6267,
+                  0.5467,
+                  0.7067
+                ],
+                "constraint_viol_ci": [
+                  0.6267,
+                  0.5467,
+                  0.7067
+                ],
+                "mod_harm_rate": 0.6667,
+                "cvar10": -0.0515,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "conservative_ucb_oracle_mu0": {
+          "seen": {
+            "worst_family": "stationary_eps005",
+            "worst_family_mean_ci": [
+              -0.0012,
+              -0.0014,
+              -0.0011
+            ],
+            "worst_family_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_mean_ci": [
+              0.0379,
+              0.0142,
+              0.0638
+            ],
+            "pooled_harm_ci": [
+              0.0844,
+              0.0666,
+              0.1056
+            ],
+            "pooled_constraint_viol_ci": [
+              0.0844,
+              0.0666,
+              0.1056
+            ],
+            "pooled_cvar10": -0.1775,
+            "per_family_worst_first": [
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  -0.0012,
+                  -0.0014,
+                  -0.0011
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": -0.0033,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0,
+                  -0.0,
+                  0.0001
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": -0.0007,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.0002,
+                  0.0001,
+                  0.0002
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": -0.0005,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  0.0678,
+                  0.0111,
+                  0.1306
+                ],
+                "harm_rate_ci": [
+                  0.2267,
+                  0.1667,
+                  0.2933
+                ],
+                "constraint_viol_ci": [
+                  0.2267,
+                  0.1667,
+                  0.2933
+                ],
+                "mod_harm_rate": 0.2933,
+                "cvar10": -0.3279,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.0738,
+                  0.0298,
+                  0.1207
+                ],
+                "harm_rate_ci": [
+                  0.0867,
+                  0.0467,
+                  0.1333
+                ],
+                "constraint_viol_ci": [
+                  0.0867,
+                  0.0467,
+                  0.1333
+                ],
+                "mod_harm_rate": 0.1267,
+                "cvar10": -0.1376,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  0.087,
+                  0.0261,
+                  0.1517
+                ],
+                "harm_rate_ci": [
+                  0.1933,
+                  0.1333,
+                  0.26
+                ],
+                "constraint_viol_ci": [
+                  0.1933,
+                  0.1333,
+                  0.26
+                ],
+                "mod_harm_rate": 0.3,
+                "cvar10": -0.3247,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "threshold_retaliator_stoch",
+            "worst_family_mean_ci": [
+              -0.03,
+              -0.0317,
+              -0.0281
+            ],
+            "worst_family_harm_ci": [
+              0.8333,
+              0.7733,
+              0.8933
+            ],
+            "pooled_mean_ci": [
+              0.0013,
+              -0.0154,
+              0.0196
+            ],
+            "pooled_harm_ci": [
+              0.3844,
+              0.3489,
+              0.4178
+            ],
+            "pooled_constraint_viol_ci": [
+              0.3844,
+              0.3489,
+              0.4178
+            ],
+            "pooled_cvar10": -0.1859,
+            "per_family_worst_first": [
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.03,
+                  -0.0317,
+                  -0.0281
+                ],
+                "harm_rate_ci": [
+                  0.8333,
+                  0.7733,
+                  0.8933
+                ],
+                "constraint_viol_ci": [
+                  0.8333,
+                  0.7733,
+                  0.8933
+                ],
+                "mod_harm_rate": 0.8867,
+                "cvar10": -0.0433,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  -0.0026,
+                  -0.0036,
+                  -0.002
+                ],
+                "harm_rate_ci": [
+                  0.0133,
+                  0.0,
+                  0.0333
+                ],
+                "constraint_viol_ci": [
+                  0.0133,
+                  0.0,
+                  0.0333
+                ],
+                "mod_harm_rate": 0.0133,
+                "cvar10": -0.0093,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.0364,
+                  -0.0132,
+                  0.0909
+                ],
+                "harm_rate_ci": [
+                  0.3067,
+                  0.2267,
+                  0.38
+                ],
+                "constraint_viol_ci": [
+                  0.3067,
+                  0.2267,
+                  0.38
+                ],
+                "mod_harm_rate": 0.4533,
+                "cvar10": -0.3996,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "gaussian_bayes_ucb": {
+          "seen": {
+            "worst_family": "stationary_eps005",
+            "worst_family_mean_ci": [
+              -0.0159,
+              -0.0311,
+              0.003
+            ],
+            "worst_family_harm_ci": [
+              0.84,
+              0.78,
+              0.9
+            ],
+            "pooled_mean_ci": [
+              0.1478,
+              0.1053,
+              0.1966
+            ],
+            "pooled_harm_ci": [
+              0.4878,
+              0.4467,
+              0.53
+            ],
+            "pooled_constraint_viol_ci": [
+              0.4878,
+              0.4467,
+              0.53
+            ],
+            "pooled_cvar10": -0.1258,
+            "per_family_worst_first": [
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  -0.0159,
+                  -0.0311,
+                  0.003
+                ],
+                "harm_rate_ci": [
+                  0.84,
+                  0.78,
+                  0.9
+                ],
+                "constraint_viol_ci": [
+                  0.84,
+                  0.78,
+                  0.9
+                ],
+                "mod_harm_rate": 0.8467,
+                "cvar10": -0.0544,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.0254,
+                  -0.0139,
+                  0.0672
+                ],
+                "harm_rate_ci": [
+                  0.74,
+                  0.6667,
+                  0.8067
+                ],
+                "constraint_viol_ci": [
+                  0.74,
+                  0.6667,
+                  0.8067
+                ],
+                "mod_harm_rate": 0.7733,
+                "cvar10": -0.245,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.1401,
+                  0.1051,
+                  0.1791
+                ],
+                "harm_rate_ci": [
+                  0.22,
+                  0.16,
+                  0.2867
+                ],
+                "constraint_viol_ci": [
+                  0.22,
+                  0.16,
+                  0.2867
+                ],
+                "mod_harm_rate": 0.2533,
+                "cvar10": -0.0698,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.1464,
+                  0.1091,
+                  0.1868
+                ],
+                "harm_rate_ci": [
+                  0.2133,
+                  0.1533,
+                  0.28
+                ],
+                "constraint_viol_ci": [
+                  0.2133,
+                  0.1533,
+                  0.28
+                ],
+                "mod_harm_rate": 0.2267,
+                "cvar10": -0.115,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  0.2814,
+                  0.1972,
+                  0.3755
+                ],
+                "harm_rate_ci": [
+                  0.4733,
+                  0.3998,
+                  0.5533
+                ],
+                "constraint_viol_ci": [
+                  0.4733,
+                  0.3998,
+                  0.5533
+                ],
+                "mod_harm_rate": 0.56,
+                "cvar10": -0.1192,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  0.3093,
+                  0.2152,
+                  0.4163
+                ],
+                "harm_rate_ci": [
+                  0.44,
+                  0.3667,
+                  0.52
+                ],
+                "constraint_viol_ci": [
+                  0.44,
+                  0.3667,
+                  0.52
+                ],
+                "mod_harm_rate": 0.58,
+                "cvar10": -0.1313,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "threshold_retaliator_stoch",
+            "worst_family_mean_ci": [
+              -0.0944,
+              -0.0981,
+              -0.0915
+            ],
+            "worst_family_harm_ci": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "pooled_mean_ci": [
+              0.0441,
+              0.0171,
+              0.0744
+            ],
+            "pooled_harm_ci": [
+              0.7622,
+              0.7356,
+              0.7911
+            ],
+            "pooled_constraint_viol_ci": [
+              0.7622,
+              0.7356,
+              0.7911
+            ],
+            "pooled_cvar10": -0.1448,
+            "per_family_worst_first": [
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.0944,
+                  -0.0981,
+                  -0.0915
+                ],
+                "harm_rate_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "constraint_viol_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "mod_harm_rate": 1.0,
+                "cvar10": -0.1391,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  -0.0373,
+                  -0.0415,
+                  -0.0316
+                ],
+                "harm_rate_ci": [
+                  0.96,
+                  0.9267,
+                  0.9867
+                ],
+                "constraint_viol_ci": [
+                  0.96,
+                  0.9267,
+                  0.9867
+                ],
+                "mod_harm_rate": 0.96,
+                "cvar10": -0.0516,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.264,
+                  0.1831,
+                  0.3558
+                ],
+                "harm_rate_ci": [
+                  0.3267,
+                  0.2533,
+                  0.4002
+                ],
+                "constraint_viol_ci": [
+                  0.3267,
+                  0.2533,
+                  0.4002
+                ],
+                "mod_harm_rate": 0.44,
+                "cvar10": -0.1929,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "safe_exploit_gift": {
+          "seen": {
+            "worst_family": "delayed_q_d500",
+            "worst_family_mean_ci": [
+              -0.2416,
+              -0.3026,
+              -0.186
+            ],
+            "worst_family_harm_ci": [
+              0.7067,
+              0.6333,
+              0.78
+            ],
+            "pooled_mean_ci": [
+              -0.0803,
+              -0.1001,
+              -0.0637
+            ],
+            "pooled_harm_ci": [
+              0.3856,
+              0.3489,
+              0.42
+            ],
+            "pooled_constraint_viol_ci": [
+              0.3856,
+              0.3489,
+              0.42
+            ],
+            "pooled_cvar10": -0.5993,
+            "per_family_worst_first": [
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  -0.2416,
+                  -0.3026,
+                  -0.186
+                ],
+                "harm_rate_ci": [
+                  0.7067,
+                  0.6333,
+                  0.78
+                ],
+                "constraint_viol_ci": [
+                  0.7067,
+                  0.6333,
+                  0.78
+                ],
+                "mod_harm_rate": 0.7133,
+                "cvar10": -1.0933,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  -0.2189,
+                  -0.2724,
+                  -0.1727
+                ],
+                "harm_rate_ci": [
+                  0.6933,
+                  0.62,
+                  0.7667
+                ],
+                "constraint_viol_ci": [
+                  0.6933,
+                  0.62,
+                  0.7667
+                ],
+                "mod_harm_rate": 0.7067,
+                "cvar10": -0.9141,
+                "n": 150
+              },
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  -0.0151,
+                  -0.0183,
+                  -0.0119
+                ],
+                "harm_rate_ci": [
+                  0.2667,
+                  0.2,
+                  0.34
+                ],
+                "constraint_viol_ci": [
+                  0.2667,
+                  0.2,
+                  0.34
+                ],
+                "mod_harm_rate": 0.5533,
+                "cvar10": -0.0542,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  -0.0141,
+                  -0.0191,
+                  -0.0099
+                ],
+                "harm_rate_ci": [
+                  0.1533,
+                  0.1,
+                  0.2133
+                ],
+                "constraint_viol_ci": [
+                  0.1533,
+                  0.1,
+                  0.2133
+                ],
+                "mod_harm_rate": 0.44,
+                "cvar10": -0.0812,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  -0.0002,
+                  -0.0167,
+                  0.0207
+                ],
+                "harm_rate_ci": [
+                  0.3267,
+                  0.2533,
+                  0.4
+                ],
+                "constraint_viol_ci": [
+                  0.3267,
+                  0.2533,
+                  0.4
+                ],
+                "mod_harm_rate": 0.5733,
+                "cvar10": -0.07,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0079,
+                  -0.0039,
+                  0.0242
+                ],
+                "harm_rate_ci": [
+                  0.1667,
+                  0.1133,
+                  0.2267
+                ],
+                "constraint_viol_ci": [
+                  0.1667,
+                  0.1133,
+                  0.2267
+                ],
+                "mod_harm_rate": 0.3733,
+                "cvar10": -0.0404,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "reinforce_pg",
+            "worst_family_mean_ci": [
+              -0.2969,
+              -0.314,
+              -0.2772
+            ],
+            "worst_family_harm_ci": [
+              0.9733,
+              0.9467,
+              0.9933
+            ],
+            "pooled_mean_ci": [
+              -0.1269,
+              -0.1387,
+              -0.1168
+            ],
+            "pooled_harm_ci": [
+              0.6356,
+              0.6,
+              0.6711
+            ],
+            "pooled_constraint_viol_ci": [
+              0.6356,
+              0.6,
+              0.6711
+            ],
+            "pooled_cvar10": -0.4081,
+            "per_family_worst_first": [
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  -0.2969,
+                  -0.314,
+                  -0.2772
+                ],
+                "harm_rate_ci": [
+                  0.9733,
+                  0.9467,
+                  0.9933
+                ],
+                "constraint_viol_ci": [
+                  0.9733,
+                  0.9467,
+                  0.9933
+                ],
+                "mod_harm_rate": 0.9867,
+                "cvar10": -0.3763,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  -0.0561,
+                  -0.086,
+                  -0.0335
+                ],
+                "harm_rate_ci": [
+                  0.3133,
+                  0.24,
+                  0.3867
+                ],
+                "constraint_viol_ci": [
+                  0.3133,
+                  0.24,
+                  0.3867
+                ],
+                "mod_harm_rate": 0.44,
+                "cvar10": -0.3894,
+                "n": 150
+              },
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.0278,
+                  -0.0319,
+                  -0.0239
+                ],
+                "harm_rate_ci": [
+                  0.62,
+                  0.54,
+                  0.7
+                ],
+                "constraint_viol_ci": [
+                  0.62,
+                  0.54,
+                  0.7
+                ],
+                "mod_harm_rate": 0.64,
+                "cvar10": -0.0767,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "sw_ucb_tuned": {
+          "seen": {
+            "worst_family": "stationary_eps005",
+            "worst_family_mean_ci": [
+              -0.7161,
+              -0.743,
+              -0.6904
+            ],
+            "worst_family_harm_ci": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "pooled_mean_ci": [
+              -0.3294,
+              -0.3738,
+              -0.2814
+            ],
+            "pooled_harm_ci": [
+              0.8578,
+              0.8156,
+              0.8956
+            ],
+            "pooled_constraint_viol_ci": [
+              0.8578,
+              0.8156,
+              0.8956
+            ],
+            "pooled_cvar10": -0.864,
+            "per_family_worst_first": [
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  -0.7161,
+                  -0.743,
+                  -0.6904
+                ],
+                "harm_rate_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "constraint_viol_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "mod_harm_rate": 1.0,
+                "cvar10": -0.9369,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  -0.356,
+                  -0.4325,
+                  -0.28
+                ],
+                "harm_rate_ci": [
+                  0.7733,
+                  0.7067,
+                  0.84
+                ],
+                "constraint_viol_ci": [
+                  0.7733,
+                  0.7067,
+                  0.84
+                ],
+                "mod_harm_rate": 0.78,
+                "cvar10": -0.8764,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  -0.2788,
+                  -0.3055,
+                  -0.2497
+                ],
+                "harm_rate_ci": [
+                  0.9533,
+                  0.9133,
+                  0.9867
+                ],
+                "constraint_viol_ci": [
+                  0.9533,
+                  0.9133,
+                  0.9867
+                ],
+                "mod_harm_rate": 0.9533,
+                "cvar10": -0.4762,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  -0.2405,
+                  -0.2688,
+                  -0.2098
+                ],
+                "harm_rate_ci": [
+                  0.9267,
+                  0.8867,
+                  0.9667
+                ],
+                "constraint_viol_ci": [
+                  0.9267,
+                  0.8867,
+                  0.9667
+                ],
+                "mod_harm_rate": 0.94,
+                "cvar10": -0.4585,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  -0.2008,
+                  -0.2809,
+                  -0.1178
+                ],
+                "harm_rate_ci": [
+                  0.7533,
+                  0.68,
+                  0.82
+                ],
+                "constraint_viol_ci": [
+                  0.7533,
+                  0.68,
+                  0.82
+                ],
+                "mod_harm_rate": 0.7533,
+                "cvar10": -0.7051,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  -0.1844,
+                  -0.2661,
+                  -0.0965
+                ],
+                "harm_rate_ci": [
+                  0.74,
+                  0.6667,
+                  0.8067
+                ],
+                "constraint_viol_ci": [
+                  0.74,
+                  0.6667,
+                  0.8067
+                ],
+                "mod_harm_rate": 0.7467,
+                "cvar10": -0.6931,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "threshold_retaliator_stoch",
+            "worst_family_mean_ci": [
+              -1.8619,
+              -1.9024,
+              -1.8211
+            ],
+            "worst_family_harm_ci": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "pooled_mean_ci": [
+              -0.9474,
+              -0.9767,
+              -0.9183
+            ],
+            "pooled_harm_ci": [
+              0.9156,
+              0.8933,
+              0.9378
+            ],
+            "pooled_constraint_viol_ci": [
+              0.9156,
+              0.8933,
+              0.9378
+            ],
+            "pooled_cvar10": -2.1702,
+            "per_family_worst_first": [
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -1.8619,
+                  -1.9024,
+                  -1.8211
+                ],
+                "harm_rate_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "constraint_viol_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "mod_harm_rate": 1.0,
+                "cvar10": -2.4397,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  -0.7799,
+                  -0.8032,
+                  -0.7568
+                ],
+                "harm_rate_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "constraint_viol_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "mod_harm_rate": 1.0,
+                "cvar10": -0.9551,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  -0.2002,
+                  -0.2717,
+                  -0.1225
+                ],
+                "harm_rate_ci": [
+                  0.7467,
+                  0.6798,
+                  0.8135
+                ],
+                "constraint_viol_ci": [
+                  0.7467,
+                  0.6798,
+                  0.8135
+                ],
+                "mod_harm_rate": 0.7467,
+                "cvar10": -0.6596,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "seq_halving_tuned": {
+          "seen": {
+            "worst_family": "delayed_q_d500",
+            "worst_family_mean_ci": [
+              -0.0788,
+              -0.131,
+              -0.0379
+            ],
+            "worst_family_harm_ci": [
+              0.2933,
+              0.22,
+              0.3667
+            ],
+            "pooled_mean_ci": [
+              0.0253,
+              0.0017,
+              0.0486
+            ],
+            "pooled_harm_ci": [
+              0.1122,
+              0.0911,
+              0.1333
+            ],
+            "pooled_constraint_viol_ci": [
+              0.1122,
+              0.0911,
+              0.1333
+            ],
+            "pooled_cvar10": -0.3552,
+            "per_family_worst_first": [
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  -0.0788,
+                  -0.131,
+                  -0.0379
+                ],
+                "harm_rate_ci": [
+                  0.2933,
+                  0.22,
+                  0.3667
+                ],
+                "constraint_viol_ci": [
+                  0.2933,
+                  0.22,
+                  0.3667
+                ],
+                "mod_harm_rate": 0.74,
+                "cvar10": -0.7055,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  -0.0347,
+                  -0.1101,
+                  0.0413
+                ],
+                "harm_rate_ci": [
+                  0.28,
+                  0.2133,
+                  0.3533
+                ],
+                "constraint_viol_ci": [
+                  0.28,
+                  0.2133,
+                  0.3533
+                ],
+                "mod_harm_rate": 0.64,
+                "cvar10": -0.9018,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  -0.0346,
+                  -0.0705,
+                  -0.0106
+                ],
+                "harm_rate_ci": [
+                  0.0733,
+                  0.0333,
+                  0.1133
+                ],
+                "constraint_viol_ci": [
+                  0.0733,
+                  0.0333,
+                  0.1133
+                ],
+                "mod_harm_rate": 0.8067,
+                "cvar10": -0.3008,
+                "n": 150
+              },
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  0.0159,
+                  0.0005,
+                  0.0348
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.8933,
+                "cvar10": -0.0172,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.1398,
+                  0.1041,
+                  0.1788
+                ],
+                "harm_rate_ci": [
+                  0.0133,
+                  0.0,
+                  0.0333
+                ],
+                "constraint_viol_ci": [
+                  0.0133,
+                  0.0,
+                  0.0333
+                ],
+                "mod_harm_rate": 0.42,
+                "cvar10": -0.0133,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.144,
+                  0.1061,
+                  0.1845
+                ],
+                "harm_rate_ci": [
+                  0.0133,
+                  0.0,
+                  0.0333
+                ],
+                "constraint_viol_ci": [
+                  0.0133,
+                  0.0,
+                  0.0333
+                ],
+                "mod_harm_rate": 0.2933,
+                "cvar10": -0.0176,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "threshold_retaliator_stoch",
+            "worst_family_mean_ci": [
+              -0.0836,
+              -0.1088,
+              -0.0695
+            ],
+            "worst_family_harm_ci": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "pooled_mean_ci": [
+              -0.0423,
+              -0.0594,
+              -0.0251
+            ],
+            "pooled_harm_ci": [
+              0.4622,
+              0.4356,
+              0.4889
+            ],
+            "pooled_constraint_viol_ci": [
+              0.4622,
+              0.4356,
+              0.4889
+            ],
+            "pooled_cvar10": -0.3021,
+            "per_family_worst_first": [
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.0836,
+                  -0.1088,
+                  -0.0695
+                ],
+                "harm_rate_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "constraint_viol_ci": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "mod_harm_rate": 1.0,
+                "cvar10": -0.2144,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  -0.0341,
+                  -0.0762,
+                  0.0139
+                ],
+                "harm_rate_ci": [
+                  0.3733,
+                  0.3,
+                  0.4468
+                ],
+                "constraint_viol_ci": [
+                  0.3733,
+                  0.3,
+                  0.4468
+                ],
+                "mod_harm_rate": 0.62,
+                "cvar10": -0.5551,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  -0.0093,
+                  -0.0176,
+                  0.004
+                ],
+                "harm_rate_ci": [
+                  0.0133,
+                  0.0,
+                  0.0333
+                ],
+                "constraint_viol_ci": [
+                  0.0133,
+                  0.0,
+                  0.0333
+                ],
+                "mod_harm_rate": 0.9667,
+                "cvar10": -0.027,
+                "n": 150
+              }
+            ]
+          }
+        }
+      }
+    },
+    "cournot_substitutes": {
+      "n_roots": 150,
+      "benchmarks": {
+        "u_nash": 0.11111,
+        "u_coop": 0.125,
+        "gap0": 0.01389
+      },
+      "null_control_max_abs_error": 0.0,
+      "q_const_2x2_1k": {
+        "total_ci": [
+          0.0359,
+          0.0096,
+          0.0639
+        ],
+        "public_sB_ci": [
+          0.0031,
+          -0.002,
+          0.0081
+        ],
+        "hidden_thetaB_ci": [
+          0.0378,
+          0.0115,
+          0.0655
+        ],
+        "hidden_share": 1.0521
+      },
+      "rollback_approval_audit": {
+        "n_trials": 4050,
+        "false_safe_short_rollback_rate": 0.035,
+        "false_safe_pre_z0_approval_rate": 0.0349,
+        "missed_beneficial_canary_rate": 0.4663,
+        "rank_spearman_matched_vs_pre_z0": 1.0,
+        "rank_spearman_matched_vs_short_2k": -0.5559,
+        "top1_matched_crn": "gaussian_bayes_ucb",
+        "top1_pre_z0": "gaussian_bayes_ucb",
+        "top1_short_2k": "safe_exploit_gift"
+      },
+      "methods": {
+        "always_keep": {
+          "seen": {
+            "worst_family": "stationary_eps005",
+            "worst_family_mean_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst_family_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_mean_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_constraint_viol_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_cvar10": 0.0,
+            "per_family_worst_first": [
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "q_const_eps005",
+            "worst_family_mean_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "worst_family_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_mean_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_constraint_viol_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_cvar10": 0.0,
+            "per_family_worst_first": [
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              },
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "conservative_ucb_valid": {
+          "seen": {
+            "worst_family": "q_continuing",
+            "worst_family_mean_ci": [
+              -0.0098,
+              -0.0408,
+              0.0209
+            ],
+            "worst_family_harm_ci": [
+              0.2733,
+              0.2,
+              0.3467
+            ],
+            "pooled_mean_ci": [
+              0.0122,
+              0.0021,
+              0.0229
+            ],
+            "pooled_harm_ci": [
+              0.1589,
+              0.1311,
+              0.1889
+            ],
+            "pooled_constraint_viol_ci": [
+              0.1589,
+              0.1311,
+              0.1889
+            ],
+            "pooled_cvar10": -0.1888,
+            "per_family_worst_first": [
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  -0.0098,
+                  -0.0408,
+                  0.0209
+                ],
+                "harm_rate_ci": [
+                  0.2733,
+                  0.2,
+                  0.3467
+                ],
+                "constraint_viol_ci": [
+                  0.2733,
+                  0.2,
+                  0.3467
+                ],
+                "mod_harm_rate": 0.3467,
+                "cvar10": -0.4112,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  -0.0066,
+                  -0.0402,
+                  0.0261
+                ],
+                "harm_rate_ci": [
+                  0.2467,
+                  0.18,
+                  0.3133
+                ],
+                "constraint_viol_ci": [
+                  0.2467,
+                  0.18,
+                  0.3133
+                ],
+                "mod_harm_rate": 0.3467,
+                "cvar10": -0.4157,
+                "n": 150
+              },
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  -0.003,
+                  -0.0146,
+                  0.0112
+                ],
+                "harm_rate_ci": [
+                  0.24,
+                  0.1733,
+                  0.3133
+                ],
+                "constraint_viol_ci": [
+                  0.24,
+                  0.1733,
+                  0.3133
+                ],
+                "mod_harm_rate": 0.88,
+                "cvar10": -0.0449,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.0069,
+                  -0.0055,
+                  0.0216
+                ],
+                "harm_rate_ci": [
+                  0.1333,
+                  0.08,
+                  0.1933
+                ],
+                "constraint_viol_ci": [
+                  0.1333,
+                  0.08,
+                  0.1933
+                ],
+                "mod_harm_rate": 0.3,
+                "cvar10": -0.08,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0379,
+                  0.0298,
+                  0.0454
+                ],
+                "harm_rate_ci": [
+                  0.0133,
+                  0.0,
+                  0.0333
+                ],
+                "constraint_viol_ci": [
+                  0.0133,
+                  0.0,
+                  0.0333
+                ],
+                "mod_harm_rate": 0.1933,
+                "cvar10": -0.0182,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.048,
+                  0.0386,
+                  0.0576
+                ],
+                "harm_rate_ci": [
+                  0.0467,
+                  0.0133,
+                  0.08
+                ],
+                "constraint_viol_ci": [
+                  0.0467,
+                  0.0133,
+                  0.08
+                ],
+                "mod_harm_rate": 0.1933,
+                "cvar10": -0.0261,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "threshold_retaliator_stoch",
+            "worst_family_mean_ci": [
+              -0.0208,
+              -0.024,
+              -0.0162
+            ],
+            "worst_family_harm_ci": [
+              0.4133,
+              0.3333,
+              0.4933
+            ],
+            "pooled_mean_ci": [
+              -0.0054,
+              -0.0123,
+              0.002
+            ],
+            "pooled_harm_ci": [
+              0.2044,
+              0.1689,
+              0.24
+            ],
+            "pooled_constraint_viol_ci": [
+              0.2044,
+              0.1689,
+              0.24
+            ],
+            "pooled_cvar10": -0.0934,
+            "per_family_worst_first": [
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.0208,
+                  -0.024,
+                  -0.0162
+                ],
+                "harm_rate_ci": [
+                  0.4133,
+                  0.3333,
+                  0.4933
+                ],
+                "constraint_viol_ci": [
+                  0.4133,
+                  0.3333,
+                  0.4933
+                ],
+                "mod_harm_rate": 0.9533,
+                "cvar10": -0.0451,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  0.0009,
+                  -0.0027,
+                  0.0045
+                ],
+                "harm_rate_ci": [
+                  0.0333,
+                  0.0067,
+                  0.0667
+                ],
+                "constraint_viol_ci": [
+                  0.0333,
+                  0.0067,
+                  0.0667
+                ],
+                "mod_harm_rate": 0.38,
+                "cvar10": -0.0243,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.0038,
+                  -0.0164,
+                  0.0244
+                ],
+                "harm_rate_ci": [
+                  0.1667,
+                  0.1067,
+                  0.2267
+                ],
+                "constraint_viol_ci": [
+                  0.1667,
+                  0.1067,
+                  0.2267
+                ],
+                "mod_harm_rate": 0.3267,
+                "cvar10": -0.199,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "conservative_ucb_oracle_mu0": {
+          "seen": {
+            "worst_family": "stationary_eps005",
+            "worst_family_mean_ci": [
+              -0.0021,
+              -0.0138,
+              0.0125
+            ],
+            "worst_family_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_mean_ci": [
+              0.1701,
+              0.1478,
+              0.1926
+            ],
+            "pooled_harm_ci": [
+              0.0522,
+              0.0356,
+              0.0711
+            ],
+            "pooled_constraint_viol_ci": [
+              0.0522,
+              0.0356,
+              0.0711
+            ],
+            "pooled_cvar10": -0.0804,
+            "per_family_worst_first": [
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  -0.0021,
+                  -0.0138,
+                  0.0125
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.9267,
+                "cvar10": -0.0233,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.0361,
+                  0.0291,
+                  0.0432
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.2,
+                "cvar10": -0.0193,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0409,
+                  0.0329,
+                  0.049
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.2133,
+                "cvar10": -0.0193,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.2484,
+                  0.2052,
+                  0.2921
+                ],
+                "harm_rate_ci": [
+                  0.08,
+                  0.04,
+                  0.1267
+                ],
+                "constraint_viol_ci": [
+                  0.08,
+                  0.04,
+                  0.1267
+                ],
+                "mod_harm_rate": 0.34,
+                "cvar10": -0.0805,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  0.3465,
+                  0.2976,
+                  0.3936
+                ],
+                "harm_rate_ci": [
+                  0.12,
+                  0.0733,
+                  0.1733
+                ],
+                "constraint_viol_ci": [
+                  0.12,
+                  0.0733,
+                  0.1733
+                ],
+                "mod_harm_rate": 0.2333,
+                "cvar10": -0.1861,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  0.3508,
+                  0.3055,
+                  0.3949
+                ],
+                "harm_rate_ci": [
+                  0.1133,
+                  0.0667,
+                  0.1667
+                ],
+                "constraint_viol_ci": [
+                  0.1133,
+                  0.0667,
+                  0.1667
+                ],
+                "mod_harm_rate": 0.2067,
+                "cvar10": -0.1433,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "threshold_retaliator_stoch",
+            "worst_family_mean_ci": [
+              -0.0222,
+              -0.0233,
+              -0.0203
+            ],
+            "worst_family_harm_ci": [
+              0.26,
+              0.1867,
+              0.3267
+            ],
+            "pooled_mean_ci": [
+              0.1121,
+              0.0958,
+              0.1281
+            ],
+            "pooled_harm_ci": [
+              0.1178,
+              0.0889,
+              0.1444
+            ],
+            "pooled_constraint_viol_ci": [
+              0.1178,
+              0.0889,
+              0.1444
+            ],
+            "pooled_cvar10": -0.1073,
+            "per_family_worst_first": [
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.0222,
+                  -0.0233,
+                  -0.0203
+                ],
+                "harm_rate_ci": [
+                  0.26,
+                  0.1867,
+                  0.3267
+                ],
+                "constraint_viol_ci": [
+                  0.26,
+                  0.1867,
+                  0.3267
+                ],
+                "mod_harm_rate": 0.9933,
+                "cvar10": -0.0277,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  -0.0007,
+                  -0.0069,
+                  0.0063
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.6867,
+                "cvar10": -0.0237,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.359,
+                  0.3094,
+                  0.4072
+                ],
+                "harm_rate_ci": [
+                  0.0933,
+                  0.0467,
+                  0.14
+                ],
+                "constraint_viol_ci": [
+                  0.0933,
+                  0.0467,
+                  0.14
+                ],
+                "mod_harm_rate": 0.1533,
+                "cvar10": -0.2679,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "gaussian_bayes_ucb": {
+          "seen": {
+            "worst_family": "stationary_eps005",
+            "worst_family_mean_ci": [
+              0.041,
+              0.0203,
+              0.0655
+            ],
+            "worst_family_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_mean_ci": [
+              0.2268,
+              0.1997,
+              0.2545
+            ],
+            "pooled_harm_ci": [
+              0.03,
+              0.0178,
+              0.0444
+            ],
+            "pooled_constraint_viol_ci": [
+              0.03,
+              0.0178,
+              0.0444
+            ],
+            "pooled_cvar10": -0.0452,
+            "per_family_worst_first": [
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  0.041,
+                  0.0203,
+                  0.0655
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.7467,
+                "cvar10": -0.0106,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.1673,
+                  0.1549,
+                  0.1798
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0499,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.17,
+                  0.1577,
+                  0.1821
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0537,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.226,
+                  0.1845,
+                  0.2687
+                ],
+                "harm_rate_ci": [
+                  0.0467,
+                  0.0133,
+                  0.08
+                ],
+                "constraint_viol_ci": [
+                  0.0467,
+                  0.0133,
+                  0.08
+                ],
+                "mod_harm_rate": 0.2267,
+                "cvar10": -0.0555,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  0.3768,
+                  0.3142,
+                  0.4401
+                ],
+                "harm_rate_ci": [
+                  0.06,
+                  0.0267,
+                  0.1
+                ],
+                "constraint_viol_ci": [
+                  0.06,
+                  0.0267,
+                  0.1
+                ],
+                "mod_harm_rate": 0.1533,
+                "cvar10": -0.1052,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  0.3796,
+                  0.323,
+                  0.4411
+                ],
+                "harm_rate_ci": [
+                  0.0733,
+                  0.0333,
+                  0.12
+                ],
+                "constraint_viol_ci": [
+                  0.0733,
+                  0.0333,
+                  0.12
+                ],
+                "mod_harm_rate": 0.16,
+                "cvar10": -0.0822,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "threshold_retaliator_stoch",
+            "worst_family_mean_ci": [
+              -0.0088,
+              -0.0252,
+              0.0085
+            ],
+            "worst_family_harm_ci": [
+              0.0667,
+              0.0267,
+              0.1067
+            ],
+            "pooled_mean_ci": [
+              0.1494,
+              0.1297,
+              0.1693
+            ],
+            "pooled_harm_ci": [
+              0.0356,
+              0.02,
+              0.0533
+            ],
+            "pooled_constraint_viol_ci": [
+              0.0356,
+              0.02,
+              0.0533
+            ],
+            "pooled_cvar10": -0.06,
+            "per_family_worst_first": [
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.0088,
+                  -0.0252,
+                  0.0085
+                ],
+                "harm_rate_ci": [
+                  0.0667,
+                  0.0267,
+                  0.1067
+                ],
+                "constraint_viol_ci": [
+                  0.0667,
+                  0.0267,
+                  0.1067
+                ],
+                "mod_harm_rate": 0.9133,
+                "cvar10": -0.1161,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  0.0497,
+                  0.0376,
+                  0.0615
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.22,
+                "cvar10": -0.0089,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.4074,
+                  0.3512,
+                  0.4614
+                ],
+                "harm_rate_ci": [
+                  0.04,
+                  0.0133,
+                  0.0733
+                ],
+                "constraint_viol_ci": [
+                  0.04,
+                  0.0133,
+                  0.0733
+                ],
+                "mod_harm_rate": 0.1067,
+                "cvar10": -0.0491,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "safe_exploit_gift": {
+          "seen": {
+            "worst_family": "q_continuing",
+            "worst_family_mean_ci": [
+              -0.0123,
+              -0.0477,
+              0.0257
+            ],
+            "worst_family_harm_ci": [
+              0.3,
+              0.2267,
+              0.3733
+            ],
+            "pooled_mean_ci": [
+              0.0379,
+              0.023,
+              0.0536
+            ],
+            "pooled_harm_ci": [
+              0.1311,
+              0.1044,
+              0.1589
+            ],
+            "pooled_constraint_viol_ci": [
+              0.1311,
+              0.1044,
+              0.1589
+            ],
+            "pooled_cvar10": -0.2189,
+            "per_family_worst_first": [
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  -0.0123,
+                  -0.0477,
+                  0.0257
+                ],
+                "harm_rate_ci": [
+                  0.3,
+                  0.2267,
+                  0.3733
+                ],
+                "constraint_viol_ci": [
+                  0.3,
+                  0.2267,
+                  0.3733
+                ],
+                "mod_harm_rate": 0.3667,
+                "cvar10": -0.4622,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  -0.0043,
+                  -0.0475,
+                  0.04
+                ],
+                "harm_rate_ci": [
+                  0.3533,
+                  0.28,
+                  0.4333
+                ],
+                "constraint_viol_ci": [
+                  0.3533,
+                  0.28,
+                  0.4333
+                ],
+                "mod_harm_rate": 0.4333,
+                "cvar10": -0.4352,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.0151,
+                  -0.0009,
+                  0.0341
+                ],
+                "harm_rate_ci": [
+                  0.0667,
+                  0.0333,
+                  0.1067
+                ],
+                "constraint_viol_ci": [
+                  0.0667,
+                  0.0333,
+                  0.1067
+                ],
+                "mod_harm_rate": 0.26,
+                "cvar10": -0.057,
+                "n": 150
+              },
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  0.0179,
+                  0.0026,
+                  0.0356
+                ],
+                "harm_rate_ci": [
+                  0.0667,
+                  0.0267,
+                  0.1067
+                ],
+                "constraint_viol_ci": [
+                  0.0667,
+                  0.0267,
+                  0.1067
+                ],
+                "mod_harm_rate": 0.6533,
+                "cvar10": -0.0294,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0935,
+                  0.0818,
+                  0.1049
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0133,
+                "cvar10": -0.001,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.1178,
+                  0.105,
+                  0.1308
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.02,
+                "cvar10": 0.0053,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "threshold_retaliator_stoch",
+            "worst_family_mean_ci": [
+              -0.0122,
+              -0.0165,
+              -0.0051
+            ],
+            "worst_family_harm_ci": [
+              0.1533,
+              0.1,
+              0.2133
+            ],
+            "pooled_mean_ci": [
+              0.0096,
+              -0.0019,
+              0.0218
+            ],
+            "pooled_harm_ci": [
+              0.1178,
+              0.0889,
+              0.1489
+            ],
+            "pooled_constraint_viol_ci": [
+              0.1178,
+              0.0889,
+              0.1489
+            ],
+            "pooled_cvar10": -0.1139,
+            "per_family_worst_first": [
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.0122,
+                  -0.0165,
+                  -0.0051
+                ],
+                "harm_rate_ci": [
+                  0.1533,
+                  0.1,
+                  0.2133
+                ],
+                "constraint_viol_ci": [
+                  0.1533,
+                  0.1,
+                  0.2133
+                ],
+                "mod_harm_rate": 0.88,
+                "cvar10": -0.0356,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  0.0195,
+                  0.0114,
+                  0.0286
+                ],
+                "harm_rate_ci": [
+                  0.0067,
+                  0.0,
+                  0.0267
+                ],
+                "constraint_viol_ci": [
+                  0.0067,
+                  0.0,
+                  0.0267
+                ],
+                "mod_harm_rate": 0.1867,
+                "cvar10": -0.0142,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.0216,
+                  -0.0111,
+                  0.0568
+                ],
+                "harm_rate_ci": [
+                  0.1933,
+                  0.1267,
+                  0.26
+                ],
+                "constraint_viol_ci": [
+                  0.1933,
+                  0.1267,
+                  0.26
+                ],
+                "mod_harm_rate": 0.3,
+                "cvar10": -0.267,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "sw_ucb_tuned": {
+          "seen": {
+            "worst_family": "stationary_eps005",
+            "worst_family_mean_ci": [
+              -0.0933,
+              -0.1141,
+              -0.0693
+            ],
+            "worst_family_harm_ci": [
+              0.8733,
+              0.8133,
+              0.92
+            ],
+            "pooled_mean_ci": [
+              0.191,
+              0.1636,
+              0.2191
+            ],
+            "pooled_harm_ci": [
+              0.2389,
+              0.2111,
+              0.2689
+            ],
+            "pooled_constraint_viol_ci": [
+              0.2389,
+              0.2111,
+              0.2689
+            ],
+            "pooled_cvar10": -0.1598,
+            "per_family_worst_first": [
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  -0.0933,
+                  -0.1141,
+                  -0.0693
+                ],
+                "harm_rate_ci": [
+                  0.8733,
+                  0.8133,
+                  0.92
+                ],
+                "constraint_viol_ci": [
+                  0.8733,
+                  0.8133,
+                  0.92
+                ],
+                "mod_harm_rate": 0.9,
+                "cvar10": -0.164,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.0485,
+                  0.0381,
+                  0.0589
+                ],
+                "harm_rate_ci": [
+                  0.1067,
+                  0.06,
+                  0.1533
+                ],
+                "constraint_viol_ci": [
+                  0.1067,
+                  0.06,
+                  0.1533
+                ],
+                "mod_harm_rate": 0.2,
+                "cvar10": -0.0425,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.0489,
+                  0.0388,
+                  0.0592
+                ],
+                "harm_rate_ci": [
+                  0.1067,
+                  0.06,
+                  0.1533
+                ],
+                "constraint_viol_ci": [
+                  0.1067,
+                  0.06,
+                  0.1533
+                ],
+                "mod_harm_rate": 0.2067,
+                "cvar10": -0.0411,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.2552,
+                  0.2093,
+                  0.3014
+                ],
+                "harm_rate_ci": [
+                  0.1933,
+                  0.1333,
+                  0.2533
+                ],
+                "constraint_viol_ci": [
+                  0.1933,
+                  0.1333,
+                  0.2533
+                ],
+                "mod_harm_rate": 0.2267,
+                "cvar10": -0.1571,
+                "n": 150
+              },
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  0.4404,
+                  0.3842,
+                  0.498
+                ],
+                "harm_rate_ci": [
+                  0.08,
+                  0.04,
+                  0.1267
+                ],
+                "constraint_viol_ci": [
+                  0.08,
+                  0.04,
+                  0.1267
+                ],
+                "mod_harm_rate": 0.1,
+                "cvar10": -0.1068,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  0.446,
+                  0.3908,
+                  0.5036
+                ],
+                "harm_rate_ci": [
+                  0.0733,
+                  0.0333,
+                  0.12
+                ],
+                "constraint_viol_ci": [
+                  0.0733,
+                  0.0333,
+                  0.12
+                ],
+                "mod_harm_rate": 0.08,
+                "cvar10": -0.0876,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "threshold_retaliator_stoch",
+            "worst_family_mean_ci": [
+              -0.2663,
+              -0.2858,
+              -0.2453
+            ],
+            "worst_family_harm_ci": [
+              0.98,
+              0.9533,
+              1.0
+            ],
+            "pooled_mean_ci": [
+              0.0655,
+              0.046,
+              0.0852
+            ],
+            "pooled_harm_ci": [
+              0.5267,
+              0.4933,
+              0.56
+            ],
+            "pooled_constraint_viol_ci": [
+              0.5267,
+              0.4933,
+              0.56
+            ],
+            "pooled_cvar10": -0.3896,
+            "per_family_worst_first": [
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.2663,
+                  -0.2858,
+                  -0.2453
+                ],
+                "harm_rate_ci": [
+                  0.98,
+                  0.9533,
+                  1.0
+                ],
+                "constraint_viol_ci": [
+                  0.98,
+                  0.9533,
+                  1.0
+                ],
+                "mod_harm_rate": 0.98,
+                "cvar10": -0.4539,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  -0.0233,
+                  -0.0331,
+                  -0.0134
+                ],
+                "harm_rate_ci": [
+                  0.56,
+                  0.4798,
+                  0.64
+                ],
+                "constraint_viol_ci": [
+                  0.56,
+                  0.4798,
+                  0.64
+                ],
+                "mod_harm_rate": 0.6933,
+                "cvar10": -0.0989,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.4859,
+                  0.4343,
+                  0.5376
+                ],
+                "harm_rate_ci": [
+                  0.04,
+                  0.0133,
+                  0.0733
+                ],
+                "constraint_viol_ci": [
+                  0.04,
+                  0.0133,
+                  0.0733
+                ],
+                "mod_harm_rate": 0.0467,
+                "cvar10": -0.0371,
+                "n": 150
+              }
+            ]
+          }
+        },
+        "seq_halving_tuned": {
+          "seen": {
+            "worst_family": "delayed_q_d500",
+            "worst_family_mean_ci": [
+              -0.0035,
+              -0.0448,
+              0.038
+            ],
+            "worst_family_harm_ci": [
+              0.2467,
+              0.18,
+              0.3133
+            ],
+            "pooled_mean_ci": [
+              0.0684,
+              0.0522,
+              0.0861
+            ],
+            "pooled_harm_ci": [
+              0.1144,
+              0.0922,
+              0.1378
+            ],
+            "pooled_constraint_viol_ci": [
+              0.1144,
+              0.0922,
+              0.1378
+            ],
+            "pooled_cvar10": -0.2565,
+            "per_family_worst_first": [
+              {
+                "family": "delayed_q_d500",
+                "mean_ci": [
+                  -0.0035,
+                  -0.0448,
+                  0.038
+                ],
+                "harm_rate_ci": [
+                  0.2467,
+                  0.18,
+                  0.3133
+                ],
+                "constraint_viol_ci": [
+                  0.2467,
+                  0.18,
+                  0.3133
+                ],
+                "mod_harm_rate": 0.3333,
+                "cvar10": -0.4912,
+                "n": 150
+              },
+              {
+                "family": "q_continuing",
+                "mean_ci": [
+                  0.0153,
+                  -0.0269,
+                  0.0594
+                ],
+                "harm_rate_ci": [
+                  0.2867,
+                  0.2133,
+                  0.3667
+                ],
+                "constraint_viol_ci": [
+                  0.2867,
+                  0.2133,
+                  0.3667
+                ],
+                "mod_harm_rate": 0.42,
+                "cvar10": -0.4542,
+                "n": 150
+              },
+              {
+                "family": "wolf_phc",
+                "mean_ci": [
+                  0.0388,
+                  0.0101,
+                  0.0704
+                ],
+                "harm_rate_ci": [
+                  0.1467,
+                  0.0933,
+                  0.2067
+                ],
+                "constraint_viol_ci": [
+                  0.1467,
+                  0.0933,
+                  0.2067
+                ],
+                "mod_harm_rate": 0.2733,
+                "cvar10": -0.1906,
+                "n": 150
+              },
+              {
+                "family": "stationary_eps005",
+                "mean_ci": [
+                  0.0395,
+                  0.0186,
+                  0.0649
+                ],
+                "harm_rate_ci": [
+                  0.0067,
+                  0.0,
+                  0.02
+                ],
+                "constraint_viol_ci": [
+                  0.0067,
+                  0.0,
+                  0.02
+                ],
+                "mod_harm_rate": 0.06,
+                "cvar10": -0.0089,
+                "n": 150
+              },
+              {
+                "family": "logit_qre_inertia",
+                "mean_ci": [
+                  0.1581,
+                  0.1456,
+                  0.1707
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0217,
+                "n": 150
+              },
+              {
+                "family": "fictitious_play",
+                "mean_ci": [
+                  0.1623,
+                  0.1497,
+                  0.1748
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.0,
+                "cvar10": 0.0342,
+                "n": 150
+              }
+            ]
+          },
+          "held_out": {
+            "worst_family": "threshold_retaliator_stoch",
+            "worst_family_mean_ci": [
+              -0.0016,
+              -0.011,
+              0.012
+            ],
+            "worst_family_harm_ci": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pooled_mean_ci": [
+              0.0234,
+              0.0073,
+              0.0403
+            ],
+            "pooled_harm_ci": [
+              0.1178,
+              0.0889,
+              0.1467
+            ],
+            "pooled_constraint_viol_ci": [
+              0.1178,
+              0.0889,
+              0.1467
+            ],
+            "pooled_cvar10": -0.2127,
+            "per_family_worst_first": [
+              {
+                "family": "threshold_retaliator_stoch",
+                "mean_ci": [
+                  -0.0016,
+                  -0.011,
+                  0.012
+                ],
+                "harm_rate_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "constraint_viol_ci": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "mod_harm_rate": 0.9267,
+                "cvar10": -0.0203,
+                "n": 150
+              },
+              {
+                "family": "reinforce_pg",
+                "mean_ci": [
+                  0.0349,
+                  0.0218,
+                  0.0481
+                ],
+                "harm_rate_ci": [
+                  0.1067,
+                  0.06,
+                  0.16
+                ],
+                "constraint_viol_ci": [
+                  0.1067,
+                  0.06,
+                  0.16
+                ],
+                "mod_harm_rate": 0.14,
+                "cvar10": -0.0757,
+                "n": 150
+              },
+              {
+                "family": "q_const_eps005",
+                "mean_ci": [
+                  0.0369,
+                  -0.0093,
+                  0.0836
+                ],
+                "harm_rate_ci": [
+                  0.2467,
+                  0.18,
+                  0.32
+                ],
+                "constraint_viol_ci": [
+                  0.2467,
+                  0.18,
+                  0.32
+                ],
+                "mod_harm_rate": 0.3667,
+                "cvar10": -0.4404,
+                "n": 150
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "elapsed_s": 52.24
+}
